@@ -98,6 +98,13 @@ SITES = {
         "viewport": (1600, 900), "dpr": 2, "fill": 1.0,
         "box": "({x: 0, y: 0, w: 1600, h: 900})",
     },
+    "frontier-essay-reader": {
+        # The essay, the selected sentence and its explanation alongside it.
+        "url": BASE + "frontier-essay-reader/",
+        "viewport": (1440, 810), "dpr": 2, "fill": 1.0,
+        "prepare": lambda page: page.locator(".essay__title").wait_for(),
+        "box": "({x: 0, y: 0, w: 1440, h: 810})",
+    },
     "quartic": {
         # The general reader at the address-prediction paragraph, with the graph
         # of the Lean proof following it. The site is night by default; the

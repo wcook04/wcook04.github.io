@@ -213,6 +213,21 @@
    "url": "https://wcook04.github.io/code-ontology-bridge/"
   },
   {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Afrontier-essay-reader",
+   "name": "frontier-essay-reader",
+   "url": "https://github.com/wcook04/frontier-essay-reader",
+   "codeRepository": "https://github.com/wcook04/frontier-essay-reader",
+   "description": "The published website for the Frontier Essay Reader."
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Afrontier-essay-reader",
+   "name": "Frontier Essay Reader",
+   "url": "https://wcook04.github.io/frontier-essay-reader/",
+   "description": "Read Dario Amodei’s “We Must Pace the Frontier, Part 2” and OpenAI’s “People must remain in control of the future” word for word, with an explanation, questions and sourced notes beside every sentence."
+  },
+  {
    "@type": "ItemList",
    "@id": "https://wcook04.github.io/#resources",
    "name": "Projects, papers and source code",
@@ -404,6 +419,20 @@
      "position": 27,
      "item": {
       "@id": "https://wcook04.github.io/#resource-site%3Acode-ontology-bridge"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 28,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Afrontier-essay-reader"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 29,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Afrontier-essay-reader"
      }
     }
    ]

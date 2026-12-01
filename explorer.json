@@ -56,6 +56,7 @@
       "ink": "maths",
       "projects": [
         "funnel",
+        "frontier-essay-reader",
         "narration-ir"
       ],
       "keyword": "From one Lean proof to papers and a narrated video",
@@ -158,6 +159,7 @@
     "code-ontology-bridge": "How many code questions can NVIDIA Auto Ontology answer from a database of calls?",
     "zenith": "Do a model’s tests catch more bugs when its prompt lists the bugs it missed?",
     "funnel": "How does one Lean proof become papers and a video?",
+    "frontier-essay-reader": "How can the funnel help explain two essays on frontier AI?",
     "narration-ir": "Which spoken word times each change in the picture?"
   },
   "project_objects": {
@@ -174,6 +176,7 @@
     "code-ontology-bridge": "code",
     "zenith": "bugs",
     "funnel": "funnel",
+    "frontier-essay-reader": "funnel",
     "narration-ir": "funnel"
   },
   "project_choices": {
@@ -190,6 +193,7 @@
     "code-ontology-bridge": "Query code with NVIDIA Auto Ontology",
     "zenith": "Follow a code-testing experiment",
     "funnel": "Follow one result into papers and a film",
+    "frontier-essay-reader": "Read the two essays with explanations and sources",
     "narration-ir": "Plan pictures from the spoken words"
   },
   "principles": [

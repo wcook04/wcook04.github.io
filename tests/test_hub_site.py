@@ -33,7 +33,7 @@ class HubTests(unittest.TestCase):
         self.assertEqual(self.registry["_canonical_v3"], self.canonical)
         self.assertEqual(self.registry["schema"], "will_cook_site_family_v2")
         self.assertEqual(len(self.registry["films"]), 38)
-        self.assertEqual(len(self.registry["sites"]) + len(self.registry["projects"]), 14)
+        self.assertEqual(len(self.registry["sites"]) + len(self.registry["projects"]), 15)
 
     def test_graph_and_structured_data_do_not_publish_preview_films(self):
         before = CHECK.BUILD.render_catalogue(self.registry, self.glossary)
@@ -91,10 +91,14 @@ class HubTests(unittest.TestCase):
             if pid in {"agent-trace", "one-checkout", "safety-core", "codemap", "funnel", "narration-ir"}:
                 continue
             self.assertTrue(p.get("url"), pid + " has no website address")
-        # Each card's short video comes first and leads to a full video.
+        # Website-only projects can open directly. A project with videos starts with a short that leads to a full video.
         for d in doors:
             for pid in d["projects"]:
-                shorts = [self.view["films"][f] for f in self.view["projects"][pid]["films"]
+                project = self.view["projects"][pid]
+                if not project["films"]:
+                    self.assertTrue(project.get("url"), pid + " has neither videos nor a website")
+                    continue
+                shorts = [self.view["films"][f] for f in project["films"]
                           if self.view["films"][f]["format"] == "short"]
                 self.assertTrue(shorts, pid + " has no short video")
                 self.assertTrue(any(s.get("leads_to") for s in shorts), pid + ": no short video leads to a full video")

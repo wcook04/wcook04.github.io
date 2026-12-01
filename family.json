@@ -1,7 +1,7 @@
 {
   "schema": "will_cook_site_family_v2",
   "about": "The one list of Will Cook's websites, films, repositories and how they connect. The home page at wcook04.github.io, its catalogue.json graph and its llms.txt are built from it and from glossary.json. The build also writes family.json, the same list in the older v2 shape; each website keeps a copy of family.json for its own header, footer and video slots. Edit this file, then follow README.md, 'Add a released film'.",
-  "updated": "2026-11-09",
+  "updated": "2026-12-01",
   "owner": {
     "name": "Will Cook",
     "home": "https://wcook04.github.io/",
@@ -345,6 +345,22 @@
           "href": "https://wcook04.github.io/code-ontology-bridge/#/walkthrough/graph"
         }
       ]
+    },
+    {
+      "name": "Frontier Essay Reader",
+      "label": "Frontier Essay Reader",
+      "capture": "assets/sites/frontier-essay-reader",
+      "capture_caption": "A sentence of Dario Amodei’s essay highlighted beside its explanation and a graph of the argument.",
+      "purpose": "Read Dario Amodei’s “We Must Pace the Frontier, Part 2” and OpenAI’s “People must remain in control of the future” word for word, with an explanation, questions and sourced notes beside every sentence.",
+      "summary": "This is an experiment in applying the funnel to writing outside mathematics.",
+      "line": "Read two essays on frontier AI, with notes beside every sentence",
+      "id": "frontier-essay-reader",
+      "films": [],
+      "repos": [
+        "frontier-essay-reader"
+      ],
+      "url": "https://wcook04.github.io/frontier-essay-reader/",
+      "routes": []
     }
   ],
   "projects": [
@@ -548,6 +564,12 @@
       "name": "lean-exposition-site",
       "href": "https://github.com/wcook04/lean-exposition-site",
       "description": "The published SK Reader website, built from lean-exposition."
+    },
+    {
+      "id": "frontier-essay-reader",
+      "name": "frontier-essay-reader",
+      "href": "https://github.com/wcook04/frontier-essay-reader",
+      "description": "The published website for the Frontier Essay Reader."
     }
   ],
   "films": [
@@ -1127,7 +1149,8 @@
       "id": "explain",
       "items": [
         "funnel",
-        "narration-ir"
+        "narration-ir",
+        "frontier-essay-reader"
       ]
     },
     {
@@ -1369,7 +1392,8 @@
       "id": "explaining",
       "items": [
         "funnel",
-        "narration-ir"
+        "narration-ir",
+        "frontier-essay-reader"
       ],
       "area": "explain"
     },

@@ -1,7 +1,7 @@
 {
   "schema": "will_cook_catalogue_graph_v2",
   "source_schema": "will_cook_site_family_v3",
-  "updated": "2026-11-09",
+  "updated": "2026-12-01",
   "about": "Generated from sites.json and glossary.json; not an authoring source.",
   "node_types": [
     "area",
@@ -688,6 +688,23 @@
           "occurrence": 1
         }
       ],
+      "type": "project"
+    },
+    {
+      "name": "Frontier Essay Reader",
+      "label": "Frontier Essay Reader",
+      "capture": "assets/sites/frontier-essay-reader",
+      "capture_caption": "A sentence of Dario Amodei’s essay highlighted beside its explanation and a graph of the argument.",
+      "purpose": "Read Dario Amodei’s “We Must Pace the Frontier, Part 2” and OpenAI’s “People must remain in control of the future” word for word, with an explanation, questions and sourced notes beside every sentence.",
+      "summary": "This is an experiment in applying the funnel to writing outside mathematics.",
+      "line": "Read two essays on frontier AI, with notes beside every sentence",
+      "id": "project:frontier-essay-reader",
+      "slug": "frontier-essay-reader",
+      "source": {
+        "collection": "sites",
+        "index": 8
+      },
+      "term_refs": [],
       "type": "project"
     },
     {
@@ -3730,6 +3747,55 @@
       "aliases": [],
       "term_refs": [],
       "url": "https://github.com/wcook04/microcosm-substrate",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:frontier-essay-reader",
+      "slug": "frontier-essay-reader",
+      "type": "repository",
+      "title": "frontier-essay-reader",
+      "description": "The published website for the Frontier Essay Reader.",
+      "repository_kind": "own",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/frontier-essay-reader"
+        }
+      ],
+      "source": {
+        "collection": "repos",
+        "index": 14
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://github.com/wcook04/frontier-essay-reader",
+      "publicly_available": true
+    },
+    {
+      "id": "site:frontier-essay-reader",
+      "slug": "frontier-essay-reader",
+      "type": "website",
+      "title": "Frontier Essay Reader",
+      "description": "Read Dario Amodei’s “We Must Pace the Frontier, Part 2” and OpenAI’s “People must remain in control of the future” word for word, with an explanation, questions and sourced notes beside every sentence.",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/frontier-essay-reader/",
+          "published_on": "2026-12-01"
+        }
+      ],
+      "source": {
+        "collection": "sites",
+        "index": 8,
+        "field": "url"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/frontier-essay-reader/",
       "publicly_available": true
     },
     {
@@ -6851,6 +6917,46 @@
       "type": "listed_in",
       "role": "earlier_work",
       "order": 1
+    },
+    {
+      "id": "rel:f72d42ce2799f3a7",
+      "from": "repo:frontier-essay-reader",
+      "to": "project:frontier-essay-reader",
+      "type": "resource_for",
+      "role": "source_code",
+      "order": 0,
+      "source": {
+        "collection": "sites",
+        "index": 8,
+        "field": "repos"
+      }
+    },
+    {
+      "id": "rel:a65124b37da09dfc",
+      "from": "site:frontier-essay-reader",
+      "to": "project:frontier-essay-reader",
+      "type": "resource_for",
+      "role": "primary_website",
+      "order": 0,
+      "source": {
+        "collection": "sites",
+        "index": 8,
+        "field": "url"
+      }
+    },
+    {
+      "id": "rel:1a067f4fe80e86ee",
+      "from": "project:frontier-essay-reader",
+      "to": "area:explain",
+      "type": "in_area",
+      "order": 2
+    },
+    {
+      "id": "rel:5e339d0bae716b56",
+      "from": "project:frontier-essay-reader",
+      "to": "topic:explaining",
+      "type": "in_topic",
+      "order": 2
     },
     {
       "id": "termref:6e89c1a308d46450",
