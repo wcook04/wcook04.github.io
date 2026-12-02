@@ -6,7 +6,7 @@
     "h1": "I use AI to make AI-written maths and code easier to understand.",
     "lede": "I’m Will Cook. I do maths research and build software with AI. Most projects here can be followed at several levels of detail, from a short video down to the proof or the code.",
     "second": "I build the tools so they get better as AI models get better.",
-    "reader": {"label": "Explore the Riemann Hypothesis reader", "href": "https://wcook04.github.io/riemann-hypothesis-reader/"},
+    "reader": {"label": "Read Rubinstein’s Riemann Hypothesis outline (RH v2)", "href": "https://wcook04.github.io/riemann-hypothesis-reader-v2/"},
     "short": {
       "res": "film:short-introduction",
       "label": "Introduction (V4)"
@@ -320,26 +320,27 @@
     },
     {
       "slug": "riemann-hypothesis",
-      "primary": {"stop": "site", "label": "Open the reader"},
+      "primary": {"stop": "rubinstein", "label": "Open RH v2"},
       "name": "Riemann Hypothesis reader",
       "band": "maths",
       "aliases": [],
       "loop": "still-riemann-hypothesis",
-      "line": "Read an account of Alpöge's proof beside its Lean",
-      "claim": "Open the statement about the zeros of the zeta function beside its Lean declaration. Follow the map to see which results the paper uses to reach it.",
-      "limit": "The paper authors report their checks of the Lean proof separately. I used AI to prepare the reader's passage links and comparisons.",
-      "mine": "I built an independent reader that links passages in their paper to the Lean they describe.",
-      "theirs": "Levent Alpöge released the Lean proof. Qui Vincit and Fable wrote an account of its argument.",
-      "by": "Paper by Qui Vincit and Fable. Lean by Levent Alpöge with Claude.",
+      "line": "Read two accounts of the proposed proof beside the Lean source",
+      "claim": "Read Michael O. Rubinstein’s short outline beside passage notes, linked Lean declarations and a map of the argument. The earlier reader follows Qui Vincit and Fable’s account.",
+      "limit": "The readers link the proposed proof to its Lean source. Each edition gives the scope of its mathematical and source checks.",
+      "mine": "I built both independent readers and used AI to prepare their passage links and comparisons.",
+      "theirs": "Michael O. Rubinstein wrote the short outline. Qui Vincit and Fable wrote the earlier account. Levent Alpöge released the Lean work.",
+      "by": "Outlines by Michael O. Rubinstein and by Qui Vincit and Fable. Lean by Levent Alpöge with Claude.",
       "page_title": "Riemann Hypothesis reader",
-      "description": "Read Qui Vincit and Fable's account of Levent Alpöge's Lean proof of the Riemann Hypothesis, with passages linked to Lean declarations and a map of the argument.",
-      "card_alt": "The Riemann Hypothesis reader's argument map with the main result selected.",
+      "description": "Read Michael O. Rubinstein’s short Riemann Hypothesis outline and the earlier account by Qui Vincit and Fable, with passage notes, linked Lean declarations and argument maps.",
+      "card_alt": "Landau’s lemma in RH v2 beside its annotation, Lean declaration and argument graph.",
       "stops": [
-        {"id": "site", "kind": "site", "label": "Read the paper", "detail": "Statement 2.1 beside its Lean", "href": "https://wcook04.github.io/riemann-hypothesis-reader/?n=rh.result&l=b11474-11623&v=lean&view=pdf&page=4", "plate": "riemann-hypothesis-reader", "more": [{"label": "Paper and verification records", "href": "https://github.com/vincitamore/riemann-lean-account/tree/dd9bfc30bf9fc605251a22aa41004d1e22cc303b"}]},
-        {"id": "argument-map", "kind": "site", "label": "Map of the argument", "detail": "start at the main result", "href": "https://wcook04.github.io/riemann-hypothesis-reader/map/?n=rh.result", "plate": "riemann-hypothesis-map"},
+        {"id": "rubinstein", "kind": "site", "label": "Read Rubinstein’s outline", "detail": "RH v2, with annotations, Lean and a proof map", "href": "https://wcook04.github.io/riemann-hypothesis-reader-v2/", "plate": "riemann-hypothesis-rubinstein", "more": [{"label": "RH v2 source and releases", "href": "https://github.com/wcook04/riemann-hypothesis-reader-v2"}]},
+        {"id": "site", "kind": "site", "label": "Read the earlier edition", "detail": "Statement 2.1 beside its Lean", "href": "https://wcook04.github.io/riemann-hypothesis-reader/?n=rh.result&l=b11474-11623&v=lean&view=pdf&page=4", "plate": "riemann-hypothesis-reader", "more": [{"label": "Paper and verification records", "href": "https://github.com/vincitamore/riemann-lean-account/tree/dd9bfc30bf9fc605251a22aa41004d1e22cc303b"}]},
+        {"id": "argument-map", "kind": "site", "label": "Earlier argument map", "detail": "start at the main result", "href": "https://wcook04.github.io/riemann-hypothesis-reader/map/?n=rh.result", "plate": "riemann-hypothesis-map"},
         {"id": "zeta-certificates", "kind": "site", "label": "Zeta Certificate Explorer", "detail": "Mercuri and Mehta's separate check up to height 10,011", "href": "https://wcook04.github.io/zeta-certificate-explorer/", "plate": "zeta-certificates"},
         {"id": "proof", "kind": "proof", "label": "Lean source", "detail": "the reader's pinned revision", "href": "https://github.com/leanprover-community/riemann-hypothesis/tree/8b83d5e7b319ebc7b3be6e59ce3411ba2b09d116"},
-        {"id": "site-files", "kind": "code", "label": "Published reader files", "href": "https://github.com/wcook04/riemann-hypothesis-reader"}
+        {"id": "site-files", "kind": "code", "label": "Earlier reader files", "href": "https://github.com/wcook04/riemann-hypothesis-reader"}
       ]
     },
     {

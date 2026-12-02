@@ -23,7 +23,7 @@ This host's root page lists Will Cook's projects, websites and videos. Each of t
 - [Euler blow-up](https://wcook04.github.io/work/euler-blow-up/): A singularity on the torus, read beside its Lean
 - [Navier–Stokes blow-up](https://wcook04.github.io/work/navier-stokes-blow-up/): Finite-time blow-up without force, read beside its Lean
 - [VP versus VNP](https://wcook04.github.io/work/vp-vnp/): Compare two papers about the size of arithmetic circuits
-- [Riemann Hypothesis reader](https://wcook04.github.io/work/riemann-hypothesis/): Read an account of Alpöge’s proof beside its Lean
+- [Riemann Hypothesis reader](https://wcook04.github.io/work/riemann-hypothesis/): Read two accounts of the proposed proof beside the Lean source
 - [Reader websites](https://wcook04.github.io/work/reader-websites/): Click a linked sentence, open the Lean beside it
 - [Atlas](https://wcook04.github.io/work/atlas/): A map of every result in OpenAI’s maths release
 - [Verification map](https://wcook04.github.io/work/verification-map/): What one proof covers, in a toolkit of 88 components
