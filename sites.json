@@ -3314,6 +3314,73 @@
       },
       "aliases": [],
       "term_refs": []
+    },
+    {
+      "id": "site:safety-core",
+      "slug": "safety-core",
+      "type": "website",
+      "title": "Safety Core interactive map",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/safety-core/"
+        }
+      ],
+      "source": {
+        "collection": "projects",
+        "index": 2,
+        "field": "url"
+      },
+      "aliases": [],
+      "term_refs": []
+    },
+    {
+      "id": "link:safety-core-map-guide",
+      "slug": "safety-core-map-guide",
+      "type": "link",
+      "title": "Map guide",
+      "link_role": "project_route",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/safety-core/readers/map.html"
+        }
+      ],
+      "source": {
+        "collection": "projects",
+        "index": 2,
+        "field": "routes",
+        "route_index": 0
+      },
+      "aliases": [],
+      "term_refs": []
+    },
+    {
+      "id": "link:safety-core-experiment-report",
+      "slug": "safety-core-experiment-report",
+      "type": "link",
+      "title": "Experiment report",
+      "link_role": "project_route",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/safety-core/readers/experiment.html"
+        }
+      ],
+      "source": {
+        "collection": "projects",
+        "index": 2,
+        "field": "routes",
+        "route_index": 1
+      },
+      "aliases": [],
+      "term_refs": []
     }
   ],
   "areas": [
@@ -5542,6 +5609,63 @@
       "to": "topic:explaining",
       "type": "in_topic",
       "order": 2
+    },
+    {
+      "id": "rel:7f7d6cab480fa849",
+      "from": "site:safety-core",
+      "to": "project:safety-core",
+      "type": "resource_for",
+      "role": "primary_website",
+      "order": 0,
+      "source": {
+        "collection": "projects",
+        "index": 2,
+        "field": "url"
+      }
+    },
+    {
+      "id": "rel:dff391dd100659f2",
+      "from": "link:safety-core-map-guide",
+      "to": "project:safety-core",
+      "type": "resource_for",
+      "role": "project_route",
+      "order": 0,
+      "label": "Map guide",
+      "source": {
+        "collection": "projects",
+        "index": 2,
+        "field": "routes",
+        "route_index": 0
+      }
+    },
+    {
+      "id": "rel:7fc40ffb18c5a7e3",
+      "from": "link:safety-core-map-guide",
+      "to": "site:safety-core",
+      "type": "available_through",
+      "order": 0
+    },
+    {
+      "id": "rel:18432d28a865ee0e",
+      "from": "link:safety-core-experiment-report",
+      "to": "project:safety-core",
+      "type": "resource_for",
+      "role": "project_route",
+      "order": 1,
+      "label": "Experiment report",
+      "source": {
+        "collection": "projects",
+        "index": 2,
+        "field": "routes",
+        "route_index": 1
+      }
+    },
+    {
+      "id": "rel:b0f8982080b9e11c",
+      "from": "link:safety-core-experiment-report",
+      "to": "site:safety-core",
+      "type": "available_through",
+      "order": 1
     }
   ],
   "glossary_file": "glossary.json"

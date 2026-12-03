@@ -587,7 +587,7 @@
     },
     {
       "slug": "safety-core",
-      "primary": {"stop": "code", "label": "Code on GitHub"},
+      "primary": {"stop": "site", "label": "Open interactive map"},
       "name": "Safety Core",
       "band": "assistants",
       "aliases": ["safety-core"],
@@ -601,6 +601,7 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-safety-core"},
         {"id": "long", "kind": "long", "res": "film:safety-core"},
+        {"id": "site", "kind": "site", "res": "site:safety-core", "label": "Interactive map", "detail": "rules and a recorded run", "plate": "safety-core-map", "more": [{"label": "Map guide", "res": "link:safety-core-map-guide"}, {"label": "Experiment report", "res": "link:safety-core-experiment-report"}]},
         {"id": "code", "kind": "code", "res": "repo:safety-core", "detail": "with the run records", "plate": "repo-safety-core", "fallback": "assets/sites/repo-safety-core-720.webp"}
       ]
     },
