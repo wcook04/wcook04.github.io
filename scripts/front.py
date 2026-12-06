@@ -172,8 +172,17 @@ def resolve(front: dict, book: Book) -> dict:
     for key in ("short", "long"):
         intro[key] = {**intro[key], **book.place(intro[key]["res"])}
     intro["poster"] = book.poster(intro["idle"]["loop"])
-    return {"intro": intro, "bands": front["bands"], "entries": entries, "videos": front["videos"],
-            "terms": front.get("terms", {}), "count_word": front["count_word"]}
+    by_slug = {entry["slug"]: entry for entry in entries}
+    interfaces = []
+    for item in front["interfaces"]:
+        project = by_slug[item["project"]]
+        stop = next(stop for stop in project["stops"] if stop["id"] == item["stop"])
+        if stop["kind"] != "site" or (item.get("line") and not stop["picture"]):
+            raise ValueError(f'{item["label"]}: expected a website with a real screenshot for a featured interface')
+        interfaces.append({**item, "href": stop["href"], "picture": stop["picture"]})
+    return {"intro": intro, "bands": front["bands"], "entries": entries, "by_slug": by_slug,
+            "interfaces": interfaces, "videos": front["videos"], "terms": front.get("terms", {}),
+            "count_word": front["count_word"]}
 
 
 def named(href: str) -> tuple[str, str]:
@@ -371,15 +380,40 @@ def card_of(slug: str, book: Book) -> str | None:
     return path if book.has(path) else None
 
 
+def render_interfaces(model: dict) -> str:
+    """Direct website links, using the same screenshots as the project pages."""
+    cards, links = [], []
+    for item in model["interfaces"]:
+        href, label = e(item["href"]), e(item["label"])
+        if item.get("line"):
+            picture = img(item["picture"], sizes="(min-width: 861px) 30vw, 92vw")
+            cards.append(f'<li class="leads__item"><a class="lead interface__link" href="{href}"{off(item["href"])}>'
+                         f'<span class="lead__name">{label}</span><span class="tile__pic">{picture}</span>'
+                         f'<span class="lead__line">{e(item["line"])}</span></a></li>')
+        else:
+            links.append(f'<li><a href="{href}"{off(item["href"])}>{label}</a></li>')
+    demos = "".join(f'<li><a href="/{e(model["by_slug"][slug]["path"])}">{label}</a></li>'
+                    for slug, label in (("codemap", "CodeMap demo"), ("agent-trace", "Agent Trace demo")))
+    return f'''<section class="interfaces wrap" id="interfaces" aria-labelledby="interfaces-title">
+      <div class="map__head"><h2 class="map__title" id="interfaces-title">Open the interfaces</h2></div>
+      <ul class="leads interfaces__cards" role="list">{"".join(cards)}</ul>
+      <h3 class="interfaces__subtitle">More interfaces</h3>
+      <ul class="interfaces__links" role="list">{"".join(links)}</ul>
+      <h3 class="interfaces__subtitle">Local tools on video</h3>
+      <ul class="interfaces__links" role="list">{demos}</ul>
+    </section>'''
+
+
 def render_home(model: dict, registry: dict, hub, structured: str, book: Book) -> str:
     intro = model["intro"]
     owner = registry["owner"]
     short, long = intro["short"], intro["long"]
-    reader = intro.get("reader")
-    reader_link = (
-        f'<p class="lede"><a href="{e(reader["href"])}"{off(reader["href"])}>{e(reader["label"])}</a></p>'
-        if reader else ""
-    )
+    cv = intro["cv"]
+    if not book.has(cv["href"].lstrip("/")):
+        raise ValueError("The public CV PDF is missing")
+    cv_link = f'<a href="{e(cv["href"])}">{e(cv["label"])}</a>'
+    funnel = model["by_slug"]["funnel"]
+    funnel_stops = {stop["id"]: stop for stop in funnel["stops"]}
     found = re.search(r"[?&]v=([A-Za-z0-9_-]{11})", short["href"])
     if not found:
         raise ValueError("the short introduction has no YouTube address to embed")
@@ -402,8 +436,18 @@ def render_home(model: dict, registry: dict, hub, structured: str, book: Book) -
       <div class="stage__text">{aliases}
         <h1 class="say" id="say">{whole(intro["h1"])}</h1>
         <p class="lede">{e(intro["lede"])}</p>
-        <p class="lede lede--second">{e(intro["second"])}</p>
-        {reader_link}
+        <ul class="stage__routes" role="list">
+          <li><a href="#interfaces">Open the interfaces</a></li>
+          <li>{cv_link}</li>
+        </ul>
+        <div class="home-funnel">
+          <h2>How a proof becomes papers and a video</h2>
+          <ul class="stage__routes" role="list">
+            <li><a href="{e(funnel_stops["short"]["href"])}"{off(funnel_stops["short"]["href"])}>Watch the funnel, {e(funnel_stops["short"]["detail"])}</a></li>
+            <li><a href="{e(funnel_stops["long"]["href"])}"{off(funnel_stops["long"]["href"])}>Full film, {e(funnel_stops["long"]["detail"])}</a></li>
+            <li><a href="{e(funnel_stops["example"]["href"])}">Open the example</a></li>
+          </ul>
+        </div>
       </div>
       <div class="stage__show">
         <div class="player" id="player" data-embed="{e(embed)}" data-embed-title="{e(short["label"])}, {e(clock(short["seconds"]))}"{loop_attrs}>
@@ -415,6 +459,7 @@ def render_home(model: dict, registry: dict, hub, structured: str, book: Book) -
         </div>
       </div>
     </section>
+    {render_interfaces(model)}
     {project_map(model, current=None, title=intro["map_title"], note=intro["map_note"])}
     <section class="about wrap" id="about" aria-labelledby="about-title">
       <span class="anchor" id="contact"></span>
@@ -425,7 +470,7 @@ def render_home(model: dict, registry: dict, hub, structured: str, book: Book) -
           {invitation}
         </div>
         <div class="about__reach">
-          <ul class="about__contact" role="list">{contact}</ul>
+          <ul class="about__contact" role="list"><li>{cv_link}</li>{contact}</ul>
           <p class="about__more"><a href="/all.html#about">Contributions to other people’s projects, and earlier work</a></p>
         </div>
       </div>

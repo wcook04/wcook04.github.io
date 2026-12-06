@@ -23,8 +23,8 @@ sits on the page with no edge.
 ## Two ways to arrive
 
 - **On the home page.** One sentence, the short introduction (it plays in the
-  page from a file in this repository), a quiet link to the full introduction,
-  and the top of the map.
+  page in YouTube’s player after a press), a quiet link to the full introduction,
+  the CV, the short and full Funnel films, and direct links to the interfaces.
 - **From a video's description.** Each video links to its project's page with a
   fragment naming the video: `/work/agent-trace/#short`. The stop the visitor
   watched carries a "You watched this" flag and the next stop is marked "Next".
@@ -34,7 +34,7 @@ sits on the page with no edge.
 
 ## Pages
 
-- `/`: header; stage (sentence, introduction); map (`#map`): three places to start (`#start`), then every project
+- `/`: header; stage (sentence, introduction, CV and Funnel films); direct interface links (`#interfaces`); map (`#map`): three places to start (`#start`), then every project
   by group (`#all`, each group at `#band-<id>`); about (`#about`); footer.
 - `/work/<slug>/`: header; where the page is (All projects, the group, and the previous and next project);
   stage (name, claim, stated limit, credit, one filled control that opens the thing itself, the video's own loop);
@@ -79,6 +79,7 @@ code is private.
 
 - `intro`: the home page's sentence, lede, the two introduction videos and the idle clip. `{count}` and `{Count}` in
   its words become the number of projects, written as a word.
+- `interfaces`: ordered references to website stops. Entries with a line reuse the stop’s screenshot; the others are text links.
 - `terms`: one plain sentence for each word a newcomer may not know (Lean,
   Dafny). A project page that uses the word prints the sentence under its credit.
 - `bands`: the five groups, numbered as the full introduction numbers them. Each has `about`, one sentence on

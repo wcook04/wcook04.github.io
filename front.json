@@ -4,9 +4,8 @@
     "title": "Will Cook: AI-written maths and code, made easier to understand",
     "description": "I do maths research and build software with AI, and I use AI to make the results easier to understand. {Count} projects, most with short videos, and websites, papers, proofs or code where they exist.",
     "h1": "I use AI to make AI-written maths and code easier to understand.",
-    "lede": "I’m Will Cook. I do maths research and build software with AI. Most projects here can be followed at several levels of detail, from a short video down to the proof or the code.",
-    "second": "I build the tools so they get better as AI models get better.",
-    "reader": {"label": "Read Rubinstein’s Riemann Hypothesis outline (RH v2)", "href": "https://wcook04.github.io/riemann-hypothesis-reader-v2/"},
+    "lede": "I’m Will Cook. I build interfaces for reviewing code and research. Select a sentence to see its Lean proof, trace a result to the calculation behind it, or read what an AI coding agent ran.",
+    "cv": {"label": "CV (PDF)", "href": "/assets/william-cook-cv.pdf"},
     "short": {
       "res": "film:short-introduction",
       "label": "Introduction (V4)"
@@ -32,6 +31,28 @@
     "Lean": "Lean is a program that checks mathematical proofs.",
     "Dafny": "Dafny is a programming language and verifier that checks code against written specifications."
   },
+  "interfaces": [
+    {"project": "riemann-hypothesis", "stop": "rubinstein", "label": "Riemann Hypothesis Reader", "line": "Read Rubinstein’s outline beside the linked Lean statements."},
+    {"project": "verification-map", "stop": "site", "label": "Formal Verification Map", "line": "Pick a component to see which computations have Dafny proofs."},
+    {"project": "riemann-hypothesis", "stop": "zeta-certificates", "label": "Zeta Certificate Explorer", "line": "Find one of 10,156 verified zero intervals and download its exact endpoints."},
+    {"project": "atlas", "stop": "site", "label": "Plectis Atlas", "line": "Open a result and compare the paper, Lean and published reviews where available."},
+    {"project": "maths-map", "stop": "site", "label": "Maths Map", "line": "Follow a theorem on one of eight Erdős problems back to its source."},
+    {"project": "spec-change-map", "stop": "site", "label": "PDD Kit Spec Change Map", "line": "Select a changed clause and see which login responses it allows."},
+    {"project": "reader-websites", "stop": "proof-reader", "label": "Proof Reader"},
+    {"project": "erdos-257", "stop": "site", "label": "Erdős #257 Reader"},
+    {"project": "euler-blow-up", "stop": "site", "label": "Euler Blow-up Reader"},
+    {"project": "euler-blow-up", "stop": "argument-map", "label": "Euler Argument Map"},
+    {"project": "navier-stokes-blow-up", "stop": "site", "label": "Navier–Stokes Blow-up Reader"},
+    {"project": "navier-stokes-blow-up", "stop": "argument-map", "label": "Navier–Stokes Argument Map"},
+    {"project": "vp-vnp", "stop": "site", "label": "VP versus VNP Reader"},
+    {"project": "quantum-computers", "stop": "site", "label": "Quartic Reader"},
+    {"project": "reader-websites", "stop": "lean-exposition", "label": "Lean Exposition"},
+    {"project": "medagentbench", "stop": "site", "label": "MedAgentBench Study"},
+    {"project": "faithformbench", "stop": "site", "label": "FaithformBench Reader"},
+    {"project": "safety-core", "stop": "site", "label": "Safety Core"},
+    {"project": "code-ontology-bridge", "stop": "site", "label": "Code Ontology Bridge"},
+    {"project": "frontier-essay-reader", "stop": "site", "label": "Frontier Essay Reader"}
+  ],
   "bands": [
     {"id": "maths", "n": 1, "name": "Maths", "about": "Research on Erdős problems and readers for papers and proofs in Lean, from the PCP theorem and fluid blow-up to VP versus VNP and the Riemann Hypothesis.", "note": "Lean is a program that checks mathematical proofs."},
     {"id": "checks", "n": 2, "name": "What a check covers", "about": "What proofs, reports, benchmark graders and specifications cover, and what sources support in two essays on frontier AI."},

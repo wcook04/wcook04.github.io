@@ -2,7 +2,8 @@
 
 This repository contains the code for [Will Cook's home page](https://wcook04.github.io/).
 The page links his mathematics research, software and videos. The projects
-have their own repositories, listed below.
+have their own repositories, listed below. The home page also links directly to the live interfaces
+and to the [public one-page CV](assets/william-cook-cv.pdf). The web copy omits the direct phone number.
 
 The page opens with one sentence and the [short introduction](https://www.youtube.com/watch?v=f7VD4vebw-c)
 video, which plays in the page in YouTube's player once Play is pressed. Under it are three projects to start with,

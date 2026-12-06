@@ -72,6 +72,11 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .lede + .lede { margin-top: .55em; }
 .lede--second { color: var(--muted); }
 
+.stage__routes { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 10px; }
+.stage__routes a { color: var(--steel); display: inline-flex; align-items: center; min-height: 36px; }
+.home-funnel { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.home-funnel h2 { font: 700 clamp(19px, 1.8vw, 25px)/1.15 var(--display); }
+.home-funnel .stage__routes { margin-top: 2px; }
 .stage__show { min-width: 0; }
 .player__screen, .screen { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--ground); }
 .player__screen { aspect-ratio: 1280 / 612; }
@@ -187,6 +192,13 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 /* ------------------------------------------------------------ the map */
 /* Three sizes say what leads: three places to start (large pictures), then every project in its group (small
    pictures beside their words), and under a project page the same fifteen as words only. */
+.interfaces { padding-block: 26px 36px; border-top: 1px solid var(--line); }
+.interfaces__cards { row-gap: 28px; }
+.interface__link .lead__name { font-size: clamp(23px, 2vw, 30px); margin: 0 0 8px; }
+.interfaces__subtitle { font: 700 21px/1.2 var(--display); margin-top: 24px; }
+.interfaces__links { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 4px; }
+.interfaces__links a { display: inline-flex; align-items: center; min-height: 32px; }
+
 .map { padding-block: 26px 72px; border-top: 1px solid var(--line); scroll-margin-top: 0; }
 .map__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-bottom: 26px; }
 .map__title { font: 700 clamp(26px, 2.3vw, 32px)/1 var(--display); }
