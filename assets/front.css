@@ -387,10 +387,27 @@ ul.lines.fit { row-gap: 0; }
   .fit--solo .book__title { font-size: clamp(28px, 2.4vw, 40px); }
   .fit--solo .tile__line, .fit--solo .plate__line { font-size: 18px; align-self: start; display: block; }
 }
+/* A lone paper: its picture on the left half; title, authors and links stand together beside it. */
+@media (min-width: 861px) {
+  .fit--solo > li.book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; gap: 6px var(--gap); }
+  .fit--solo > li.book > a { grid-column: 1 / -1; grid-row: 1 / -1; grid-template-columns: subgrid; grid-template-rows: subgrid; gap: 0; }
+  .fit--solo > li.book > a > .book__pic { grid-column: 1; grid-row: 1 / -1; margin-bottom: 0; }
+  .fit--solo > li.book > a > .book__title { grid-column: 2; grid-row: 2; }
+  .fit--solo > li.book > :not(a) { grid-column: 2; position: relative; z-index: 1; }
+  .fit--solo > li.book > .book__by { grid-row: 3; }
+  .fit--solo > li.book > .book__acts { grid-row: 4; }
+  .bandrow .fit--solo > li.book { display: flex; }
+  .bandrow .fit--solo > li.book > a > .book__pic { margin-bottom: 12px; }
+  .bandrow .fit--solo .book__title { font-size: clamp(19px, 1.45vw, 23px); }
+}
 /* Neighbouring groups of one or two projects share a row, each as wide as the cards it holds. */
 .bandrow { display: flex; gap: var(--gap); border-top: 1px solid var(--line); }
 .bandrow > .band { border-top: 0; min-width: 0; flex: 1 1 0; }
 .bandrow > .band--n2 { flex-grow: 2; flex-basis: var(--gap); }
+.bandrow > .reads { min-width: 0; flex: 1 1 0; margin-top: 44px; }
+.bandrow > .reads--n2 { flex-grow: 2; flex-basis: var(--gap); }
+.bandrow--reads { border-top: 0; }
+.bandrow .reads__head { display: block; min-height: 4.2em; }
 .bandrow .band__head { display: block; min-height: 3.4em; }
 .bandrow .fit--solo > li > a { display: block; }
 .bandrow .fit--solo > li > a > :first-child { margin-bottom: 12px; }

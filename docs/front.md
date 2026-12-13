@@ -49,6 +49,20 @@ Rules the shelves follow:
   shows the picture of the project it belongs to. Under the picture: the name, at most
   one quiet line, and the links that open its other forms. No shelf is a list of
   titles with descriptions.
+- **Every row of cards is full** (Will, 13 December 2026: "wtf we doing with this unused
+  space"). `shelves.py fit()` gives each card the number of cards on its row at each
+  screen size, so five cards are two then three, never four and a stray one;
+  `front.css` turns that into widths and `front.js` recounts when a subject hides
+  cards. Neighbouring groups of one or two cards share one row. A list of one card puts
+  its picture on the left half and its words beside it.
+- **The library does not crowd the other shelves.** Its two lead papers stand open; the
+  other papers, essays and study reports are one fold, and the argument maps inside
+  readers are one fold under Maps and tools. An address that names a folded row opens
+  the fold, and choosing a subject opens every fold.
+- **A card's picture is the best part of its page, not the top of it.** Recipes in
+  [`scripts/shelf_recipes/`](../scripts/shelf_recipes/README.md) set a small window, the
+  clicks that open the state worth showing, and the crop. A recipe picture wins over
+  the index's picture.
 - **A row with no picture in the index gets a captured one.**
   [`scripts/capture_shelf.py`](../scripts/capture_shelf.py) opens the live page (or
   renders the PDF's first page) and writes `assets/front/shelf/<name>-640|1280.webp`;

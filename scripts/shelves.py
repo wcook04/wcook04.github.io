@@ -233,11 +233,32 @@ def library(index: dict, model: dict) -> str:
 
     leads = "".join(row(k, True) for k in order if lib[k]["tier"] == "lead")
     groups = [f'<div class="reads reads--lead" data-group><ul class="books books--lead" role="list">{leads}</ul></div>'] if leads else []
+    small = []   # neighbouring groups of one or two papers share one row, as small project groups do
+
+    def flush():
+        if len(small) == 1:
+            groups.append(small[0][1])
+        elif small:
+            groups.append('<div class="bandrow bandrow--reads">' + "".join(
+                html.replace('<div class="reads"', f'<div class="reads reads--n{count}"', 1) for count, html in small) + "</div>")
+        small.clear()
+
     for tier, title, lede in LIBRARY_TIERS:
         rows = [row(k) for k in order if lib[k]["tier"] == tier]
-        if rows:
-            groups.append(f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">{e(title)}</h3>'
-                          f'<p class="reads__note">{e(lede)}</p></div>{fit("books", rows)}</div>')
+        if not rows:
+            continue
+        few = len(rows) <= 2
+        html = (f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">{e(title)}</h3>'
+                f'<p class="reads__note">{e(lede)}</p></div>{fit("books", rows, (len(rows),) * 3 + (2,) if few else (4, 4, 3, 2))}</div>')
+        if few and sum(c for c, _ in small) + len(rows) <= 4:
+            small.append((len(rows), html))
+        else:
+            flush()
+            if few:
+                small.append((len(rows), html))
+            else:
+                groups.append(html)
+    flush()
 
     def report(k: str) -> str:
         d = dest[k]
@@ -353,7 +374,8 @@ def code(index: dict) -> str:
             if d["repository_kind"] not in kinds:
                 continue
             up = f' <span class="line__from">from {e(d["upstream"])}</span>' if isinstance(d.get("upstream"), str) else ""
-            poster = next((index["work"][p].get("tile_poster") for p in d.get("projects", []) if p in index["work"] and index["work"][p].get("tile_poster")), None)
+            poster = next((index["work"][p].get("tile_poster") for p in d.get("projects", []) if p in index["work"] and index["work"][p].get("tile_poster")), None) or next(
+                (shot("work-" + p) for p in d.get("projects", []) if shot("work-" + p)), None)
             thumb = f'<span class="tile__pic line__pic">{picture(poster, "150px")}</span>' if poster else '<span class="line__pic line__pic--none" aria-hidden="true"></span>'
             rows.append(f'<li class="line line--repo"{subjects(d)}>{thumb}<a href="{e(d["href"])}"{off(d["href"])} translate="no">{e(d["label"].split("/", 1)[-1])}</a>'
                         f'<span class="line__said">{e(d["summary"])}{up}</span></li>')
