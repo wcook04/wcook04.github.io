@@ -266,7 +266,20 @@
         history.replaceState(null, "", url.pathname + url.search + url.hash);
       }
     }
-    bar.hidden = false;
+    /* The subject buttons open from one button beside the section links, and closing them shows everything again. */
+    var opener = document.getElementById("sift-open");
+    function show(open) {
+      bar.hidden = !open;
+      if (opener) opener.setAttribute("aria-expanded", String(open));
+    }
+    if (opener) {
+      opener.hidden = false;
+      opener.addEventListener("click", function () {
+        var open = bar.hidden;
+        if (!open) apply("");
+        show(open);
+      });
+    } else bar.hidden = false;
     bar.addEventListener("click", function (event) {
       var b = event.target.closest ? event.target.closest(".sift__b") : null;
       if (!b) return;
@@ -277,6 +290,6 @@
       if (first && top <= 70 && first.getBoundingClientRect().top < 0) window.scrollTo(0, window.scrollY + first.getBoundingClientRect().top - 121);
     });
     var asked = new URLSearchParams(location.search).get("subject");
-    if (asked) apply(asked, true);
+    if (asked) { apply(asked, true); if (root.classList.contains("sifted")) show(true); }
   })();
 })();

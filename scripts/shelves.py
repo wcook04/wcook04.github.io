@@ -112,19 +112,23 @@ def doors(index: dict) -> str:
     reading = len(browse["readers"]) + len(browse["papers"])
     explore = len(browse["maps"]) + len(browse["tools"]) + len(browse["collections"])
     rows = (
-        ("#map", "Projects", f'{len(browse["projects"])} projects. Each page goes from a short video to the proof or the code.'),
-        ("#library", "Library", f'{reading} papers and essays. In {len(browse["readers"])}, click a sentence to see its source beside it.'),
-        ("#maps", "Maps and tools", f"{explore} full-screen maps and tools to explore."),
-        ("#videos", "Videos", f'{len(browse["short"])} short videos and {len(browse["long"])} full ones.'),
-        ("#code", "Code", f'{len(browse["repositories"])} repositories on GitHub.'),
+        ("#map", "Projects", len(browse["projects"])),
+        ("#library", "Library", reading),
+        ("#maps", "Maps and tools", explore),
+        ("#videos", "Videos", len(browse["short"]) + len(browse["long"])),
+        ("#code", "Code", len(browse["repositories"])),
     )
     items = "".join(f'<li><a class="door" href="{href}"><span class="door__name">{e(name)}</span>'
-                    f'<span class="vh">: </span><span class="door__line">{e(line)}</span></a></li>' for href, name, line in rows)
-    return f'<nav class="doors wrap" aria-label="What is on this page"><ul class="doors__list" role="list">{items}</ul></nav>'
+                    f'<span class="vh">, </span><span class="door__n">{n}</span></a></li>' for href, name, n in rows)
+    # The subject buttons stay folded until this is pressed, so the first screen has five links and not fifteen.
+    ask = ('<button type="button" class="doors__sift" id="sift-open" aria-expanded="false" aria-controls="sift" hidden>'
+           '<span class="doors__siftw">Filter by subject</span></button>')
+    return (f'<nav class="doors wrap" aria-label="What is on this page"><ul class="doors__list" role="list">{items}</ul>{ask}</nav>'
+            + sift(index))
 
 
 def sift(index: dict) -> str:
-    """One row of subjects. It filters every shelf at once; the script shows it, since it does nothing without it."""
+    """One row of subjects. It filters every shelf at once. The script shows its button, since it does nothing without it."""
     used = {s for table in ("work", "library", "videos", "destinations") for item in index[table].values() for s in item.get("subjects", [])}
     names = index["vocabulary"]["subjects"]
     buttons = '<button type="button" class="sift__b" data-subject="" aria-pressed="true">Everything</button>' + "".join(
@@ -394,4 +398,4 @@ def code(index: dict) -> str:
 def render(index: dict, model: dict, tile, lead_card, root=None) -> str:
     global SHOTS
     SHOTS = root / "assets" / "front" / "shelf" if root is not None else None
-    return "".join((sift(index), projects(index, model, tile, lead_card), library(index, model), explore(index), videos(index), code(index)))
+    return "".join((projects(index, model, tile, lead_card), library(index, model), explore(index), videos(index), code(index)))

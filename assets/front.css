@@ -72,11 +72,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .lede + .lede { margin-top: .55em; }
 .lede--second { color: var(--muted); }
 
-.stage__routes { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 10px; }
+.stage__routes { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 14px; }
 .stage__routes a { color: var(--steel); display: inline-flex; align-items: center; min-height: 36px; }
-.home-funnel { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
-.home-funnel h2 { font: 700 clamp(19px, 1.8vw, 25px)/1.15 var(--display); }
-.home-funnel .stage__routes { margin-top: 2px; }
 .stage__show { min-width: 0; }
 .player__screen, .screen { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--ground); }
 .player__screen { aspect-ratio: 1280 / 612; }
@@ -271,18 +268,42 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 
 /* ------------------------------------------------------------ the home page's shelves (scripts/shelves.py) */
 /* Five doors under the stage: what the page holds, each a jump to its shelf. */
-.doors { padding-block: 0 30px; }
-.doors__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.doors__list li { min-width: 0; border-left: 1px solid var(--line); }
-.doors__list li:first-child { border-left: 0; }
-.door { display: block; height: 100%; padding: 16px 18px 18px; text-decoration: none; transition: background-color .14s linear; }
-.doors__list li:first-child .door { padding-left: 0; }
-.door__name { display: block; font: 700 clamp(22px, 1.9vw, 30px)/1.05 var(--display); }
-.door__name::after { content: ""; display: inline-block; width: .42em; height: .42em; margin-left: .38em; border-right: 2px solid var(--steel); border-bottom: 2px solid var(--steel); transform: translateY(-.22em) rotate(45deg); }
-.door__line { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.38; margin-top: 6px; max-width: 22em; text-wrap: pretty; }
-.door:hover .door__name, .door:focus-visible .door__name { text-decoration: underline; text-underline-offset: 4px; }
 
 /* One row of subjects. It stays under the header while the shelves scroll, and filters all of them at once. */
+/* Five links to the five shelves, each with how many it has, and one button that opens the subject buttons. */
+.doors { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; border-top: 1px solid var(--line); padding-block: 10px; margin-bottom: 8px; }
+.doors__list { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.6vw, 44px); }
+.door { position: relative; display: inline-flex; align-items: baseline; gap: .4em; min-height: 44px; padding-block: 10px; text-decoration: none; }
+.door__name { font: 700 clamp(20px, 1.7vw, 27px)/1 var(--display); }
+.door__n { color: var(--muted); font: 400 15px/1 var(--text); font-variant-numeric: tabular-nums; }
+.door::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--steel); transform: scaleX(0); transform-origin: left; transition: transform .2s var(--arrive); }
+.door:hover::after, .door:focus-visible::after { transform: scaleX(1); }
+.doors__sift { appearance: none; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 400 15px/1 var(--text); padding: 8px 14px; border-radius: 3px; cursor: pointer; transition: transform .12s var(--arrive); }
+.doors__sift[hidden] { display: none; }
+.doors__sift::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .18s var(--arrive); }
+.doors__sift[aria-expanded="true"] { color: var(--ink); border-color: var(--muted); }
+.doors__sift[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.doors__sift:hover { color: var(--ink); border-color: var(--muted); }
+.doors__sift:active { transform: scale(.97); }
+.sift:not([hidden]) .sift__b { animation: settle .22s var(--arrive) backwards; }
+.sift__b:nth-child(n+5) { animation-delay: .03s; }
+.sift__b:nth-child(n+8) { animation-delay: .06s; }
+
+/* The first screen arrives once, in reading order: the sentence, the line under it, then the picture. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .stage--home .say { animation: rise .55s var(--arrive) backwards; }
+  .js .stage--home .lede { animation: rise .55s var(--arrive) .07s backwards; }
+  .js .stage--home .stage__routes { animation: rise .55s var(--arrive) .14s backwards; }
+  .js .stage--home .stage__show { animation: rise .7s var(--arrive) .1s backwards; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* A card's picture lifts a little under the pointer, so the card you are about to open is the one that moved. */
+.tile__pic, .book__pic { transition: transform .16s var(--arrive), outline-color .16s linear; }
+@media (hover: hover) and (pointer: fine) {
+  .lead:hover .tile__pic, .tile:hover .tile__pic, .plate__open:hover .tile__pic, .film__open:hover .tile__pic, .book__open:hover .book__pic { transform: translateY(-4px); }
+}
+
 .sift { position: sticky; top: 69px; z-index: 3; background: var(--ground); border-bottom: 1px solid var(--line); }
 .sift[hidden] { display: none; }
 .sift__in { display: flex; align-items: center; gap: 6px; min-height: 52px; overflow-x: auto; scrollbar-width: none; }
@@ -488,10 +509,6 @@ ul.lines.fit { row-gap: 0; }
 .line--repo > a { font: 700 21px/1.15 var(--display); letter-spacing: .005em; }
 
 @media (max-width: 1180px) {
-  .doors__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .doors__list li:nth-child(4) { border-left: 0; }
-  .doors__list li:nth-child(n+4) { border-top: 1px solid var(--line); }
-  .doors__list li:nth-child(4) .door { padding-left: 0; }
   .shelf__head { grid-template-columns: minmax(0, 1fr); }
   .shelf__tools { grid-column: 1; }
   .plates, .films, .films--small, .books, .shelf--map .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -500,22 +517,16 @@ ul.lines.fit { row-gap: 0; }
 }
 @media (max-width: 860px) {
   .sift { top: 57px; }
-  .doors__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .doors__list li { border-left: 0; border-top: 1px solid var(--line); }
-  .doors__list li:nth-child(-n+2) { border-top: 0; }
-  .doors__list li:nth-child(even) { border-left: 1px solid var(--line); }
-  .doors__list li:nth-child(odd) .door { padding-left: 0; }
   .lines--two { grid-template-columns: minmax(0, 1fr); }
   .plates, .films, .films--small, .books, .books--lead, .shelf--map .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shelf { padding-block: 32px 40px; }
 }
 @media (max-width: 520px) {
-  .doors__list, .plates--lead, .books--lead { grid-template-columns: minmax(0, 1fr); }
-  .doors__list li, .doors__list li:nth-child(even) { border-left: 0; }
-  .doors__list li:nth-child(2) { border-top: 1px solid var(--line); }
-  .doors__list li .door { padding-left: 0; }
+  /* On a phone the Play button has to be on the first screen, so the two side links wait in Projects and About. */
+  .stage--home .stage__routes { display: none; }
+  .plates--lead, .books--lead { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .door, .sift__b { transition: none; } }
+
 
 /* ------------------------------------------------------------ about, footer */
 .about { border-top: 1px solid var(--line); padding-block: 36px 64px; }

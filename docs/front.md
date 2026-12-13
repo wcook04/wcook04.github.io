@@ -32,8 +32,12 @@ Rules the shelves follow:
   statements and Lean names inside the papers, and each reader's return address
   `/library/#<id>` keeps working. A reader is listed once, on the Library shelf. Its old
   project tile address (`#p-<alias>`) lands on its library row.
-- **Five doors under the stage** say what the page holds, with counts read from the index.
-- **One subject filter for every shelf.** The row of subjects under the header hides every
+- **The first screen has few things on it.** The stage is the sentence, one line under it, two quiet links
+  (the Funnel video and the CV) and the introduction. Under it is one row: five links to the five shelves,
+  each with its count from the index and no sentence, and one button, Filter by subject. Will, 13 December
+  2026: the first screen had "too much going on", so nothing else goes there.
+- **One subject filter for every shelf.** The subject buttons stay folded until Filter by subject is pressed
+  (or the address names a subject); closing them shows everything again. The row of subjects hides every
   row, on every shelf, that is not about the chosen subject, and opens the folds so every
   match shows. A shelf with nothing on the subject shrinks to its name and one sentence.
   The choice is kept in the address as `?subject=<id>`. Subjects are the index's
@@ -101,7 +105,7 @@ sits on the page with no edge.
 
 ## Pages
 
-- `/`: header; stage (sentence, introduction, CV and Funnel films); five doors; the subject filter; the five
+- `/`: header; stage (sentence, one line, Funnel video and CV links, introduction); five shelf links and the Filter by subject button; the five
   shelves above (`#map` with `#start`, `#all` and each group at `#band-<id>`; `#library`; `#maps`, which also
   answers the old `#interfaces`; `#videos`; `#code`); about (`#about`); footer.
 - `/work/<slug>/`: header; where the page is (All projects, the group, and the previous and next project);

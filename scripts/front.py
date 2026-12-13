@@ -453,16 +453,9 @@ def render_home(model: dict, registry: dict, hub, structured: str, book: Book, i
         <h1 class="say" id="say">{whole(intro["h1"])}</h1>
         <p class="lede">{e(intro["lede"])}</p>
         <ul class="stage__routes" role="list">
+          <li><a href="{e(funnel_stops["short"]["href"])}"{off(funnel_stops["short"]["href"])}>Watch how a proof becomes papers and a video, {e(funnel_stops["short"]["detail"])}</a></li>
           <li>{cv_link}</li>
         </ul>
-        <div class="home-funnel">
-          <h2>How a proof becomes papers and a video</h2>
-          <ul class="stage__routes" role="list">
-            <li><a href="{e(funnel_stops["short"]["href"])}"{off(funnel_stops["short"]["href"])}>Watch the funnel, {e(funnel_stops["short"]["detail"])}</a></li>
-            <li><a href="{e(funnel_stops["long"]["href"])}"{off(funnel_stops["long"]["href"])}>Full film, {e(funnel_stops["long"]["detail"])}</a></li>
-            <li><a href="{e(funnel_stops["example"]["href"])}">Open the example</a></li>
-          </ul>
-        </div>
       </div>
       <div class="stage__show">
         <div class="player" id="player" data-embed="{e(embed)}" data-embed-title="{e(short["label"])}, {e(clock(short["seconds"]))}"{loop_attrs}>
