@@ -50,7 +50,7 @@ For new work, choose a `work_type`, one or more `subjects`, a short `overview` t
 3. For a visitor who chooses a project, start with its `line` and `primary` action. Use `claim`, `limit` and credit together. Reveal ordered `steps` and then a step’s `more` links as needed. A link from a video should still land on its exact step.
 4. Leave complete lists, transcripts, contributions and earlier work in [Every link](../all.html). Preserve ordinary links, keyboard access and history. A fullscreen map needs room for the map. Link to the actual map with its query and fragment intact.
 
-The existing grouped tiles still follow the introduction video. The index below separates the choices for a future layout. Its counts come from the data and will change.
+The home page now prints one shelf per format from this index: Projects, Library, Maps and tools, Videos and Code, under one subject filter. [The home page guide](front.md) has the rules. The grouped project tiles still follow the introduction video. Counts come from the data and will change.
 
 ## Read the index
 

@@ -2,10 +2,11 @@
 
 This repository contains the code for [Will Cook's home page](https://wcook04.github.io/).
 The page links his mathematics research, software and videos. The projects
-have their own repositories, listed below. The home page also links directly to the live interfaces
-and to the [public one-page CV](assets/william-cook-cv.pdf). The web copy omits the direct phone number.
+have their own repositories, listed below. The home page is one page with five shelves (projects,
+the library, maps and tools, videos and code) under one subject filter; [docs/front.md](docs/front.md)
+has its rules. It also links the [public one-page CV](assets/william-cook-cv.pdf). The web copy omits the direct phone number.
 
-Open the [Reading library](https://wcook04.github.io/library/) to find a paper or compare editions.
+Open the [Library shelf](https://wcook04.github.io/#library) to find a paper or compare editions, and the [Reading library](https://wcook04.github.io/library/) to search inside the papers.
 Read [what each work does](docs/inventory.md) or filter the [browse index](browse.json).
 The [portfolio guide](docs/portfolio.md) explains how [portfolio.json](portfolio.json)
 connects the work to videos, transcripts, readers, maps, studies and code. Recent finance

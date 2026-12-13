@@ -211,4 +211,47 @@
     } else idleStart();
     document.addEventListener("visibilitychange", function () { if (document.hidden && idle && !idle.ended) idle.pause(); });
   } else root.classList.remove("moves");
+
+  /* ---- one subject across every shelf ---- */
+  (function sift() {
+    var bar = document.getElementById("sift");
+    if (!bar) return;
+    var buttons = all(".sift__b", bar);
+    var rows = all("[data-s]");
+    var known = buttons.map(function (b) { return b.getAttribute("data-subject"); });
+    function apply(subject, quiet) {
+      if (known.indexOf(subject) < 0) subject = "";
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-subject") === subject)); });
+      rows.forEach(function (row) { row.hidden = !!subject && row.getAttribute("data-s").split(" ").indexOf(subject) < 0; });
+      root.classList.toggle("sifted", !!subject);
+      /* With a subject chosen, every match is shown: the "show the other N" folds stand open and their controls step aside. */
+      all("details.more").forEach(function (d) {
+        if (subject) { if (!d.open) { d.open = true; d.setAttribute("data-sifted", ""); } }
+        else if (d.hasAttribute("data-sifted")) { d.open = false; d.removeAttribute("data-sifted"); }
+      });
+      all("[data-group]").forEach(function (group) { group.hidden = !!subject && !one("[data-s]:not([hidden])", group); });
+      all("[data-shelf]").forEach(function (shelf) {
+        var empty = !!subject && !one("[data-s]:not([hidden])", shelf);
+        shelf.classList.toggle("is-empty", empty);
+        one(".shelf__none", shelf).hidden = !empty;
+      });
+      if (!quiet && window.history && history.replaceState) {
+        var url = new URL(location.href);
+        if (subject) url.searchParams.set("subject", subject); else url.searchParams.delete("subject");
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    }
+    bar.hidden = false;
+    bar.addEventListener("click", function (event) {
+      var b = event.target.closest ? event.target.closest(".sift__b") : null;
+      if (!b) return;
+      var top = bar.getBoundingClientRect().top;
+      apply(b.getAttribute("data-subject"));
+      /* The row is the thing being pressed, so it stays where it is while the shelves under it change. */
+      var first = document.getElementById("map");
+      if (first && top <= 70 && first.getBoundingClientRect().top < 0) window.scrollTo(0, window.scrollY + first.getBoundingClientRect().top - 121);
+    });
+    var asked = new URLSearchParams(location.search).get("subject");
+    if (asked) apply(asked, true);
+  })();
 })();

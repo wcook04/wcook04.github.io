@@ -308,11 +308,8 @@ def with_sheet(head: str, hub) -> str:
 
 
 def header() -> str:
-    """front.py's header, with Every link marked as this page."""
-    top = front.header(home=False)
-    if '<a href="/all.html">' not in top:
-        raise ValueError("front.header() no longer links Every link to /all.html")
-    return top.replace('<a href="/all.html">', '<a href="/all.html" aria-current="page">')
+    """front.py's header. Every link is reached from the footer of every page."""
+    return front.header(home=False)
 
 
 # ------------------------------------------------------------------ pages

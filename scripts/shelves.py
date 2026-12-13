@@ -1,0 +1,326 @@
+"""The home page's shelves: everything a visitor can open, sorted by what it is.
+
+The portfolio index (scripts/portfolio.py) already separates projects, things to read,
+maps and tools, videos and repositories. This module prints one shelf for each, in that
+order, from the index alone, so the home page and the index cannot disagree. Every row
+carries its subjects in `data-s`; the page's script uses them for the subject filter, and
+without the script every row is simply shown. A list longer than its first screenful
+continues behind a native <details>, so nothing is unreachable without JavaScript.
+"""
+from __future__ import annotations
+
+from html import escape as e
+
+# (heading, lede) per library tier, in reading order. The tiers are the library's own.
+LIBRARY_TIERS = (
+    ("research", "Other researchers’ papers", "Their text, with the Lean beside it."),
+    ("companion", "Explanations", "Shorter accounts I wrote of other people’s proofs."),
+    ("essays", "Essays", "Essays on frontier AI, with notes beside each sentence."),
+    ("studies", "Benchmark studies", "What a benchmark’s grader accepts and what it misses."),
+    ("own", "My research", "Papers on eight Erdős problems. Lean checks the proofs. Not peer reviewed."),
+)
+REPOSITORY_KINDS = (
+    ("own", "My repositories"),
+    ("contribution_fork", "Contributions to other people’s projects"),
+    ("earlier", "Earlier work"),
+    ("retired", "Earlier work"),
+)
+FIRST = {"short": 8, "long": 6, "own": 8, "research": 6}
+
+
+def clock(seconds: int | None) -> str:
+    return f"{seconds // 60}:{seconds % 60:02d}" if seconds else ""
+
+
+def off(href: str) -> str:
+    return ' target="_blank" rel="noopener noreferrer"' if href.startswith("http") and not href.startswith("https://wcook04.github.io/") else ""
+
+
+def subjects(item: dict) -> str:
+    return f' data-s="{e(" ".join(item.get("subjects", [])))}"'
+
+
+def picture(pic: dict | None, sizes: str) -> str:
+    if not pic:
+        return ""
+    srcset = ", ".join(f"/{src} {w}w" for w, src in pic["set"])
+    return f'<img src="/{e(pic["src"])}" srcset="{e(srcset)}" sizes="{e(sizes)}" alt="" loading="lazy" decoding="async">'
+
+
+SHOTS = None   # set by render(): the folder of captured previews, scripts/capture_shelf.py
+
+
+def shot(key: str) -> dict | None:
+    """The preview captured for a row that the index gives no picture: assets/front/shelf/<name>-640.webp."""
+    import re
+    name = re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-")
+    base = f"assets/front/shelf/{name}"
+    if SHOTS is None or not (SHOTS / f"{name}-640.webp").is_file():
+        return None
+    sizes = [(w, f"{base}-{w}.webp") for w in (640, 1280) if (SHOTS / f"{name}-{w}.webp").is_file()]
+    return {"src": sizes[0][1], "set": sizes}
+
+
+CARD = "(min-width: 1181px) 24vw, (min-width: 641px) 46vw, 92vw"
+
+
+def more(rows: list[str], first: int, noun: str, cls: str) -> str:
+    """The first few rows, then the rest behind one control that says how many it holds."""
+    if len(rows) <= first + 3:   # a fold that hides one or two rows costs more than it saves
+        first = len(rows)
+    head, rest = rows[:first], rows[first:]
+    out = f'<ul class="{cls}" role="list">{"".join(head)}</ul>'
+    if rest:
+        out += (f'<details class="more"><summary><span class="more__show">Show the other {len(rest)} {e(noun)}</span>'
+                f'<span class="more__hide">Show fewer</span></summary><ul class="{cls}" role="list">{"".join(rest)}</ul></details>')
+    return out
+
+
+def shelf(sid: str, title: str, note: str, body: str, *, aliases: tuple[str, ...] = (), extra: str = "") -> str:
+    old = "".join(f'<span class="anchor" id="{e(a)}"></span>' for a in aliases)
+    return (f'<section class="shelf shelf--{e(sid)} wrap" id="{e(sid)}" aria-labelledby="{e(sid)}-title" data-shelf>{old}'
+            f'<div class="shelf__head"><h2 class="shelf__title" id="{e(sid)}-title">{e(title)}</h2>'
+            f'<p class="shelf__note">{note}</p>{extra}</div>{body}'
+            f'<p class="shelf__none" hidden>Nothing here on this subject.</p></section>')
+
+
+# ---------------------------------------------------------------- the doors and the subject filter
+def doors(index: dict) -> str:
+    browse = index["browse"]
+    reading = len(browse["readers"]) + len(browse["papers"])
+    explore = len(browse["maps"]) + len(browse["tools"]) + len(browse["collections"])
+    rows = (
+        ("#map", "Projects", f'{len(browse["projects"])} projects. Each page goes from a short video to the proof or the code.'),
+        ("#library", "Library", f'{reading} papers and essays. In {len(browse["readers"])}, click a sentence to see its source beside it.'),
+        ("#maps", "Maps and tools", f"{explore} full-screen maps and tools to explore."),
+        ("#videos", "Videos", f'{len(browse["short"])} short videos and {len(browse["long"])} full ones.'),
+        ("#code", "Code", f'{len(browse["repositories"])} repositories on GitHub.'),
+    )
+    items = "".join(f'<li><a class="door" href="{href}"><span class="door__name">{e(name)}</span>'
+                    f'<span class="vh">: </span><span class="door__line">{e(line)}</span></a></li>' for href, name, line in rows)
+    return f'<nav class="doors wrap" aria-label="What is on this page"><ul class="doors__list" role="list">{items}</ul></nav>'
+
+
+def sift(index: dict) -> str:
+    """One row of subjects. It filters every shelf at once; the script shows it, since it does nothing without it."""
+    used = {s for table in ("work", "library", "videos", "destinations") for item in index[table].values() for s in item.get("subjects", [])}
+    names = index["vocabulary"]["subjects"]
+    buttons = '<button type="button" class="sift__b" data-subject="" aria-pressed="true">Everything</button>' + "".join(
+        f'<button type="button" class="sift__b" data-subject="{e(key)}" aria-pressed="false">{e(label)}</button>'
+        for key, label in names.items() if key in used and key != "overview")
+    return (f'<div class="sift" id="sift" hidden><div class="wrap sift__in" role="group" aria-label="Show one subject">'
+            f'<span class="sift__label">Show</span>{buttons}</div></div>')
+
+
+# ---------------------------------------------------------------- projects
+def projects(index: dict, model: dict, tile, lead_card) -> str:
+    intro, work = model["intro"], index["work"]
+    about = {b["id"]: b for b in model["bands"]}
+    listed = index["browse"]["projects"]
+    cards = "".join(lead_card(x).replace('<li class="leads__item"', f'<li class="leads__item"{subjects(work[x["slug"]])}', 1)
+                    for x in model["entries"] if x.get("start"))
+    bands, n = [], 0
+    for band, name in index["topics"].items():
+        slugs = [s for s in listed if work[s]["band"] == band]
+        info = about.get(band, {})
+        if not slugs:
+            # The group has only reading pages now; its old address still lands on the shelf.
+            bands.append(f'<span class="anchor" id="band-{e(band)}"></span>')
+            continue
+        n += 1
+        tiles = []
+        for slug in slugs:
+            entry = model["by_slug"].get(slug)
+            if entry:
+                html = tile(entry, here=False, home=True)
+            else:
+                item = work[slug]
+                pic = shot("work-" + slug)
+                pic = f'<span class="tile__pic">{picture(pic, CARD)}</span>' if pic else ""
+                html = (f'<li class="tiles__item"><a class="tile tile--extra" href="{e(item["href"])}" data-entry="{e(slug)}">{pic}'
+                        f'<span class="tile__name">{e(item["name"])}</span><span class="vh">: </span>'
+                        f'<span class="tile__line">{e(item["line"])}</span></a></li>')
+            tiles.append(html.replace('<li class="tiles__item"', f'<li class="tiles__item"{subjects(work[slug])}', 1))
+        said = f'<p class="band__about">{e(info["about"])}</p>' if info.get("about") else ""
+        aside = f'<p class="band__note">{e(info["note"])}</p>' if info.get("note") else ""
+        bands.append(f'<section class="band band--{e(band)}" aria-labelledby="band-{e(band)}" data-group>'
+                     f'<div class="band__head"><h4 class="band__name" id="band-{e(band)}"><span class="band__n">{n}</span> {e(name)}</h4>{said}{aside}</div>'
+                     f'<ul class="tiles" role="list">{"".join(tiles)}</ul></section>')
+    # Reading pages left the project list for the library. Their old tile addresses land on the library row.
+    body = (f'<div class="starts" id="start" data-group><div class="starts__head"><h3 class="starts__title">{e(intro["start_title"])}</h3>'
+            f'<p class="starts__note">{e(intro["start_note"])}</p></div><ul class="leads" role="list">{cards}</ul></div>'
+            f'<h3 class="map__all" id="all">All {len(listed)}, by group</h3><div class="bands">{"".join(bands)}</div>')
+    note = f'{len(listed)} projects. Each has its own page, with its videos, website, papers and code in order from the quickest look to the most detail.'
+    return shelf("map", "Projects", e(note), body, aliases=("projects", "explore", "films"))
+
+
+# ---------------------------------------------------------------- library
+def book(key: str, item: dict, *, pic: dict | None = None, material: str = "", lead: bool = False, aliases: str = "") -> str:
+    links = [f'<a href="{e(v["href"])}"{off(v["href"])}>{e(v["label"])}</a>' for v in item.get("versions", [])]
+    if item.get("map") and not any(v["href"] == item["map"] for v in item.get("versions", [])):
+        links.append(f'<a href="{e(item["map"])}"{off(item["map"])}>Argument map</a>')
+    acts = f'<span class="book__acts">{"".join(links)}</span>' if len(links) > 1 else ""
+    pic = f'<span class="book__pic{" book__pic--page" if item["format"] == "paper" else ""}">{picture(pic, "(min-width: 861px) 44vw, 92vw" if lead else CARD)}</span>' if pic else ""
+    said = f'<span class="book__line">{e(item["sentence"])}</span>' if lead else ""
+    return (f'<li class="book{" book--lead" if lead else ""}" id="lib-{e(key)}"{subjects(item)}>{aliases}'
+            f'<a class="book__open" href="{e(item["href"])}"{off(item["href"])}>{pic}<span class="book__title">{e(item["title"])}</span></a>'
+            f'<span class="book__by">{e(names(item["authors"]))}<span class="book__kind">{e(material)}</span></span>'
+            f'{said}{acts}</li>')
+
+
+def names(authors: list[str]) -> str:
+    """A long author list is cut after three names and says how many it leaves out; the reader prints all of them."""
+    return ", ".join(authors) if len(authors) <= 4 else f'{", ".join(authors[:3])} and {len(authors) - 3} others'
+
+
+def library(index: dict, model: dict) -> str:
+    lib, dest, materials = index["library"], index["destinations"], index["vocabulary"]["materials"]
+    readers = {d["library_id"]: d.get("picture") for d in dest.values() if d.get("library_id") and d["kind"] == "reader"}
+    # Old tile addresses of reading pages that are no longer in the project list.
+    listed = set(index["browse"]["projects"])
+    old: dict[str, str] = {}
+    for entry in model["entries"]:
+        if entry["slug"] in listed:
+            continue
+        spans = "".join(f'<span class="anchor" id="p-{e(a)}"></span>' for a in entry.get("aliases", []))
+        ids = index["work"][entry["slug"]].get("library_ids") or []
+        old[ids[0] if ids else ""] = old.get(ids[0] if ids else "", "") + spans
+    order = index["browse"]["readers"] + index["browse"]["papers"]
+
+    def row(k: str, lead: bool = False) -> str:
+        return book(k, lib[k], pic=shot("lib-" + k) or readers.get(k), material=materials.get(lib[k]["material"], ""), lead=lead, aliases=old.pop(k, ""))
+
+    leads = "".join(row(k, True) for k in order if lib[k]["tier"] == "lead")
+    groups = [f'<div class="reads reads--lead" data-group><ul class="books books--lead" role="list">{leads}</ul></div>'] if leads else []
+    for tier, title, lede in LIBRARY_TIERS:
+        rows = [row(k) for k in order if lib[k]["tier"] == tier]
+        if rows:
+            groups.append(f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">{e(title)}</h3>'
+                          f'<p class="reads__note">{e(lede)}</p></div>{more(rows, FIRST.get(tier, 8), "papers", "books")}</div>')
+
+    def report(k: str) -> str:
+        d = dest[k]
+        project = index["work"][d["projects"][0]]["name"] if d.get("projects") else d["label"]
+        title = d.get("context") or project
+        kind = "" if d["label"].startswith("Open ") or d["label"] == title else f'<span class="book__by">{e(d["label"])}</span>'
+        pic = shot(k) or d.get("picture")
+        pic = f'<span class="book__pic">{picture(pic, CARD)}</span>' if pic else ""
+        return (f'<li class="book"{subjects(d)}><a class="book__open" href="{e(d["href"])}"{off(d["href"])}>{pic}'
+                f'<span class="book__title">{e(title)}</span></a>{kind}</li>')
+
+    reports = [report(k) for k in index["browse"]["studies"] + index["browse"]["publications"]]
+    if reports:
+        groups.append(f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">Study reports</h3>'
+                      f'<p class="reads__note">Written results of my own experiments, and the weekly markets issue.</p></div>'
+                      f'<ul class="books" role="list">{"".join(reports)}</ul></div>')
+    stray = "".join(old.values())
+    searchable = sum(1 for k in order if lib[k].get("search"))
+    note = (f'{len(order)} papers and essays. In {len(index["browse"]["readers"])} of them you click a sentence and its Lean statement '
+            f'or its source opens beside the text.')
+    extra = (f'<p class="shelf__tools"><a href="{e(index["home"]["library"])}">Search the statements and Lean names in {searchable} papers</a></p>')
+    return shelf("library", "Library", e(note), stray + "".join(groups), aliases=("reading",), extra=extra)
+
+
+# ---------------------------------------------------------------- maps and tools
+def explore(index: dict) -> str:
+    dest, browse = index["destinations"], index["browse"]
+    keys = browse["maps"] + browse["tools"] + browse["collections"]
+    pics = {k: shot(k) or dest[k].get("picture") for k in keys}
+    shown = [k for k in keys if dest[k].get("picture")]
+    inside = [k for k in keys if not dest[k].get("picture")]
+
+    def name(d: dict) -> str:
+        return d["label"] if not d.get("qualify_label") or not d.get("context") else f'{d["context"]} · {d["label"]}'
+
+    def plate(k: str) -> str:
+        pic = f'<span class="tile__pic plate__pic">{picture(pics[k], CARD)}</span>' if pics[k] else ""
+        return (f'<li class="plate"{subjects(dest[k])}><a class="plate__open" href="{e(dest[k]["href"])}"{off(dest[k]["href"])}>{pic}'
+                f'<span class="plate__name">{e(name(dest[k]))}</span><span class="vh">: </span>'
+                f'<span class="plate__line">{e(dest[k]["summary"])}</span></a></li>')
+
+    body = f'<div data-group><ul class="plates plates--lead" role="list">{"".join(plate(k) for k in shown)}</ul></div>'
+    if inside:
+        body += (f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">Argument maps inside the readers</h3>'
+                 f'<p class="reads__note">Each draws one paper’s results and what each one depends on.</p></div>'
+                 f'{more([plate(k) for k in inside], 8, "argument maps", "plates plates--small")}</div>')
+    note = f"{len(keys)} maps and tools. Each opens full screen. Pick something on the map and it shows what that thing depends on."
+    return shelf("maps", "Maps and tools", e(note), body, aliases=("interfaces",))
+
+
+# ---------------------------------------------------------------- videos
+def videos(index: dict) -> str:
+    vids, browse = index["videos"], index["browse"]
+
+    def film(key: str) -> str:
+        v = vids[key]
+        nxt = next((vids[k] for k in v.get("leads_to", []) if k in vids), None)
+        extra = []
+        if nxt:
+            extra.append(f'<a href="{e(nxt["href"])}"{off(nxt["href"])} aria-label="Full video of {e(v["title"])}, {e(clock(nxt["seconds"]))}">Full video, {e(clock(nxt["seconds"]))}</a>')
+        if v["transcript"].get("href"):
+            extra.append(f'<a href="{e(v["transcript"]["href"])}" aria-label="Transcript of {e(v["title"])}">Transcript</a>')
+        if v.get("routes"):
+            extra.append(f'<a href="{e(v["routes"][0])}" aria-label="Project page for {e(v["title"])}">Project</a>')
+        return (f'<li class="film"{subjects(v)}><a class="film__open" href="{e(v["href"])}"{off(v["href"])}>'
+                f'<span class="tile__pic film__pic">{picture(v.get("poster"), "(min-width: 1181px) 24vw, (min-width: 641px) 46vw, 92vw")}'
+                f'<span class="film__len">{e(clock(v["seconds"]))}</span></span>'
+                f'<span class="film__title">{e(v["title"])}</span></a>'
+                f'<span class="film__more">{"".join(extra)}</span></li>')
+
+    def row(key: str) -> str:
+        v = vids[key]
+        script = (f'<span class="film__more"><a href="{e(v["transcript"]["href"])}" aria-label="Transcript of {e(v["title"])}">Transcript</a></span>'
+                  if v["transcript"].get("href") else "")
+        return (f'<li class="film film--small"{subjects(v)}><a class="film__open" href="{e(v["href"])}"{off(v["href"])}>'
+                f'<span class="tile__pic film__pic">{picture(v.get("poster"), CARD)}'
+                f'<span class="film__len">{e(clock(v["seconds"]))}</span></span>'
+                f'<span class="film__title">{e(v["title"])}</span></a>{script}</li>')
+
+    short = more([film(k) for k in browse["short"]], FIRST["short"], "short videos", "films")
+    full = more([row(k) for k in browse["long"]], 5, "full videos", "films films--small")
+    body = (f'<div data-group><h3 class="reads__title vh">Short videos</h3>{short}</div>'
+            f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">Full videos</h3>'
+            f'<p class="reads__note">The same projects at full length, from ten minutes to half an hour.</p></div>{full}</div>')
+    if browse["earlier"]:
+        body += (f'<details class="more more--quiet" data-group><summary><span class="more__show">Show {len(browse["earlier"])} earlier versions</span>'
+                 f'<span class="more__hide">Hide the earlier versions</span></summary>'
+                 f'<ul class="films films--small" role="list">{"".join(row(k) for k in browse["earlier"])}</ul></details>')
+    note = f'{len(browse["short"])} short videos of about two minutes and {len(browse["long"])} full ones. They open on YouTube.'
+    return shelf("videos", "Videos", e(note), body)
+
+
+# ---------------------------------------------------------------- code
+def code(index: dict) -> str:
+    dest, keys = index["destinations"], index["browse"]["repositories"]
+    groups, seen = [], set()
+    for kind, title in REPOSITORY_KINDS:
+        if title in seen:
+            continue
+        seen.add(title)
+        kinds = {k for k, t in REPOSITORY_KINDS if t == title}
+        rows = []
+        for key in keys:
+            d = dest[key]
+            if d["repository_kind"] not in kinds:
+                continue
+            up = f' <span class="line__from">from {e(d["upstream"])}</span>' if isinstance(d.get("upstream"), str) else ""
+            poster = next((index["work"][p].get("tile_poster") for p in d.get("projects", []) if p in index["work"] and index["work"][p].get("tile_poster")), None)
+            thumb = f'<span class="tile__pic line__pic">{picture(poster, "150px")}</span>' if poster else '<span class="line__pic line__pic--none" aria-hidden="true"></span>'
+            rows.append(f'<li class="line line--repo"{subjects(d)}>{thumb}<a href="{e(d["href"])}"{off(d["href"])} translate="no">{e(d["label"].split("/", 1)[-1])}</a>'
+                        f'<span class="line__said">{e(d["summary"])}{up}</span></li>')
+        if not rows:
+            continue
+        if kind == "own":
+            groups.append(f'<div data-group><h3 class="reads__title vh">{e(title)}</h3>{more(rows, FIRST["own"], "repositories", "lines lines--two")}</div>')
+        else:
+            groups.append(f'<details class="more more--quiet" data-group><summary><span class="more__show">{e(title)}, {len(rows)}</span>'
+                          f'<span class="more__hide">Hide {e(title[0].lower() + title[1:])}</span></summary>'
+                          f'<ul class="lines lines--two" role="list">{"".join(rows)}</ul></details>')
+    note = f"{len(keys)} repositories on GitHub: the source of each website, the Lean proofs, and the scripts behind each study."
+    return shelf("code", "Code", e(note), "".join(groups))
+
+
+def render(index: dict, model: dict, tile, lead_card, root=None) -> str:
+    global SHOTS
+    SHOTS = root / "assets" / "front" / "shelf" if root is not None else None
+    return "".join((sift(index), projects(index, model, tile, lead_card), library(index, model), explore(index), videos(index), code(index)))

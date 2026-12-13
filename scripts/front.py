@@ -285,9 +285,11 @@ def header(*, home: bool, project: bool = False) -> str:
       <a class="brand" href="/"{current}><img src="/assets/favicon.svg" alt="" width="28" height="28"><span translate="no">Will Cook</span></a>
       <nav class="top__nav" aria-label="Main">
         <a href="{there}#map"{inside}>Projects</a>
-        <a href="{LIBRARY}">Library</a>
+        <a href="{there}#library">Library</a>
+        <a href="{there}#maps">Maps</a>
+        <a href="{there}#videos">Videos</a>
+        <a href="{there}#code">Code</a>
         <a href="{there}#about">About</a>
-        <a href="/all.html">Every link</a>
       </nav>
     </div>
   </header>'''
@@ -296,6 +298,7 @@ def header(*, home: bool, project: bool = False) -> str:
 def footer() -> str:
     return '''<footer class="foot wrap">
     <a href="/all.html">Every video, paper, website and repository on one page</a>
+    <a href="/library/">Search inside the library’s papers</a>
     <a href="/all.html#terms">Glossary</a>
     <a href="https://github.com/wcook04/wcook04.github.io" target="_blank" rel="noopener noreferrer">This site’s source</a>
   </footer>'''
@@ -416,7 +419,8 @@ def render_interfaces(model: dict) -> str:
     </section>'''
 
 
-def render_home(model: dict, registry: dict, hub, structured: str, book: Book) -> str:
+def render_home(model: dict, registry: dict, hub, structured: str, book: Book, index: dict) -> str:
+    import shelves
     intro = model["intro"]
     owner = registry["owner"]
     short, long = intro["short"], intro["long"]
@@ -449,7 +453,6 @@ def render_home(model: dict, registry: dict, hub, structured: str, book: Book) -
         <h1 class="say" id="say">{whole(intro["h1"])}</h1>
         <p class="lede">{e(intro["lede"])}</p>
         <ul class="stage__routes" role="list">
-          <li><a href="#interfaces">Open the interfaces</a></li>
           <li>{cv_link}</li>
         </ul>
         <div class="home-funnel">
@@ -471,8 +474,8 @@ def render_home(model: dict, registry: dict, hub, structured: str, book: Book) -
         </div>
       </div>
     </section>
-    {render_interfaces(model)}
-    {project_map(model, current=None, title=intro["map_title"], note=intro["map_note"])}
+    {shelves.doors(index)}
+    {shelves.render(index, model, tile, lead_card, book.root)}
     <section class="about wrap" id="about" aria-labelledby="about-title">
       <span class="anchor" id="contact"></span>
       <h2 class="about__title" id="about-title">About</h2>
@@ -556,11 +559,14 @@ def render_entry(model: dict, entry: dict, hub, book: Book) -> str:
 '''
 
 
-def pages(registry: dict, root: Path, structured: str, hub) -> dict[str, str]:
-    """Every page this module owns, by path."""
+def pages(registry: dict, root: Path, structured: str, hub, index: dict | None = None) -> dict[str, str]:
+    """Every page this module owns, by path. The home page's shelves are printed from the portfolio index."""
     book = Book(registry["_canonical_v3"], root)
     model = resolve(load(root), book)
-    out = {"index.html": render_home(model, registry, hub, structured, book)}
+    if index is None:
+        import portfolio
+        index = portfolio.build(registry["_canonical_v3"], root)
+    out = {"index.html": render_home(model, registry, hub, structured, book, index)}
     for entry in model["entries"]:
         out[entry["path"] + "index.html"] = render_entry(model, entry, hub, book)
     return out

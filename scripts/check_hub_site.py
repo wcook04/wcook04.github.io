@@ -33,7 +33,7 @@ REQUIRED = {
     "llms.txt", "agent-guide.md", "plectis-paths.txt", "robots.txt", "sitemap.xml",
     "sitemap-home.xml", "favicon.ico", "assets/hub.css", "assets/explorer.css",
     "assets/explore.js", "assets/explore-model.js", "assets/redirect.js", "assets/door-art.css",
-    "scripts/browse.py", "browse.json", "docs/inventory.md",
+    "scripts/browse.py", "scripts/shelves.py", "scripts/capture_shelf.py", "browse.json", "docs/inventory.md",
     "portfolio.json", "content/public-sources.json", "scripts/portfolio.py", "docs/portfolio.md",
     "front.json", "assets/front.css", "assets/front.js", "assets/front-init.js", "scripts/front.py",
     "assets/register.css", "scripts/register.py", "assets/william-cook-cv.pdf",
@@ -47,9 +47,9 @@ ALLOWED = REQUIRED | PRODUCTION_REQUIRED | {
     "assets/favicon-32.png", "assets/apple-touch-icon.png", "scripts/capture_cards.py",
     "scripts/check_explorer_model.js", "scripts/build_portable.py", "tests/__init__.py", "requirements.txt",
 }
-ALLOWED_DIRS = ("assets/fonts/", "assets/films/", "assets/sites/", "assets/logos/", "assets/family/marks/",
+ALLOWED_DIRS = ("scripts/shelf_recipes/", "assets/fonts/", "assets/films/", "assets/sites/", "assets/logos/", "assets/family/marks/",
                 "assets/front/", "content/transcripts/", "docs/", "work/")
-FRONT_MEDIA = ("assets/front/loops/", "assets/front/posters/", "assets/front/plates/", "assets/front/intro/", "assets/front/cards/")
+FRONT_MEDIA = ("assets/front/loops/", "assets/front/posters/", "assets/front/plates/", "assets/front/intro/", "assets/front/cards/", "assets/front/shelf/")
 PROJECT_PATHS = ("library/", "weekly-markets/", "vp-vnp-reader/", "riemann-hypothesis-reader-v2/",
                  "riemann-hypothesis-reader/", "frontier-essay-reader/", "zeta-certificate-explorer/", "plectis-atlas/", "plectis-zenith/", "practical-formal-verification/",
                  "lean-exposition-site/", "proof-reader/", "microcosm-substrate/",
@@ -169,8 +169,11 @@ def validate_landing(files, view: dict) -> list[str]:
     except (KeyError, ValueError) as exc:
         return errors + ["front.json: " + str(exc)]
     tiles = [a.get("href") for a in home.all("a") if a.get("class") == "tile"]
-    expected = ["/work/" + entry["slug"] + "/" for entry in front["entries"]]
-    if tiles != expected: errors.append("index.html: the map must hold one tile per project, in front.json's order")
+    # Reading pages are on the Library shelf, not among the project tiles.
+    expected = ["/work/" + entry["slug"] + "/" for entry in front["entries"] if entry.get("section") != "reading"]
+    if tiles != expected: errors.append("index.html: the Projects shelf must hold one tile per project, in front.json's order")
+    for shelf in ("map", "library", "maps", "videos", "code"):
+        if shelf not in home.ids: errors.append("index.html: missing shelf: " + shelf)
     for address in expected:
         if address.lstrip("/") + "index.html" not in pages: errors.append("missing project page: " + address)
     for video, address in front.get("videos", {}).items():

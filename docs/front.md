@@ -7,13 +7,60 @@ Its look and behaviour are `assets/front.css`, `assets/front.js` and
 `assets/front-init.js`. Change the data or the builder, then run
 `python3 scripts/build_hub.py`. Never edit `index.html` or `work/*/index.html` by hand.
 
-## Which list to use
+## The home page is one page with five shelves (13 December 2026)
 
-Use the [portfolio guide](portfolio.md) for the next frontend. The existing strip and
-tiles preserve published addresses. The new index can group work by activity,
-keep reader-only pages out of the main project list and point to work that
-has a register entry without a separate page. The shared header links directly
-to the reading library. The register also lists transcripts by edition.
+Everything a visitor can open is on the home page, sorted by what it is. The shelves
+are printed by [`scripts/shelves.py`](../scripts/shelves.py) from the portfolio index
+([portfolio guide](portfolio.md)), so the page and the index cannot disagree. A test
+fails if any row of `browse.json` cannot be opened from the home page.
+
+| Shelf | Address | Holds | How it is set |
+| --- | --- | --- | --- |
+| Projects | `/#map` | Three places to start, then every project by group. Reading pages are not here. | Video stills, five to a row on a wide screen |
+| Library | `/#library` | Every paper, reader, essay, benchmark study and study report | The real page or the paper's first page, with a serif title; the two lead papers large |
+| Maps and tools | `/#maps` | Full-screen maps, online tools, the Proof Reader collection, then the argument maps inside readers | Pictures of the real map; the first two larger |
+| Videos | `/#videos` | Short videos with their full video, transcript and project; full videos; earlier versions | Posters with the running time on them |
+| Code | `/#code` | Repositories: mine, contributions to other people's projects, earlier work | The repository's name beside its project's picture |
+
+Rules the shelves follow:
+
+- **The header is the same on every page and on every sister site.** The first thing in
+  it, top left, is the plait and "Will Cook", and it opens this home page. Its links are
+  the five shelves and About. Every link (`all.html`) and the library's statement search
+  (`/library/`) are in the footer of every page.
+- **The library's catalogue is the Library shelf.** `/library/` stays for searching
+  statements and Lean names inside the papers, and each reader's return address
+  `/library/#<id>` keeps working. A reader is listed once, on the Library shelf. Its old
+  project tile address (`#p-<alias>`) lands on its library row.
+- **Five doors under the stage** say what the page holds, with counts read from the index.
+- **One subject filter for every shelf.** The row of subjects under the header hides every
+  row, on every shelf, that is not about the chosen subject, and opens the folds so every
+  match shows. A shelf with nothing on the subject shrinks to its name and one sentence.
+  The choice is kept in the address as `?subject=<id>`. Subjects are the index's
+  vocabulary; each row prints them in `data-s`. The row is hidden without JavaScript, when
+  every row is simply shown.
+- **Show a screenful, then say how many more.** A list longer than its first rows
+  continues behind one control: "Show the other 10 short videos". It is a native
+  `<details>`, so it opens without JavaScript. Never cut a list with an ellipsis.
+- **Every row is a picture of the real thing, with its name under it** (Will, 13 December
+  2026: "Definitely not just titles and then description. It should just be visual."). A
+  project shows a still from its video, a reader or map shows the real page, a paper
+  shows the top of its first page on bone, a video shows its poster, and a repository
+  shows the picture of the project it belongs to. Under the picture: the name, at most
+  one quiet line, and the links that open its other forms. No shelf is a list of
+  titles with descriptions.
+- **A row with no picture in the index gets a captured one.**
+  [`scripts/capture_shelf.py`](../scripts/capture_shelf.py) opens the live page (or
+  renders the PDF's first page) and writes `assets/front/shelf/<name>-640|1280.webp`;
+  `shelves.py` picks it up by name. Run it after adding a reader, map, paper or study,
+  and again with a name to refresh one. Look at each new capture before committing: a
+  first-visit tour or a loading state is not a preview.
+- **Words:** a shelf's note says how many things it holds and what happens when one is
+  opened. No label names a state of mind; counts are computed, never typed.
+
+To add a shelf row, add the work to the index (see the portfolio guide). To change what a
+row shows, edit `scripts/shelves.py`. Styles are the "shelves" part of `assets/front.css`;
+the filter is the last part of `assets/front.js`.
 
 ## The idea
 
@@ -40,8 +87,9 @@ sits on the page with no edge.
 
 ## Pages
 
-- `/`: header; stage (sentence, introduction, CV and Funnel films); direct interface links (`#interfaces`); map (`#map`): three places to start (`#start`), then every project
-  by group (`#all`, each group at `#band-<id>`); about (`#about`); footer.
+- `/`: header; stage (sentence, introduction, CV and Funnel films); five doors; the subject filter; the five
+  shelves above (`#map` with `#start`, `#all` and each group at `#band-<id>`; `#library`; `#maps`, which also
+  answers the old `#interfaces`; `#videos`; `#code`); about (`#about`); footer.
 - `/work/<slug>/`: header; where the page is (All projects, the group, and the previous and next project);
   stage (name, claim, stated limit, credit, one filled control that opens the thing itself, the video's own loop);
   the strip of levels; the previous and next project with pictures; the site in one sentence with links home;

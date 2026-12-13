@@ -918,10 +918,10 @@ def render_index(registry: dict, glossary: dict | None = None) -> str:
     return front_pages(registry)["index.html"]
 
 
-def front_pages(registry: dict) -> dict[str, str]:
+def front_pages(registry: dict, index: dict | None = None) -> dict[str, str]:
     from types import SimpleNamespace
     import front
-    return front.pages(registry, ROOT, structured_data(registry), SimpleNamespace(versioned=versioned))
+    return front.pages(registry, ROOT, structured_data(registry), SimpleNamespace(versioned=versioned), index)
 
 
 def render_static_catalogue(registry: dict, glossary: dict | None = None, *, index=None) -> str:
@@ -1128,7 +1128,7 @@ def outputs(registry: dict, glossary: dict | None = None, *, include_redirects: 
     import browse
     index = portfolio.build(registry["_canonical_v3"], ROOT)
     listing = browse.listing(index)
-    pages = dict(front_pages(registry))
+    pages = dict(front_pages(registry, index))
     pages.update({
         "all.html": render_static_catalogue(registry, glossary, index=index),
         "portfolio.json": portfolio.encode(index),

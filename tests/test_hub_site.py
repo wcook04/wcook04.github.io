@@ -9,6 +9,7 @@ from hashlib import sha256
 from unittest.mock import patch
 import importlib.util
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -339,8 +340,19 @@ class HubTests(unittest.TestCase):
         parsed = CHECK.Page(page)
         tiles = [a.get("href") for a in parsed.all("a") if a.get("class") == "tile"]
         entries = json.loads(self.files["front.json"])["entries"]
-        self.assertEqual(len(tiles), len(entries))
+        # Reading pages are rows on the Library shelf; every other entry is a project tile.
+        self.assertEqual(len(tiles), sum(entry.get("section") != "reading" for entry in entries))
         self.assertGreaterEqual(len(entries), 21)
+        # One page, five shelves: every row of browse.json can be opened from the home page.
+        browse = json.loads(self.files["browse.json"])
+        hrefs = {a.get("href") for a in parsed.all("a")}
+        missing = [row["key"] for row in browse["items"] if row["href"] not in hrefs]
+        self.assertEqual(missing, [])
+        for shelf in ("map", "library", "maps", "videos", "code"):
+            self.assertIn(shelf, parsed.ids)
+        # Every row that the subject filter can hide names subjects from the shared vocabulary.
+        named = set(re.findall(r'data-s="([^"]*)"', page))
+        self.assertTrue(named and all(set(value.split()) <= set(browse["subjects"]) for value in named))
         self.assertTrue(all(href.lstrip("/") + "index.html" in self.files for href in tiles))
         self.assertNotIn("ytimg", page)
 
