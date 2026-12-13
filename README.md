@@ -5,10 +5,16 @@ The page links his mathematics research, software and videos. The projects
 have their own repositories, listed below. The home page also links directly to the live interfaces
 and to the [public one-page CV](assets/william-cook-cv.pdf). The web copy omits the direct phone number.
 
+Open the [Reading library](https://wcook04.github.io/library/) to find a paper or compare editions.
+Read [what each work does](docs/inventory.md) or filter the [browse index](browse.json).
+The [portfolio guide](docs/portfolio.md) explains how [portfolio.json](portfolio.json)
+connects the work to videos, transcripts, readers, maps, studies and code. Recent finance
+and model experiments have [direct links in the register](all.html#recent).
+
 The page opens with one sentence and the [short introduction](https://www.youtube.com/watch?v=f7VD4vebw-c)
 video, which plays in the page in YouTube's player once Play is pressed. Under it are three projects to start with,
-then every project in five groups, in the order of the [full introduction](https://www.youtube.com/watch?v=FwgaZYH2otY)
-with newer projects added to their groups. Each project has its own page, with links back to the whole list and to the projects either side. It opens with a strip of levels,
+then the project pages in five groups, in the order of the [full introduction](https://www.youtube.com/watch?v=FwgaZYH2otY)
+with newer projects added to their groups. Each of these pages has links back to the whole list and to the projects either side. It opens with a strip of levels,
 from a short video on the left to the full video, the website, the paper, the
 proof and the code on the right, so a visitor chooses how deep to go.
 
@@ -228,6 +234,10 @@ rebuilding. The check rejects images that the page no longer uses. Keep the
 images for the earlier introductions, which are still listed on the page.
 
 ## Repository map
+
+- [Portfolio guide](docs/portfolio.md) and [generated index](portfolio.json) for building a new frontend or finding the sources behind a project.
+- [Browse builder](scripts/browse.py) for the filters and [generated inventory](docs/inventory.md).
+- [Portfolio builder](scripts/portfolio.py) and [public source extract](content/public-sources.json) for comparing the library and released transcripts with the site.
 
 - [`sites.json`](sites.json), [`glossary.json`](glossary.json), [`explorer.json`](explorer.json): The lists to edit when a project, video, term or question changes.
 - [`front.json`](front.json): The words and order of the home page and the project pages, and the address each video's description links to.

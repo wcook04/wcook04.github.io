@@ -234,6 +234,183 @@
    "url": "https://wcook04.github.io/safety-core/"
   },
   {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Alibrary",
+   "name": "Reading library",
+   "url": "https://wcook04.github.io/library/",
+   "description": "Find a paper, explanation, essay or study. The library distinguishes searchable text from titles and links."
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Aerdos-257-reader",
+   "name": "Erdős #257 Reader",
+   "url": "https://wcook04.github.io/erdos-257-reader/"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://wcook04.github.io/#resource-paper%3Aerdos-257-exposition",
+   "name": "Erdős #257 · Exposition",
+   "url": "https://wcook04.github.io/practical-formal-verification/papers/erdos257-expository-sums-never-fractions.pdf"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://wcook04.github.io/#resource-paper%3Aerdos-257-paper",
+   "name": "Erdős #257 · Paper for experts",
+   "url": "https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://wcook04.github.io/#resource-paper%3Aerdos-257-record",
+   "name": "Erdős #257 · Research record",
+   "url": "https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Aeuler-blow-up-site",
+   "name": "Euler blow-up · Their paper",
+   "url": "https://wcook04.github.io/library/euler/"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Anavier-stokes-blow-up-site",
+   "name": "Navier–Stokes blow-up · Their paper",
+   "url": "https://wcook04.github.io/library/navier-stokes/"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Avp-vnp-site",
+   "name": "VP versus VNP · Choose a paper",
+   "url": "https://wcook04.github.io/vp-vnp-reader/"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Avp-vnp-reader",
+   "name": "vp-vnp-reader",
+   "url": "https://github.com/wcook04/vp-vnp-reader",
+   "codeRepository": "https://github.com/wcook04/vp-vnp-reader",
+   "description": "Compare two papers about the size of arithmetic circuits"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Ariemann-hypothesis-rubinstein",
+   "name": "Riemann Hypothesis reader · Read Rubinstein’s outline",
+   "url": "https://wcook04.github.io/riemann-hypothesis-reader-v2/"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Ariemann-hypothesis-reader",
+   "name": "riemann-hypothesis-reader",
+   "url": "https://github.com/wcook04/riemann-hypothesis-reader",
+   "codeRepository": "https://github.com/wcook04/riemann-hypothesis-reader",
+   "description": "Read two accounts of the proposed proof beside the Lean source"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Areader-websites-riemann-hypothesis-reader",
+   "name": "Reader websites · Riemann Hypothesis reader",
+   "url": "https://wcook04.github.io/riemann-hypothesis-reader/"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Areader-websites-hilbert-space",
+   "name": "Reader websites · Hilbert Space Reader",
+   "url": "https://wcook04.github.io/library/isp-hilbert-spaces/"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Amedagentbench-site",
+   "name": "MedAgentBench study · Website",
+   "url": "https://wcook04.github.io/medagentbench-reader/"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://wcook04.github.io/#resource-paper%3Amedagentbench-paper",
+   "name": "MedAgentBench study · Paper",
+   "url": "https://wcook04.github.io/medagentbench-reader/medagentbench-potassium-task.pdf"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Amedagentbench-reader",
+   "name": "medagentbench-reader",
+   "url": "https://github.com/wcook04/medagentbench-reader",
+   "codeRepository": "https://github.com/wcook04/medagentbench-reader",
+   "description": "A script that reads one page of results passes all 30 released cases"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://wcook04.github.io/#resource-site%3Afaithformbench-site",
+   "name": "FaithformBench Reader · Website",
+   "url": "https://wcook04.github.io/faithformbench-reader/"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Afaithformbench-reader",
+   "name": "faithformbench-reader",
+   "url": "https://github.com/wcook04/faithformbench-reader",
+   "codeRepository": "https://github.com/wcook04/faithformbench-reader",
+   "description": "A wrong step adds a number. In two thirds of false positives, the Lean omits it."
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Apdd-spec-change-map",
+   "name": "pdd-spec-change-map",
+   "url": "https://github.com/wcook04/pdd-spec-change-map",
+   "codeRepository": "https://github.com/wcook04/pdd-spec-change-map",
+   "description": "What three corrected clauses changed in a login contract"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://wcook04.github.io/#resource-paper%3Acode-ontology-bridge-paper",
+   "name": "Code Ontology Bridge · Paper",
+   "url": "https://github.com/wcook04/code-ontology-bridge/blob/main/docs/case-study.pdf"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Aglean-description-staleness",
+   "name": "glean-description-staleness",
+   "url": "https://github.com/wcook04/glean-description-staleness",
+   "codeRepository": "https://github.com/wcook04/glean-description-staleness",
+   "description": "After an edit, which sentences about other files to reread"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Aedit-view",
+   "name": "edit-view",
+   "url": "https://github.com/wcook04/edit-view",
+   "codeRepository": "https://github.com/wcook04/edit-view",
+   "description": "An edit can remove text that its monitor is never shown"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Aweekly-markets",
+   "name": "weekly-markets",
+   "url": "https://github.com/wcook04/weekly-markets",
+   "codeRepository": "https://github.com/wcook04/weekly-markets",
+   "description": "Published issue and interactive charts."
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Amarketfill-audit",
+   "name": "marketfill-audit",
+   "url": "https://github.com/wcook04/marketfill-audit",
+   "codeRepository": "https://github.com/wcook04/marketfill-audit",
+   "description": "Compare exchange timestamps with recorder arrival times."
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://wcook04.github.io/#resource-paper%3Amonth-swaps",
+   "name": "Naming Monday, Looking Up Thursday",
+   "url": "https://github.com/wcook04/month-swap-study/releases/download/v0.1.16/month-swaps.pdf"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Amonth-swap-study",
+   "name": "month-swap-study",
+   "url": "https://github.com/wcook04/month-swap-study",
+   "codeRepository": "https://github.com/wcook04/month-swap-study",
+   "description": "Weekday edits, chart lookups and reproducible model runs."
+  },
+  {
    "@type": "ItemList",
    "@id": "https://wcook04.github.io/#resources",
    "name": "Projects, papers and source code",
@@ -446,6 +623,188 @@
      "position": 30,
      "item": {
       "@id": "https://wcook04.github.io/#resource-site%3Asafety-core"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 31,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Alibrary"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 32,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Aerdos-257-reader"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 33,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Aerdos-257-exposition"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 34,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Aerdos-257-paper"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 35,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Aerdos-257-record"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 36,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Aeuler-blow-up-site"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 37,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Anavier-stokes-blow-up-site"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 38,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Avp-vnp-site"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 39,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Avp-vnp-reader"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 40,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Ariemann-hypothesis-rubinstein"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 41,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Ariemann-hypothesis-reader"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 42,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Areader-websites-riemann-hypothesis-reader"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 43,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Areader-websites-hilbert-space"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 44,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Amedagentbench-site"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 45,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Amedagentbench-paper"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 46,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Amedagentbench-reader"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 47,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-site%3Afaithformbench-site"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 48,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Afaithformbench-reader"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 49,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Apdd-spec-change-map"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 50,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Acode-ontology-bridge-paper"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 51,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Aglean-description-staleness"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 52,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Aedit-view"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 53,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Aweekly-markets"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 54,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Amarketfill-audit"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 55,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Amonth-swaps"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 56,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Amonth-swap-study"
      }
     }
    ]

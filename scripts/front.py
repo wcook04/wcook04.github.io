@@ -20,6 +20,7 @@ from html import escape as e
 from pathlib import Path
 
 HOME = "https://wcook04.github.io/"
+LIBRARY = "/library/"
 CSP = ("default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; "
        "style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; "
        "frame-src 'none'; child-src 'none'")
@@ -91,6 +92,8 @@ class Book:
     def place(self, rid: str) -> dict:
         r = self.resources[rid]
         pubs = [p for p in r.get("publications", []) if p.get("state") == "published" and p.get("url")]
+        if not pubs:
+            raise ValueError(f"{rid} has no published destination")
         pub = next((p for p in pubs if p.get("preferred")), pubs[0])
         return {"href": pub["url"], "seconds": pub.get("duration_seconds"), "title": r.get("title", ""),
                 "type": r["type"], "slug": r.get("slug", ""), "stem": pub.get("thumbnail_stem") or r.get("poster")}
@@ -132,8 +135,8 @@ def resolve(front: dict, book: Book) -> dict:
             label = item["label"]
             if place["type"] == "video" and place["seconds"]:
                 label = f"{label}, {clock(place['seconds'])}"
-            return {"label": label, "href": place["href"], "res": item["res"]}
-        return {"label": item["label"], "href": item["href"], "res": None}
+            return {"label": label, "href": place["href"], "res": item["res"], "surface": item.get("surface")}
+        return {"label": item["label"], "href": item["href"], "res": None, "run_guide": item.get("run_guide")}
 
     entries = []
     for entry in front["entries"]:
@@ -150,7 +153,8 @@ def resolve(front: dict, book: Book) -> dict:
             elif kind not in NAMED_KINDS:
                 picture = book.plate(stop.get("plate"), stop.get("fallback"))
             href = place["href"] if place else stop["href"]
-            stops.append({"id": stop["id"], "kind": kind, "label": label, "detail": detail, "href": href,
+            stops.append({"surface": stop.get("surface"), "library_id": stop.get("library_id"),
+                          "id": stop["id"], "kind": kind, "label": label, "detail": detail, "href": href,
                           "res": stop.get("res"), "picture": picture, "video": kind in VIDEO_KINDS,
                           "watched": stop.get("watched"), "named": named(href) if kind in NAMED_KINDS else None,
                           "more": [link(m) for m in stop.get("more", [])]})
@@ -180,7 +184,12 @@ def resolve(front: dict, book: Book) -> dict:
         if stop["kind"] != "site" or (item.get("line") and not stop["picture"]):
             raise ValueError(f'{item["label"]}: expected a website with a real screenshot for a featured interface')
         interfaces.append({**item, "href": stop["href"], "picture": stop["picture"]})
+    additional = []
+    for item in front["additional"]:
+        stops = [{**stop, **book.place(stop["res"]), "detail": "", "more": []} for stop in item["stops"]]
+        additional.append({**item, "stops": stops, "path": f"all.html#project-{item['slug']}"})
     return {"intro": intro, "bands": front["bands"], "entries": entries, "by_slug": by_slug,
+            "additional": additional,
             "interfaces": interfaces, "videos": front["videos"], "terms": front.get("terms", {}),
             "count_word": front["count_word"]}
 
@@ -276,6 +285,7 @@ def header(*, home: bool, project: bool = False) -> str:
       <a class="brand" href="/"{current}><img src="/assets/favicon.svg" alt="" width="28" height="28"><span translate="no">Will Cook</span></a>
       <nav class="top__nav" aria-label="Main">
         <a href="{there}#map"{inside}>Projects</a>
+        <a href="{LIBRARY}">Library</a>
         <a href="{there}#about">About</a>
         <a href="/all.html">Every link</a>
       </nav>
@@ -399,6 +409,8 @@ def render_interfaces(model: dict) -> str:
       <ul class="leads interfaces__cards" role="list">{"".join(cards)}</ul>
       <h3 class="interfaces__subtitle">More interfaces</h3>
       <ul class="interfaces__links" role="list">{"".join(links)}</ul>
+      <h3 class="interfaces__subtitle">Finance and model experiments</h3>
+      <ul class="interfaces__links" role="list">{"".join(f'<li><a href="/{e(x["path"])}">{e(x["name"])}</a></li>' for x in model["additional"])}</ul>
       <h3 class="interfaces__subtitle">Local tools on video</h3>
       <ul class="interfaces__links" role="list">{demos}</ul>
     </section>'''

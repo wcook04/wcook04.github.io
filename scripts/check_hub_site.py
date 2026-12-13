@@ -33,6 +33,8 @@ REQUIRED = {
     "llms.txt", "agent-guide.md", "plectis-paths.txt", "robots.txt", "sitemap.xml",
     "sitemap-home.xml", "favicon.ico", "assets/hub.css", "assets/explorer.css",
     "assets/explore.js", "assets/explore-model.js", "assets/redirect.js", "assets/door-art.css",
+    "scripts/browse.py", "browse.json", "docs/inventory.md",
+    "portfolio.json", "content/public-sources.json", "scripts/portfolio.py", "docs/portfolio.md",
     "front.json", "assets/front.css", "assets/front.js", "assets/front-init.js", "scripts/front.py",
     "assets/register.css", "scripts/register.py", "assets/william-cook-cv.pdf",
     "assets/favicon.svg", "scripts/build_hub.py", "scripts/check_hub_site.py",
@@ -48,7 +50,8 @@ ALLOWED = REQUIRED | PRODUCTION_REQUIRED | {
 ALLOWED_DIRS = ("assets/fonts/", "assets/films/", "assets/sites/", "assets/logos/", "assets/family/marks/",
                 "assets/front/", "content/transcripts/", "docs/", "work/")
 FRONT_MEDIA = ("assets/front/loops/", "assets/front/posters/", "assets/front/plates/", "assets/front/intro/", "assets/front/cards/")
-PROJECT_PATHS = ("plectis-atlas/", "plectis-zenith/", "practical-formal-verification/",
+PROJECT_PATHS = ("library/", "weekly-markets/", "vp-vnp-reader/", "riemann-hypothesis-reader-v2/",
+                 "riemann-hypothesis-reader/", "frontier-essay-reader/", "zeta-certificate-explorer/", "plectis-atlas/", "plectis-zenith/", "practical-formal-verification/",
                  "lean-exposition-site/", "proof-reader/", "microcosm-substrate/",
                  "quartic-query-lean/", "plectis-erdos/", "code-ontology-bridge/", "medagentbench-reader/",
                  "faithformbench-reader/", "pdd-spec-change-map/")
@@ -147,6 +150,9 @@ def validate_landing(files, view: dict) -> list[str]:
     hrefs = {a.get("href") for page in parsed.values() for a in page.all("a")}
     home = parsed["index.html"]
     errors = []
+    for name, page in parsed.items():
+        if "/library/" not in {a.get("href") for a in page.all("a")}:
+            errors.append(f"{name}: missing reading library link")
     films = view["films"]
     for fid, film in films.items():
         newer = film.get("superseded_by")

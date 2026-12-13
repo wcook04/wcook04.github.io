@@ -317,7 +317,40 @@ def header() -> str:
 
 # ------------------------------------------------------------------ pages
 
-def render(registry: dict, glossary: dict, root: Path, hub) -> str:
+def additional_markup(model: dict, linked: set[str], ids: Ids) -> str:
+    """Public work with direct evidence and no separate /work/ page."""
+    items = []
+    for row in model["additional"]:
+        links = []
+        for stop in row["stops"]:
+            linked.add(stop["href"])
+            links.append(f'<li>{link(stop["href"], t(stop["label"]))}</li>')
+        detail = " ".join(filter(None, [row["claim"], row["limit"], row.get("by")]))
+        items.append(f'<li class="reg-item"{ids.attr("project-" + row["slug"])}>'
+                     f'<p class="reg-item__name">{t(row["name"])}</p>'
+                     f'<p class="reg-item__what">{t(detail)}</p>'
+                     f'<ul class="reg-item__links" role="list">{"".join(links)}</ul></li>')
+    return ('<section class="reg-sec wrap" id="recent" aria-labelledby="recent-title">'
+            '<h2 class="reg-sec__title" id="recent-title">Finance and model experiments</h2>'
+            f'<ul class="reg-list" role="list">{"".join(items)}</ul></section>')
+
+
+def transcripts_markup(index: dict) -> str:
+    labels = {"machine_cut": "Machine transcript of the cut",
+              "edited_reading_transcript": "Edited reading copy",
+              "selected_source_machine_transcript": "Machine transcript of the source recording"}
+    items = []
+    for video in index["videos"].values():
+        text = video["transcript"]
+        if text["href"]:
+            items.append(f'<li>{link(text["href"], t(video["title"]))} · {labels[text["scope"]]}</li>')
+    return ('<section class="reg-sec wrap" id="transcripts"><details>'
+            f'<summary class="reg-sec__title">Video transcripts ({len(items)})</summary>'
+            '<p class="reg-sec__note">Machine transcripts may contain errors. A cut can differ from the uploaded video.</p>'
+            f'<ul class="reg-list reg-list--plain" role="list">{"".join(items)}</ul></details></section>')
+
+
+def render(registry: dict, glossary: dict, root: Path, hub, *, index=None) -> str:
     """all.html. `registry` is build_hub.load_registry()'s view; `hub` supplies versioned()."""
     canonical = registry["_canonical_v3"]
     data = front.load(root)
@@ -328,6 +361,12 @@ def render(registry: dict, glossary: dict, root: Path, hub) -> str:
     ids.seen.update({"main", "map", "projects", "films", "reg-title", "about", "terms", "earlier",
                      "about-title", "terms-title", "earlier-title"})
     table = table_markup(model, rows, book, canonical, ids)
+    if index is None:
+        import portfolio
+        index = portfolio.build(canonical, root)
+    additional = additional_markup(model, linked, ids)
+    library = book.place("site:library")["href"]
+    linked.add(library)
     linked.update(model["intro"][key]["href"] for key in ("short", "long"))
     earlier = earlier_markup(book, canonical, linked, ids)
     about = about_markup(registry, linked)
@@ -344,8 +383,8 @@ def render(registry: dict, glossary: dict, root: Path, hub) -> str:
     if missing:
         raise ValueError("all.html: no place for " + ", ".join(missing))
 
-    jump = "".join(f'<a class="quiet" href="#{target}">{label}</a>' for target, label in
-                   ((("earlier", "Earlier videos"),) if earlier else ()) + (("about", "Contributions"), ("terms", "Glossary")))
+    jump = link(library, "Reading library", cls="quiet") + "".join(f'<a class="quiet" href="#{target}">{label}</a>' for target, label in
+                   ((("earlier", "Earlier videos"),) if earlier else ()) + (("recent", "Finance and model experiments"), ("transcripts", "Transcripts"), ("about", "Contributions"), ("terms", "Glossary")))
     head = with_sheet(front.head(
         hub, title="Every link: videos, websites, papers, proofs and code | Will Cook",
         description=f"Every video, website, paper, proof and repository from Will Cook’s {model['count_word']} projects on one page, with a glossary.",
@@ -363,6 +402,8 @@ def render(registry: dict, glossary: dict, root: Path, hub) -> str:
       </div>
       {table}
     </section>
+    {additional}
+    {transcripts_markup(index)}
     {earlier}
     {about}
     {terms}

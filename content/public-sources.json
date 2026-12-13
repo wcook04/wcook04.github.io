@@ -1,0 +1,1367 @@
+{
+  "library": {
+    "schema": "library-catalog/3",
+    "papers": [
+      {
+        "id": "navier-stokes",
+        "format": "reader",
+        "title": "Finite-time blow-up for the Navier–Stokes equations",
+        "authors": [
+          "Levent Alpöge",
+          "Tristan Buckmaster"
+        ],
+        "sentence": "The authors prove that there are smooth, compactly supported, divergence-free initial data on ℝ³, and smooth divergence-free data on the torus, whose solutions of the unforced three-dimensional Navier–Stokes equations blow up in finite time, with the profile obtained from a numerical certificate the authors will release.",
+        "here": true,
+        "href": "/library/navier-stokes/",
+        "search": "/library/_index/search/navier-stokes.json",
+        "tier": "lead",
+        "kind": "Authors’ paper · Adapted edition",
+        "credits": [
+          [
+            "Paper and Lean",
+            "Levent Alpöge and Tristan Buckmaster"
+          ],
+          [
+            "Credited in the paper",
+            "Anthropic. The authors thank Anthropic and say they used Claude models throughout the work."
+          ],
+          [
+            "Adapted edition",
+            "I adapted the text with AI assistance. You can see each change in the reader."
+          ]
+        ],
+        "subjects": [
+          "maths",
+          "physics"
+        ],
+        "material": "research",
+        "start": "Follow the construction back to the inequalities required of the numerical certificate.",
+        "versions": [
+          {
+            "label": "Authors’ paper",
+            "href": "/library/navier-stokes/"
+          },
+          {
+            "label": "Adapted edition",
+            "href": "/library/navier-stokes/adapted/"
+          },
+          {
+            "label": "Original PDF",
+            "href": "/library/navier-stokes/pdf/paper.pdf"
+          }
+        ],
+        "map": "/library/navier-stokes/map/"
+      },
+      {
+        "id": "euler",
+        "format": "reader",
+        "title": "Finite-Time Singularity Formation for the Three-Dimensional Euler Equations",
+        "authors": [
+          "Levent Alpöge",
+          "Tristan Buckmaster",
+          "Matei P. Coiculescu"
+        ],
+        "sentence": "The authors construct smooth periodic initial data for the three-dimensional incompressible Euler equations whose solution blows up in finite time, with the velocity bounded and the vorticity at the origin tending to infinity.",
+        "here": true,
+        "href": "/library/euler/",
+        "search": "/library/_index/search/euler.json",
+        "tier": "lead",
+        "kind": "Authors’ paper · Adapted edition",
+        "credits": [
+          [
+            "Paper and Lean",
+            "Levent Alpöge, Tristan Buckmaster and Matei P. Coiculescu"
+          ],
+          [
+            "Credited in the paper",
+            "Anthropic. The authors thank Anthropic for the collaboration."
+          ],
+          [
+            "Adapted edition",
+            "I adapted the text with AI assistance. You can see each change in the reader. I list the added estimates separately."
+          ]
+        ],
+        "subjects": [
+          "maths",
+          "physics"
+        ],
+        "material": "research",
+        "start": "Find where the vorticity becomes infinite and compare that step with the linked Lean statement.",
+        "versions": [
+          {
+            "label": "Authors’ paper",
+            "href": "/library/euler/"
+          },
+          {
+            "label": "Adapted edition",
+            "href": "/library/euler/adapted/"
+          },
+          {
+            "label": "Original PDF",
+            "href": "/library/euler/pdf/paper.pdf"
+          }
+        ],
+        "map": "/library/euler/map/"
+      },
+      {
+        "id": "riemann-hypothesis",
+        "format": "reader",
+        "title": "The Riemann Hypothesis • two accounts of a proposed proof",
+        "authors": [
+          "Michael O. Rubinstein",
+          "Qui Vincit and Fable"
+        ],
+        "sentence": "Compare the steps in two accounts of a proposed proof with the linked Lean statements. The links do not establish the Riemann Hypothesis.",
+        "here": false,
+        "href": "https://wcook04.github.io/riemann-hypothesis-reader-v2/",
+        "search": null,
+        "tier": "research",
+        "kind": "Two outlines with Lean references",
+        "credits": [
+          [
+            "First outline",
+            "Michael O. Rubinstein"
+          ],
+          [
+            "Second account",
+            "Qui Vincit and Fable"
+          ],
+          [
+            "Lean",
+            "Levent Alpöge with Claude and the Lean community project"
+          ],
+          [
+            "Links and notes",
+            "Made with AI and not reviewed by the authors"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "outline",
+        "start": "Choose an outline and check what its Lean references say about a particular step.",
+        "versions": [
+          {
+            "label": "Rubinstein’s outline",
+            "href": "https://wcook04.github.io/riemann-hypothesis-reader-v2/"
+          },
+          {
+            "label": "Qui Vincit and Fable’s account",
+            "href": "https://wcook04.github.io/riemann-hypothesis-reader/"
+          }
+        ]
+      },
+      {
+        "id": "adriazola-arithmetic-criterion",
+        "format": "reader",
+        "title": "An Arithmetic Criterion for the Riemann Hypothesis",
+        "authors": [
+          "Jimmie Adriazola"
+        ],
+        "sentence": "Follow the argument from the numbered results to Hypothesis 6.1, which remains open. The criterion is conditional.",
+        "here": false,
+        "href": "https://wcook04.github.io/proof-reader/#/adriazola-arithmetic-criterion",
+        "search": null,
+        "tier": "research",
+        "kind": "Paper and Lean audit",
+        "credits": [
+          [
+            "Paper and Lean audit",
+            "Jimmie Adriazola"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "research",
+        "start": "Trace the criterion back to Hypothesis 6.1 and see which assumption is still open.",
+        "versions": [
+          {
+            "label": "Open in Proof Reader",
+            "href": "https://wcook04.github.io/proof-reader/#/adriazola-arithmetic-criterion"
+          }
+        ]
+      },
+      {
+        "id": "vp-vnp",
+        "format": "reader",
+        "title": "VP versus VNP",
+        "authors": [
+          "OpenAI",
+          "Anthropic"
+        ],
+        "sentence": "Compare two arguments about the size of arithmetic circuits. Switch papers at a linked passage to see how the other team approaches the same step.",
+        "here": false,
+        "href": "https://wcook04.github.io/vp-vnp-reader/",
+        "search": null,
+        "tier": "research",
+        "kind": "Paired papers with Lean",
+        "credits": [
+          [
+            "Source",
+            "Papers and Lean by OpenAI and Anthropic"
+          ],
+          [
+            "Reader",
+            "Will Cook, with AI assistance"
+          ]
+        ],
+        "subjects": [
+          "maths",
+          "computing"
+        ],
+        "material": "comparison",
+        "start": "Open a linked passage in one paper and switch to its counterpart in the other.",
+        "versions": [
+          {
+            "label": "Compare the papers",
+            "href": "https://wcook04.github.io/vp-vnp-reader/"
+          },
+          {
+            "label": "OpenAI",
+            "href": "https://wcook04.github.io/vp-vnp-reader/openai/"
+          },
+          {
+            "label": "Anthropic",
+            "href": "https://wcook04.github.io/vp-vnp-reader/anthropic/"
+          },
+          {
+            "label": "OpenAI argument map",
+            "href": "https://wcook04.github.io/vp-vnp-reader/openai/map/",
+            "role": "map",
+            "id": "openai",
+            "action": "Trace the quantitative lower bound through the OpenAI paper’s supporting results."
+          },
+          {
+            "label": "Anthropic argument map",
+            "href": "https://wcook04.github.io/vp-vnp-reader/anthropic/map/",
+            "role": "map",
+            "id": "anthropic",
+            "action": "Select the separation result and follow its dependencies in the Anthropic paper."
+          }
+        ]
+      },
+      {
+        "id": "isp-hilbert-spaces",
+        "format": "reader",
+        "title": "A counterexample to the invariant subspace problem on ℓ²",
+        "authors": [
+          "Claude (Anthropic)"
+        ],
+        "sentence": "Constructs a bounded operator on complex ℓ² whose only closed invariant subspaces are zero and the whole space.",
+        "here": true,
+        "href": "/library/isp-hilbert-spaces/",
+        "search": "/library/_index/search/isp-hilbert-spaces.json",
+        "tier": "research",
+        "kind": "Author’s paper with reading notes",
+        "credits": [
+          [
+            "Paper and Lean",
+            "Claude (Anthropic)"
+          ],
+          [
+            "Walkthrough",
+            "Terence Tao. His live reading informed the annotations."
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "research",
+        "start": "Find the operator on Hilbert space and follow the argument ruling out invariant subspaces.",
+        "versions": [
+          {
+            "label": "Open reader",
+            "href": "/library/isp-hilbert-spaces/"
+          },
+          {
+            "label": "Original PDF",
+            "href": "/library/isp-hilbert-spaces/pdf/paper.pdf"
+          },
+          {
+            "label": "Terence Tao’s walkthrough",
+            "href": "https://www.youtube.com/watch?v=uMrZxpr8gWE"
+          }
+        ],
+        "map": "/library/isp-hilbert-spaces/map/"
+      },
+      {
+        "id": "talagrand-parisi",
+        "format": "reader",
+        "title": "The Parisi formula",
+        "authors": [
+          "Michel Talagrand"
+        ],
+        "sentence": "Talagrand proves Parisi’s variational formula for the limiting free energy of a class of mean-field spin glass models. The linked Lean proof treats the Sherrington–Kirkpatrick case with exact quadratic covariance.",
+        "here": true,
+        "href": "/library/talagrand-parisi/",
+        "search": "/library/_index/search/talagrand-parisi.json",
+        "tier": "research",
+        "kind": "Author’s paper · Independent Lean",
+        "credits": [
+          [
+            "Paper",
+            "Michel Talagrand, Annals of Mathematics 163 (2006)"
+          ],
+          [
+            "Lean",
+            "Qiang Wu’s ParisiFormula project, for the Sherrington–Kirkpatrick case"
+          ],
+          [
+            "Notes and supplementary Lean",
+            "I added these with AI assistance."
+          ]
+        ],
+        "subjects": [
+          "physics",
+          "maths"
+        ],
+        "material": "research",
+        "start": "Follow the upper and lower bounds for the free energy to the Parisi formula.",
+        "versions": [
+          {
+            "label": "Author’s paper",
+            "href": "/library/talagrand-parisi/"
+          },
+          {
+            "label": "Original PDF",
+            "href": "/library/talagrand-parisi/pdf/paper.pdf"
+          }
+        ],
+        "map": "/library/talagrand-parisi/map/"
+      },
+      {
+        "id": "quantum-programs",
+        "format": "reader",
+        "title": "Discovering formally verified quantum programs with AI",
+        "authors": [
+          "Sergey Shirobokov",
+          "Ben Jaderberg",
+          "Katerina Hristova",
+          "George Tsoukalas",
+          "Johannes Bausch",
+          "Eric Wieser",
+          "Francisco J.H. Heras",
+          "Nicholas C. Rubin",
+          "Guang Hao Low",
+          "Sébastien Racanière",
+          "Nenad Tomašev",
+          "Lei M. Zhang",
+          "James D. Watson",
+          "Tanuj Khattar",
+          "Aws Albarghouthi",
+          "Stavan Jain",
+          "Harun Khan",
+          "Leopoldo Sarra",
+          "Andrew W. Senior",
+          "Michael Broughton",
+          "Hussain Masoom",
+          "Sergio Boixo",
+          "Ryan Babbush",
+          "Swarat Chaudhuri",
+          "Pushmeet Kohli"
+        ],
+        "sentence": "The paper describes five quantum algorithms. The linked Lean statements cover their correctness, error and resource bounds.",
+        "here": true,
+        "href": "/library/quantum-programs/",
+        "search": "/library/_index/search/quantum-programs.json",
+        "tier": "research",
+        "kind": "Authors’ paper",
+        "credits": [
+          [
+            "Paper and Lean",
+            "Google DeepMind and Google Quantum AI"
+          ],
+          [
+            "Links, comparisons and notes",
+            "I added these with AI assistance."
+          ]
+        ],
+        "subjects": [
+          "computing",
+          "verification"
+        ],
+        "material": "research",
+        "start": "Choose one quantum algorithm and check which correctness or resource claims have Lean statements.",
+        "versions": [
+          {
+            "label": "Authors’ paper",
+            "href": "/library/quantum-programs/"
+          },
+          {
+            "label": "Original PDF",
+            "href": "/library/quantum-programs/pdf/paper.pdf"
+          }
+        ],
+        "map": "/library/quantum-programs/map/"
+      },
+      {
+        "id": "contextual-embeddings",
+        "format": "reader",
+        "title": "Contextual Embeddings: Implementing Bound Variables Through Instance Resolution",
+        "authors": [
+          "Samantha Frohlich",
+          "Jessica Foster",
+          "G. A. Kavvos",
+          "Meng Wang"
+        ],
+        "sentence": "The authors use instance resolution to define a context-directed isomorphism between a higher-order interface for bound variables and a first-order representation. They prove the round trip in Lean.",
+        "here": true,
+        "href": "/library/contextual-embeddings/",
+        "search": "/library/_index/search/contextual-embeddings.json",
+        "tier": "research",
+        "kind": "Authors’ paper",
+        "credits": [
+          [
+            "Paper and Lean",
+            "Samantha Frohlich, Jessica Foster, G. A. Kavvos and Meng Wang, from their PLDI 2026 artifact (CC BY 4.0)"
+          ],
+          [
+            "Links, titles and notes",
+            "I added these with AI assistance."
+          ]
+        ],
+        "subjects": [
+          "computing",
+          "verification"
+        ],
+        "material": "research",
+        "start": "Open one direction of the translation and follow the Lean proof that the round trip recovers the input.",
+        "versions": [
+          {
+            "label": "Authors’ paper",
+            "href": "/library/contextual-embeddings/"
+          },
+          {
+            "label": "Publisher’s page",
+            "href": "https://doi.org/10.1145/3808269"
+          },
+          {
+            "label": "Short video, 1:30",
+            "href": "https://www.youtube.com/watch?v=LZxaDZ-gQm8"
+          }
+        ],
+        "map": "/library/contextual-embeddings/map/"
+      },
+      {
+        "id": "smtlib",
+        "format": "reader",
+        "title": "The SMT-LIB Standard: Version 2.7",
+        "authors": [
+          "Clark Barrett",
+          "Pascal Fontaine",
+          "Cesare Tinelli"
+        ],
+        "sentence": "The reference standard for SMT-LIB 2.7, read beside BSmtLib, a Lean formalisation of its lexicon, grammar and parser.",
+        "here": true,
+        "href": "/library/smtlib/",
+        "search": "/library/_index/search/smtlib.json",
+        "tier": "research",
+        "kind": "Standard · Independent Lean",
+        "credits": [
+          [
+            "Standard",
+            "Clark Barrett, Pascal Fontaine and Cesare Tinelli"
+          ],
+          [
+            "Lean (BSmtLib)",
+            "Jan Onderka, Armin Biere and Henrik Böving"
+          ]
+        ],
+        "subjects": [
+          "computing",
+          "verification"
+        ],
+        "material": "standard",
+        "start": "Compare a rule in the SMT-LIB grammar with its representation in Lean.",
+        "versions": [
+          {
+            "label": "Standard",
+            "href": "/library/smtlib/"
+          },
+          {
+            "label": "Original PDF",
+            "href": "https://smt-lib.org/papers/smt-lib-reference-v2.7-r2026-09-09.pdf"
+          }
+        ],
+        "map": "/library/smtlib/map/"
+      },
+      {
+        "id": "physlib-gauge-theory",
+        "format": "reader",
+        "title": "Gauge theory: Physlib’s API map",
+        "authors": [
+          "The Physlib contributors"
+        ],
+        "sentence": "Physlib’s own map of its gauge theory formalisation, read beside the Lean files it cites.",
+        "here": false,
+        "href": "https://wcook04.github.io/proof-reader/#/physlib-gauge-theory",
+        "search": null,
+        "tier": "research",
+        "kind": "API map",
+        "credits": [
+          [
+            "API map and Lean",
+            "The Physlib contributors, at be0a9ee"
+          ],
+          [
+            "Plain titles",
+            "I added these with AI assistance."
+          ]
+        ],
+        "subjects": [
+          "physics",
+          "maths"
+        ],
+        "material": "reference",
+        "start": "Choose a definition on the authors’ API map and open the file it comes from.",
+        "versions": [
+          {
+            "label": "API map",
+            "href": "https://wcook04.github.io/proof-reader/#/physlib-gauge-theory"
+          },
+          {
+            "label": "All papers in Proof Reader",
+            "href": "https://wcook04.github.io/proof-reader/"
+          }
+        ]
+      },
+      {
+        "id": "pcp",
+        "format": "reader",
+        "title": "Constant-query verification by algebraic encoding",
+        "authors": [
+          "Will Cook, using AI"
+        ],
+        "sentence": "Amireddy, Behera, Srinivasan, Sudan and Willumsgaard give an algebraic proof of the PCP theorem. Every language in NP has a polynomial-time verifier with logarithmic randomness, a constant number of proof-bit queries, perfect completeness and soundness error at most one half.",
+        "here": true,
+        "href": "/library/pcp/",
+        "search": "/library/_index/search/pcp.json",
+        "tier": "companion",
+        "kind": "Formalizer’s guide · Companion explanations",
+        "credits": [
+          [
+            "Proof",
+            "Amireddy, Behera, Srinivasan, Sudan and Willumsgaard"
+          ],
+          [
+            "Lean and reading guide",
+            "Troy Lee"
+          ],
+          [
+            "Three companion accounts",
+            "I wrote these with AI assistance."
+          ]
+        ],
+        "subjects": [
+          "maths",
+          "computing"
+        ],
+        "material": "exposition",
+        "start": "Start with the short explanation of the random checks and follow a claim to Troy Lee’s proof.",
+        "versions": [
+          {
+            "label": "Troy Lee’s guide",
+            "href": "/library/pcp/reading-guide/"
+          },
+          {
+            "label": "Short account",
+            "href": "/library/pcp/"
+          },
+          {
+            "label": "Detailed account",
+            "href": "/library/pcp/full-argument/"
+          },
+          {
+            "label": "Exposition",
+            "href": "/library/pcp/exposition/"
+          }
+        ],
+        "map": "/library/pcp/map/"
+      },
+      {
+        "id": "quartic",
+        "format": "reader",
+        "title": "Reconstructing OpenAI’s nearly quartic query separation",
+        "authors": [
+          "AI systems under the direction of Will Cook"
+        ],
+        "sentence": "For every power below four there is a total Boolean function whose randomized query complexity exceeds that power of its quantum query complexity, and four is the best possible exponent. I include three accounts of OpenAI’s proof, with links from the text to Lean. The Lean proof of the optimal exponent has no hypothesis.",
+        "here": true,
+        "href": "/library/quartic/",
+        "search": "/library/_index/search/quartic.json",
+        "tier": "companion",
+        "kind": "Original paper · Companion reconstruction · New Lean",
+        "credits": [
+          [
+            "Theorem and proof",
+            "OpenAI"
+          ],
+          [
+            "Reconstruction, new Lean and three accounts",
+            "AI systems, under my direction."
+          ]
+        ],
+        "subjects": [
+          "computing",
+          "maths"
+        ],
+        "material": "exposition",
+        "start": "Compare the paper’s query bound with the theorem checked by Lean.",
+        "versions": [
+          {
+            "label": "OpenAI’s paper",
+            "href": "/library/quartic/source/#/read/original"
+          },
+          {
+            "label": "Short account",
+            "href": "/library/quartic/"
+          },
+          {
+            "label": "Full reconstruction",
+            "href": "/library/quartic/reconstruction/"
+          },
+          {
+            "label": "Exposition",
+            "href": "/library/quartic/exposition/"
+          },
+          {
+            "label": "Short video, 1:50",
+            "href": "https://www.youtube.com/watch?v=swDOmHq8NrY"
+          }
+        ],
+        "map": "/library/quartic/map/"
+      },
+      {
+        "id": "qaoa-sk",
+        "format": "reader",
+        "title": "Why the Sherrington–Kirkpatrick order parameter has no gaps",
+        "authors": [
+          "OpenAI (the proof and its Lean)",
+          "Will Cook, using AI (the three papers)"
+        ],
+        "sentence": "A minimising Parisi order parameter of the Sherrington–Kirkpatrick spin glass has no gaps: it increases across every interval in [0, 1), and its derivative is positive between 0 and 1.",
+        "here": true,
+        "href": "/library/qaoa-sk/",
+        "search": "/library/_index/search/qaoa-sk.json",
+        "tier": "companion",
+        "kind": "Companion papers on an existing Lean proof",
+        "credits": [
+          [
+            "Proof and Lean",
+            "OpenAI"
+          ],
+          [
+            "Earlier full-support result",
+            "Hong-Bin Chen"
+          ],
+          [
+            "Three papers",
+            "I wrote these with AI assistance."
+          ]
+        ],
+        "subjects": [
+          "maths",
+          "physics"
+        ],
+        "material": "exposition",
+        "start": "Trace the no-gaps theorem to OpenAI’s Lean code and distinguish it from the companion results.",
+        "versions": [
+          {
+            "label": "Short paper",
+            "href": "/library/qaoa-sk/"
+          },
+          {
+            "label": "Long record",
+            "href": "/library/qaoa-sk/record/"
+          },
+          {
+            "label": "Exposition",
+            "href": "/library/qaoa-sk/exposition/"
+          },
+          {
+            "label": "Short video, 1:38",
+            "href": "https://www.youtube.com/watch?v=qLqea5st6Bo"
+          }
+        ],
+        "map": "/library/qaoa-sk/map/"
+      },
+      {
+        "id": "coupled-spring",
+        "format": "reader",
+        "title": "The minimum of the coupled spring potential",
+        "authors": [
+          "Bjørn Kjos-Hanssen (the Lean)",
+          "AI agents under Will Cook’s direction (the page)"
+        ],
+        "sentence": "The coupled spring potential U(x₀, x₁) = x₀² + x₀x₁ + x₁² has a local minimum at the origin, proved in PhyslibAlpha by a general second-derivative test.",
+        "here": true,
+        "href": "/library/coupled-spring/",
+        "search": "/library/_index/search/coupled-spring.json",
+        "tier": "companion",
+        "kind": "Explanation of an existing Lean result",
+        "credits": [
+          [
+            "Lean",
+            "Bjørn Kjos-Hanssen, in PhyslibAlpha (Physlib at be0a9ee)"
+          ],
+          [
+            "Explanation",
+            "AI agents, under my direction."
+          ]
+        ],
+        "subjects": [
+          "physics",
+          "maths"
+        ],
+        "material": "exposition",
+        "start": "Open the proof that the two springs have a local energy minimum at the origin.",
+        "versions": [
+          {
+            "label": "Explanation",
+            "href": "/library/coupled-spring/"
+          }
+        ],
+        "map": "/library/coupled-spring/map/"
+      },
+      {
+        "id": "frontier-essay-reader",
+        "format": "reader",
+        "title": "Frontier Essay Reader",
+        "authors": [
+          "Dario Amodei",
+          "OpenAI"
+        ],
+        "sentence": "Read Dario Amodei’s “We Must Pace the Frontier, Part 2” and OpenAI’s “People must remain in control of the future” word for word, with an explanation, questions and sourced notes beside every sentence.",
+        "here": false,
+        "href": "https://wcook04.github.io/frontier-essay-reader/",
+        "search": null,
+        "tier": "essays",
+        "kind": "Annotated essays",
+        "credits": [
+          [
+            "Reader",
+            "I used the funnel to explain writing outside mathematics."
+          ]
+        ],
+        "subjects": [
+          "ai-policy"
+        ],
+        "material": "essays",
+        "start": "Choose a sentence about pausing work and inspect its sources and the corresponding argument in the other essay.",
+        "versions": [
+          {
+            "label": "Open the reader",
+            "href": "https://wcook04.github.io/frontier-essay-reader/"
+          },
+          {
+            "label": "Reasoning map",
+            "href": "https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses",
+            "role": "map",
+            "id": "pauses",
+            "action": "Compare which activities each essay proposes pausing and inspect the passages behind those claims."
+          }
+        ]
+      },
+      {
+        "id": "faithformbench",
+        "format": "reader",
+        "title": "FaithformBench Reader",
+        "authors": [
+          "Cornish, Ghinassi and coauthors"
+        ],
+        "sentence": "Pick a reasoning step and compare it with the Lean statement a model wrote. Check which numbers the statement kept or left out.",
+        "here": false,
+        "href": "https://wcook04.github.io/faithformbench-reader/",
+        "search": null,
+        "tier": "studies",
+        "kind": "Reasoning steps and formal statements",
+        "credits": [
+          [
+            "Source",
+            "FaithformBench by Cornish, Ghinassi and coauthors"
+          ],
+          [
+            "Reader",
+            "Will Cook, with AI assistance"
+          ]
+        ],
+        "subjects": [
+          "models",
+          "verification"
+        ],
+        "material": "benchmark",
+        "start": "Compare a changed number in a reasoning step with the statement the prover actually received.",
+        "versions": [
+          {
+            "label": "Read the examples",
+            "href": "https://wcook04.github.io/faithformbench-reader/"
+          }
+        ]
+      },
+      {
+        "id": "medagentbench",
+        "format": "reader",
+        "title": "MedAgentBench • the potassium task",
+        "authors": [
+          "Will Cook",
+          "Jiang and coauthors"
+        ],
+        "sentence": "Follow one page of lab results through the scoring rule. See how a script passed all 30 original cases while missing the latest result in 12.",
+        "here": false,
+        "href": "https://wcook04.github.io/medagentbench-reader/",
+        "search": null,
+        "tier": "studies",
+        "kind": "Study and worked cases",
+        "credits": [
+          [
+            "Source",
+            "MedAgentBench by Jiang and coauthors at Stanford"
+          ],
+          [
+            "Reader",
+            "Will Cook, with AI assistance"
+          ]
+        ],
+        "subjects": [
+          "models",
+          "verification"
+        ],
+        "material": "benchmark",
+        "start": "Compare the most recent result with what appeared on the first page and see how the grader scored it.",
+        "versions": [
+          {
+            "label": "Short article",
+            "href": "https://wcook04.github.io/medagentbench-reader/"
+          },
+          {
+            "label": "Full study",
+            "href": "https://wcook04.github.io/medagentbench-reader/study.html"
+          }
+        ]
+      },
+      {
+        "id": "erdos-257",
+        "format": "reader",
+        "title": "Which sums of 1/(2ⁿ − 1) are irrational?",
+        "authors": [
+          "Will Cook"
+        ],
+        "sentence": "I prove that the sum of 1/(bᵃ − 1) over an infinite set A is irrational for every integer base b ≥ 2 when A satisfies a weighted summability condition, has a summable divisor cover, or lies in a union of one set of each kind. Erdős’s question for every infinite A remains open.",
+        "here": true,
+        "href": "/library/erdos-257/",
+        "search": "/library/_index/search/erdos-257.json",
+        "tier": "own",
+        "kind": "Original research",
+        "credits": [
+          [
+            "Paper, record, exposition and Lean",
+            "I wrote these with AI assistance."
+          ],
+          [
+            "Question",
+            "Paul Erdős"
+          ],
+          [
+            "Review",
+            "No independent mathematician has reviewed the papers"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "research",
+        "start": "Find the condition on the exponents and compare it with the unrestricted question.",
+        "versions": [
+          {
+            "label": "Short paper",
+            "href": "/library/erdos-257/"
+          },
+          {
+            "label": "Long record",
+            "href": "/library/erdos-257/record/"
+          },
+          {
+            "label": "Exposition",
+            "href": "/library/erdos-257/exposition/"
+          },
+          {
+            "label": "PDF",
+            "href": "/library/erdos-257/pdf/short-paper.pdf"
+          },
+          {
+            "label": "Short video, 1:41",
+            "href": "https://www.youtube.com/watch?v=MrC-pboGZ2k"
+          }
+        ],
+        "map": "/library/erdos-257/map/"
+      },
+      {
+        "id": "erdos-1041",
+        "format": "paper",
+        "title": "Erdős #1041: Lemniscates and Newton flow",
+        "authors": [
+          "Will Cook"
+        ],
+        "sentence": "I use ani’s degree-seven polynomial to refute the exact path-length statement of #1041 in Google DeepMind’s Formal Conjectures. The Lean checks cover the counterexample and the positive trinomial and sharp collinear families. Review of how the formal statement matches Erdős’s 1958 wording is still pending.",
+        "here": false,
+        "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/1041/erdos-1041-lemniscate-newton-flow.pdf",
+        "search": null,
+        "tier": "own",
+        "kind": "Short paper · Long record",
+        "credits": [
+          [
+            "Papers and Lean",
+            "I worked on these with AI agents."
+          ],
+          [
+            "Question",
+            "Paul Erdős, problem #1041 on erdosproblems.com"
+          ],
+          [
+            "Counterexample",
+            "ani, a contributor to erdosproblems.com"
+          ],
+          [
+            "Review",
+            "Not peer reviewed"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "research",
+        "start": "Check which wording of the path-length conjecture the degree-seven example refutes.",
+        "versions": [
+          {
+            "label": "Short paper",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/1041/erdos-1041-lemniscate-newton-flow.pdf"
+          },
+          {
+            "label": "Long record",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/1041/erdos1041-lemniscate-reasoning-surface.pdf"
+          },
+          {
+            "label": "On the maths map",
+            "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_1041.html"
+          }
+        ]
+      },
+      {
+        "id": "erdos-243",
+        "format": "paper",
+        "title": "Erdős #243: Cubic-rate irrationality and reciprocal tails",
+        "authors": [
+          "Will Cook"
+        ],
+        "sentence": "I prove that a strictly increasing integer sequence with a_n²/a_(n+1) = 1 + 3/n + o(n⁻³) has an irrational sum of reciprocals. I also prove the result for every nonintegral regular rate above one. Lean checks both results. The unrestricted Sylvester-tail question remains open.",
+        "here": false,
+        "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/243/erdos-243-reciprocal-tail-rigidity.pdf",
+        "search": null,
+        "tier": "own",
+        "kind": "Short paper · Long record",
+        "credits": [
+          [
+            "Papers and Lean",
+            "I worked on these with AI agents."
+          ],
+          [
+            "Question",
+            "Paul Erdős, problem #243 on erdosproblems.com"
+          ],
+          [
+            "Review",
+            "Not peer reviewed"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "research",
+        "start": "Find the rate of growth needed for the irrationality argument.",
+        "versions": [
+          {
+            "label": "Short paper",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/243/erdos-243-reciprocal-tail-rigidity.pdf"
+          },
+          {
+            "label": "Long record",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/243/erdos243-reciprocal-tail-reasoning-surface.pdf"
+          },
+          {
+            "label": "On the maths map",
+            "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_243.html"
+          }
+        ]
+      },
+      {
+        "id": "erdos-249",
+        "format": "paper",
+        "title": "Erdős #249: Binary totient series",
+        "authors": [
+          "Will Cook"
+        ],
+        "sentence": "I classify the base-two totient-residue series for every positive modulus, with checks in Lean. I also give the exact rank kᵉ+1 of the totient kernel at every base. The original series with unreduced totients remains open.",
+        "here": false,
+        "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/249/erdos-249-binary-totient-series.pdf",
+        "search": null,
+        "tier": "own",
+        "kind": "Short paper · Long record",
+        "credits": [
+          [
+            "Papers and Lean",
+            "I worked on these with AI agents."
+          ],
+          [
+            "Question",
+            "Paul Erdős, problem #249 on erdosproblems.com"
+          ],
+          [
+            "Review",
+            "Not peer reviewed"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "research",
+        "start": "Read how the modulus changes the classification of the binary totient series.",
+        "versions": [
+          {
+            "label": "Short paper",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/249/erdos-249-binary-totient-series.pdf"
+          },
+          {
+            "label": "Long record",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/249/erdos249-totient-reasoning-surface.pdf"
+          },
+          {
+            "label": "On the maths map",
+            "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_249.html"
+          }
+        ]
+      },
+      {
+        "id": "erdos-1049",
+        "format": "paper",
+        "title": "Erdős #1049: Rational-base Lambert series",
+        "authors": [
+          "Will Cook"
+        ],
+        "sentence": "I prove irrationality in Zudilin’s rational-base contour region, with exact Hankel orders and Lean checks. Base 3/2 and the claim for every rational base remain open.",
+        "here": false,
+        "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/1049/erdos-1049-rational-base-lambert.pdf",
+        "search": null,
+        "tier": "own",
+        "kind": "Short paper · Long record",
+        "credits": [
+          [
+            "Papers and Lean",
+            "I worked on these with AI agents."
+          ],
+          [
+            "Question",
+            "Paul Erdős, problem #1049 on erdosproblems.com"
+          ],
+          [
+            "Review",
+            "Not peer reviewed"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "research",
+        "start": "Locate the region where the irrationality proof works and follow the determinant estimates.",
+        "versions": [
+          {
+            "label": "Short paper",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/1049/erdos-1049-rational-base-lambert.pdf"
+          },
+          {
+            "label": "Long record",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/1049/erdos1049-rational-base-lambert-reasoning-surface.pdf"
+          },
+          {
+            "label": "On the maths map",
+            "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_1049.html"
+          }
+        ]
+      },
+      {
+        "id": "erdos-269",
+        "format": "paper",
+        "title": "Erdős #269: Three-prime running LCM",
+        "authors": [
+          "Will Cook"
+        ],
+        "sentence": "I use a cited Hecke–Mahler theorem to prove that both two-prime running-LCM sums are transcendental. Lean checks the formulas and the conditional transfer. The three-prime irrationality question remains open.",
+        "here": false,
+        "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/269/erdos-269-three-prime-running-lcm.pdf",
+        "search": null,
+        "tier": "own",
+        "kind": "Short paper · Long record",
+        "credits": [
+          [
+            "Papers and Lean",
+            "I worked on these with AI agents."
+          ],
+          [
+            "Question",
+            "Paul Erdős, problem #269 on erdosproblems.com"
+          ],
+          [
+            "Review",
+            "Not peer reviewed"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "research",
+        "start": "Compare what the cited theorem gives for two primes with what remains for three.",
+        "versions": [
+          {
+            "label": "Short paper",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/269/erdos-269-three-prime-running-lcm.pdf"
+          },
+          {
+            "label": "Long record",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/269/erdos269-running-lcm-reasoning-surface.pdf"
+          },
+          {
+            "label": "On the maths map",
+            "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_269.html"
+          }
+        ]
+      },
+      {
+        "id": "erdos-68",
+        "format": "paper",
+        "title": "Erdős #68: Factorial-denominator irrationality",
+        "authors": [
+          "Will Cook"
+        ],
+        "sentence": "If S = ∑ 1/(n! − 1) were a fraction, its denominator would not divide 299999! and would exceed 10¹²⁰³⁸. I prove a 3/2 growth exponent for the common denominator in Lean. Irrationality itself is still unproved.",
+        "here": false,
+        "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/68/erdos-68-factorial-denominator-irrationality.pdf",
+        "search": null,
+        "tier": "own",
+        "kind": "Short paper · Long record",
+        "credits": [
+          [
+            "Papers and Lean",
+            "I worked on these with AI agents."
+          ],
+          [
+            "Question",
+            "Paul Erdős, problem #68 on erdosproblems.com"
+          ],
+          [
+            "Review",
+            "Not peer reviewed"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "research",
+        "start": "Check the lower bound on a possible denominator and where the argument stops.",
+        "versions": [
+          {
+            "label": "Short paper",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/68/erdos-68-factorial-denominator-irrationality.pdf"
+          },
+          {
+            "label": "Long record",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/68/erdos68-factorial-reasoning-surface.pdf"
+          },
+          {
+            "label": "On the maths map",
+            "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_68.html"
+          }
+        ]
+      },
+      {
+        "id": "erdos-251",
+        "format": "paper",
+        "title": "Erdős #251: Prime-gap dyadic series",
+        "authors": [
+          "Will Cook"
+        ],
+        "sentence": "I give a synthetic prime-gap countermodel checked in Lean and a sparse-perturbation obstruction. They rule out some methods of proof. The question about actual prime gaps remains open.",
+        "here": false,
+        "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/251/erdos-251-prime-gap-dyadic-series.pdf",
+        "search": null,
+        "tier": "own",
+        "kind": "Short paper · Long record",
+        "credits": [
+          [
+            "Papers and Lean",
+            "I worked on these with AI agents."
+          ],
+          [
+            "Question",
+            "Paul Erdős, problem #251 on erdosproblems.com"
+          ],
+          [
+            "Review",
+            "Not peer reviewed"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "research",
+        "start": "See which proposed proof strategies the synthetic prime gaps rule out.",
+        "versions": [
+          {
+            "label": "Short paper",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/251/erdos-251-prime-gap-dyadic-series.pdf"
+          },
+          {
+            "label": "Long record",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/251/erdos251-prime-gap-reasoning-surface.pdf"
+          },
+          {
+            "label": "On the maths map",
+            "href": "https://wcook04.github.io/practical-formal-verification/maths/problems/erdos_251.html"
+          }
+        ]
+      },
+      {
+        "id": "erdos-synthesis",
+        "format": "paper",
+        "title": "Reading eight Erdős problems together",
+        "authors": [
+          "Will Cook"
+        ],
+        "sentence": "I connect the eight Erdős problems in this paper. I give ordinary proofs of the main theorems and use Lean to check the ingredients named in the paper.",
+        "here": false,
+        "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/synthesis/optimal-sparse-perturbations.pdf",
+        "search": null,
+        "tier": "own",
+        "kind": "Synthesis paper",
+        "credits": [
+          [
+            "Paper",
+            "I wrote this with AI agents."
+          ],
+          [
+            "Review",
+            "Not peer reviewed"
+          ]
+        ],
+        "subjects": [
+          "maths"
+        ],
+        "material": "survey",
+        "start": "Choose one of eight problems and compare its main result with the original question.",
+        "versions": [
+          {
+            "label": "Paper",
+            "href": "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/synthesis/optimal-sparse-perturbations.pdf"
+          },
+          {
+            "label": "The maths map",
+            "href": "https://wcook04.github.io/practical-formal-verification/map/#mathematics"
+          },
+          {
+            "label": "Short video, 1:49",
+            "href": "https://www.youtube.com/watch?v=Dc6ogk9QlBE"
+          }
+        ]
+      }
+    ]
+  },
+  "transcripts": {
+    "MBmVMMogXTA": {
+      "scope": "edited_reading_transcript",
+      "sha256": "41865577e06201a50af5b7064f696aa2446e931a2a382a9e1d49b154c14a1dde",
+      "edition_sha256": "d561eb6cf7fbdaf4e10e008d03a8713bf8ae15042e43ffa8e64cf1a84c0d8aef",
+      "scope_note": "Edited reading transcript bound to this released film's final clock. This is not a fresh whole-film machine transcription or a human acoustic audit. Narration does not independently verify mathematical claims. For this reading copy, the adjective was omitted from the component count. The original video and captions retain that wording.",
+      "href": "/practical-formal-verification/transcripts/introduction.txt",
+      "video_href": "https://www.youtube.com/watch?v=MBmVMMogXTA"
+    },
+    "OnBO9U9T2IQ": {
+      "scope": "edited_reading_transcript",
+      "sha256": "92a448b7f6c586ec58c6ef1ac197886fd8ce15cf26770148917961f6691a502b",
+      "edition_sha256": "13dcc1f9c6d40b166a95b6dda7fe570c4395e5d7de91fdf6cc8a5eff2e7705ef",
+      "scope_note": "Edited reading transcript bound to this released film's final clock. This is not a fresh whole-film machine transcription or a human acoustic audit. Narration does not independently verify mathematical claims.",
+      "href": "/practical-formal-verification/transcripts/codemap.txt",
+      "video_href": "https://www.youtube.com/watch?v=OnBO9U9T2IQ"
+    },
+    "MHBxGPLDqt4": {
+      "scope": "edited_reading_transcript",
+      "sha256": "c49eaa0341606a6ed92d6cbebdb18bfd4c9f0c95bb9fbedfe8f179a2ed12de4d",
+      "edition_sha256": "551cad96e71b53ad9b9c51420435259990dcba6c3985d2a96ab72daa55a0d979",
+      "scope_note": "Edited reading transcript bound to this released film's final clock. This is not a fresh whole-film machine transcription or a human acoustic audit. Narration does not independently verify mathematical claims.",
+      "href": "/practical-formal-verification/transcripts/one-checkout.txt",
+      "video_href": "https://www.youtube.com/watch?v=MHBxGPLDqt4"
+    },
+    "u4f-fk1o13k": {
+      "scope": "edited_reading_transcript",
+      "sha256": "3e59e011ab054045b01de7c027748c6fa07af9224226738756ca15fbf8bc9270",
+      "edition_sha256": "b9aec812f6355c411c452fe11e32119729b127449a154e68b74c747fdcc37ea9",
+      "scope_note": "Edited reading transcript bound to this released film's final clock. This is not a fresh whole-film machine transcription or a human acoustic audit. Narration does not independently verify mathematical claims.",
+      "href": "/practical-formal-verification/transcripts/mathematics-overview.txt",
+      "video_href": "https://www.youtube.com/watch?v=u4f-fk1o13k"
+    },
+    "ga5_wfSStdk": {
+      "scope": "edited_reading_transcript",
+      "sha256": "b9d473df111d0e0d24d8b4109c9f7ba0ad6643d0f80940d61857a358b786f9a5",
+      "edition_sha256": "b39c3da65652f89f3e5b5e7770b55fd09d456a8674379541a5a2d3e4ba227368",
+      "scope_note": "Edited reading transcript bound to this released film's final clock. This is not a fresh whole-film machine transcription or a human acoustic audit. Narration does not independently verify mathematical claims.",
+      "href": "/practical-formal-verification/transcripts/atlas.txt",
+      "video_href": "https://www.youtube.com/watch?v=ga5_wfSStdk"
+    },
+    "ayl3sOCwaHQ": {
+      "scope": "edited_reading_transcript",
+      "sha256": "29bd887001f121718833ef68cbe8af47b640e0ec8d9bd984518b08df34be706f",
+      "edition_sha256": "aa7a948e6ef0768ef3e0c3bdcd6eac5476ab97c36a747ede3846f2622d112eff",
+      "scope_note": "Edited reading transcript bound to this released film's final clock. This is not a fresh whole-film machine transcription or a human acoustic audit. Narration does not independently verify mathematical claims.",
+      "href": "/practical-formal-verification/transcripts/safety-core.txt",
+      "video_href": "https://www.youtube.com/watch?v=ayl3sOCwaHQ"
+    },
+    "wUxp2Wohmq0": {
+      "scope": "edited_reading_transcript",
+      "sha256": "1a091953efb932ec834592fb837cb65077b6d1a957de0f2a98308f8bb48b4ff8",
+      "edition_sha256": "20f1d98f8f7b7e0f58624a1a61ca3938ca78660c604f05b4815a608316527343",
+      "scope_note": "Edited reading transcript bound to this released film's final clock. This is not a fresh whole-film machine transcription or a human acoustic audit. Narration does not independently verify mathematical claims.",
+      "href": "/practical-formal-verification/transcripts/zenith.txt",
+      "video_href": "https://www.youtube.com/watch?v=wUxp2Wohmq0"
+    },
+    "uO2lbstEH9M": {
+      "scope": "selected_source_machine_transcript",
+      "sha256": "4ca630a5a8e30d9f4dd9a7e30b8193089a3719d39932883d22d62c3c13db98b4",
+      "edition_sha256": "6a79765fbc59a683b22065c1f6273b63519a8703233718763680b8981b82543e",
+      "scope_note": "Complete selected speech from the recorded source, in the released cut's playback order. Machine recognition errors are retained. This is not a fresh transcription or a human acoustic audit of the final encode. Narration does not independently verify mathematical or software claims.",
+      "href": "/practical-formal-verification/transcripts/introduction-alternate.txt",
+      "video_href": "https://www.youtube.com/watch?v=uO2lbstEH9M"
+    },
+    "IUAhxUriDVw": {
+      "scope": "edited_reading_transcript",
+      "sha256": "99243f709438753fd36284206e3caa4e7150472c30f7d5843b5febc3ee0b20df",
+      "edition_sha256": "04489d57b5a291db78838132895ea641a5ac737e95a95c7da84acad099356e8c",
+      "scope_note": "Edited reading transcript bound to this released film's final clock. This is not a fresh whole-film machine transcription or a human acoustic audit. Narration does not independently verify mathematical claims. Derived from the supplied final-clock SRT; caption text and cue order are retained.",
+      "href": "/practical-formal-verification/transcripts/sk-no-gap.txt",
+      "video_href": "https://www.youtube.com/watch?v=IUAhxUriDVw"
+    },
+    "sYMDcT7vyng": {
+      "scope": "edited_reading_transcript",
+      "sha256": "05163407be85bd36430db6648787d8d57d0f0896dd443d58ccd2566dcf96b722",
+      "edition_sha256": "dc51b96e2e68dedda0f7f801faee882a48070a9b7d769d192890decd663637de",
+      "scope_note": "Edited reading transcript bound to this released film's final clock. This is not a fresh whole-film machine transcription or a human acoustic audit. Narration does not independently verify mathematical claims.",
+      "href": "/practical-formal-verification/transcripts/interfaces.txt",
+      "video_href": "https://www.youtube.com/watch?v=sYMDcT7vyng"
+    },
+    "u3dad1v-o8c": {
+      "scope": "edited_reading_transcript",
+      "sha256": "ff1852aef143c4379f39fe4fe4ecd3c14decd0e435213ce73ecc694b9cf415c1",
+      "edition_sha256": "3cd84d99709ebf37cbea875a8cf86c58a9f33659ae115a25f6f8a43a79466c9a",
+      "scope_note": "Edited reading transcript bound to this released film's final clock. This is not a fresh whole-film machine transcription or a human acoustic audit. Narration does not independently verify mathematical claims.",
+      "href": "/practical-formal-verification/transcripts/plectis-verification.txt",
+      "video_href": "https://www.youtube.com/watch?v=u3dad1v-o8c"
+    }
+  }
+}

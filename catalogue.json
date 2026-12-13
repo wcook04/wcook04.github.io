@@ -1,7 +1,7 @@
 {
   "schema": "will_cook_catalogue_graph_v2",
   "source_schema": "will_cook_site_family_v3",
-  "updated": "2026-12-01",
+  "updated": "2026-12-13",
   "about": "Generated from sites.json and glossary.json; not an authoring source.",
   "node_types": [
     "area",
@@ -3872,6 +3872,1029 @@
       "publicly_available": true
     },
     {
+      "id": "site:library",
+      "slug": "library",
+      "type": "website",
+      "title": "Reading library",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/library/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "description": "Find a paper, explanation, essay or study. The library distinguishes searchable text from titles and links.",
+      "url": "https://wcook04.github.io/library/",
+      "publicly_available": true
+    },
+    {
+      "id": "site:erdos-257-reader",
+      "slug": "erdos-257-reader",
+      "type": "website",
+      "title": "Erdős #257 Reader",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/erdos-257-reader/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/erdos-257-reader/",
+      "publicly_available": true
+    },
+    {
+      "id": "paper:erdos-257-exposition",
+      "slug": "erdos-257-exposition",
+      "type": "paper",
+      "title": "Erdős #257 · Exposition",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/practical-formal-verification/papers/erdos257-expository-sums-never-fractions.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": true,
+      "paper_role": "exposition",
+      "url": "https://wcook04.github.io/practical-formal-verification/papers/erdos257-expository-sums-never-fractions.pdf",
+      "publicly_available": true
+    },
+    {
+      "id": "paper:erdos-257-paper",
+      "slug": "erdos-257-paper",
+      "type": "paper",
+      "title": "Erdős #257 · Paper for experts",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": true,
+      "paper_role": "specialist",
+      "url": "https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf",
+      "publicly_available": true
+    },
+    {
+      "id": "paper:erdos-257-record",
+      "slug": "erdos-257-record",
+      "type": "paper",
+      "title": "Erdős #257 · Research record",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": true,
+      "paper_role": "research_record",
+      "url": "https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf",
+      "publicly_available": true
+    },
+    {
+      "id": "link:pcp-theorem-exposition",
+      "slug": "pcp-theorem-exposition",
+      "type": "link",
+      "title": "PCP theorem · Exposition",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/proof-reader/#/pcp-exposition"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/proof-reader/#/pcp-exposition",
+      "publicly_available": true
+    },
+    {
+      "id": "link:pcp-theorem-specialist",
+      "slug": "pcp-theorem-specialist",
+      "type": "link",
+      "title": "PCP theorem · Specialist paper",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/proof-reader/#/pcp-specialist"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/proof-reader/#/pcp-specialist",
+      "publicly_available": true
+    },
+    {
+      "id": "link:pcp-theorem-full",
+      "slug": "pcp-theorem-full",
+      "type": "link",
+      "title": "PCP theorem · Detailed account",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/proof-reader/#/pcp-full-argument"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/proof-reader/#/pcp-full-argument",
+      "publicly_available": true
+    },
+    {
+      "id": "link:pcp-theorem-guide",
+      "slug": "pcp-theorem-guide",
+      "type": "link",
+      "title": "PCP theorem · Lee's reading guide",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/proof-reader/#/pcp-reading-guide"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/proof-reader/#/pcp-reading-guide",
+      "publicly_available": true
+    },
+    {
+      "id": "site:euler-blow-up-site",
+      "slug": "euler-blow-up-site",
+      "type": "website",
+      "title": "Euler blow-up · Their paper",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/library/euler/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/library/euler/",
+      "publicly_available": true
+    },
+    {
+      "id": "link:euler-blow-up-adapted",
+      "slug": "euler-blow-up-adapted",
+      "type": "link",
+      "title": "Euler blow-up · Adapted edition",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/library/euler/adapted/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/library/euler/adapted/",
+      "publicly_available": true
+    },
+    {
+      "id": "link:euler-blow-up-argument-map",
+      "slug": "euler-blow-up-argument-map",
+      "type": "link",
+      "title": "Euler blow-up · Map of the argument",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/library/euler/map/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/library/euler/map/",
+      "publicly_available": true
+    },
+    {
+      "id": "site:navier-stokes-blow-up-site",
+      "slug": "navier-stokes-blow-up-site",
+      "type": "website",
+      "title": "Navier–Stokes blow-up · Their paper",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/library/navier-stokes/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/library/navier-stokes/",
+      "publicly_available": true
+    },
+    {
+      "id": "link:navier-stokes-blow-up-adapted",
+      "slug": "navier-stokes-blow-up-adapted",
+      "type": "link",
+      "title": "Navier–Stokes blow-up · Adapted edition",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/library/navier-stokes/adapted/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/library/navier-stokes/adapted/",
+      "publicly_available": true
+    },
+    {
+      "id": "link:navier-stokes-blow-up-argument-map",
+      "slug": "navier-stokes-blow-up-argument-map",
+      "type": "link",
+      "title": "Navier–Stokes blow-up · Map of the argument",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/library/navier-stokes/map/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/library/navier-stokes/map/",
+      "publicly_available": true
+    },
+    {
+      "id": "site:vp-vnp-site",
+      "slug": "vp-vnp-site",
+      "type": "website",
+      "title": "VP versus VNP · Choose a paper",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/vp-vnp-reader/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/vp-vnp-reader/",
+      "publicly_available": true
+    },
+    {
+      "id": "link:vp-vnp-openai",
+      "slug": "vp-vnp-openai",
+      "type": "link",
+      "title": "VP versus VNP · OpenAI paper",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/vp-vnp-reader/openai/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/vp-vnp-reader/openai/",
+      "publicly_available": true
+    },
+    {
+      "id": "link:vp-vnp-anthropic",
+      "slug": "vp-vnp-anthropic",
+      "type": "link",
+      "title": "VP versus VNP · Anthropic paper",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/vp-vnp-reader/anthropic/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/vp-vnp-reader/anthropic/",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:vp-vnp-reader",
+      "slug": "vp-vnp-reader",
+      "type": "repository",
+      "title": "vp-vnp-reader",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/vp-vnp-reader"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "repository_kind": "own",
+      "description": "Compare two papers about the size of arithmetic circuits",
+      "url": "https://github.com/wcook04/vp-vnp-reader",
+      "publicly_available": true
+    },
+    {
+      "id": "site:riemann-hypothesis-rubinstein",
+      "slug": "riemann-hypothesis-rubinstein",
+      "type": "website",
+      "title": "Riemann Hypothesis reader · Read Rubinstein’s outline",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/riemann-hypothesis-reader-v2/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/riemann-hypothesis-reader-v2/",
+      "publicly_available": true
+    },
+    {
+      "id": "link:riemann-hypothesis-site",
+      "slug": "riemann-hypothesis-site",
+      "type": "link",
+      "title": "Riemann Hypothesis reader · Read the earlier edition",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/riemann-hypothesis-reader/?n=rh.result&l=b11474-11623&v=lean&view=pdf&page=4"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/riemann-hypothesis-reader/?n=rh.result&l=b11474-11623&v=lean&view=pdf&page=4",
+      "publicly_available": true
+    },
+    {
+      "id": "link:riemann-hypothesis-argument-map",
+      "slug": "riemann-hypothesis-argument-map",
+      "type": "link",
+      "title": "Riemann Hypothesis reader · Earlier argument map",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/riemann-hypothesis-reader/map/?n=rh.result"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/riemann-hypothesis-reader/map/?n=rh.result",
+      "publicly_available": true
+    },
+    {
+      "id": "link:riemann-hypothesis-zeta-certificates",
+      "slug": "riemann-hypothesis-zeta-certificates",
+      "type": "link",
+      "title": "Riemann Hypothesis reader · Zeta Certificate Explorer",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/zeta-certificate-explorer/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/zeta-certificate-explorer/",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:riemann-hypothesis-reader",
+      "slug": "riemann-hypothesis-reader",
+      "type": "repository",
+      "title": "riemann-hypothesis-reader",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/riemann-hypothesis-reader"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "repository_kind": "own",
+      "description": "Read two accounts of the proposed proof beside the Lean source",
+      "url": "https://github.com/wcook04/riemann-hypothesis-reader",
+      "publicly_available": true
+    },
+    {
+      "id": "site:reader-websites-riemann-hypothesis-reader",
+      "slug": "reader-websites-riemann-hypothesis-reader",
+      "type": "website",
+      "title": "Reader websites · Riemann Hypothesis reader",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/riemann-hypothesis-reader/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/riemann-hypothesis-reader/",
+      "publicly_available": true
+    },
+    {
+      "id": "site:reader-websites-hilbert-space",
+      "slug": "reader-websites-hilbert-space",
+      "type": "website",
+      "title": "Reader websites · Hilbert Space Reader",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/library/isp-hilbert-spaces/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/library/isp-hilbert-spaces/",
+      "publicly_available": true
+    },
+    {
+      "id": "site:medagentbench-site",
+      "slug": "medagentbench-site",
+      "type": "website",
+      "title": "MedAgentBench study · Website",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/medagentbench-reader/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/medagentbench-reader/",
+      "publicly_available": true
+    },
+    {
+      "id": "paper:medagentbench-paper",
+      "slug": "medagentbench-paper",
+      "type": "paper",
+      "title": "MedAgentBench study · Paper",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/medagentbench-reader/medagentbench-potassium-task.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": true,
+      "paper_role": "study",
+      "url": "https://wcook04.github.io/medagentbench-reader/medagentbench-potassium-task.pdf",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:medagentbench-reader",
+      "slug": "medagentbench-reader",
+      "type": "repository",
+      "title": "medagentbench-reader",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/medagentbench-reader"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "repository_kind": "own",
+      "description": "A script that reads one page of results passes all 30 released cases",
+      "url": "https://github.com/wcook04/medagentbench-reader",
+      "publicly_available": true
+    },
+    {
+      "id": "site:faithformbench-site",
+      "slug": "faithformbench-site",
+      "type": "website",
+      "title": "FaithformBench Reader · Website",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/faithformbench-reader/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/faithformbench-reader/",
+      "publicly_available": true
+    },
+    {
+      "id": "link:faithformbench-example",
+      "slug": "faithformbench-example",
+      "type": "link",
+      "title": "FaithformBench Reader · Example",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/faithformbench-reader/#/gsm8k-221/step_3/llm"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/faithformbench-reader/#/gsm8k-221/step_3/llm",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:faithformbench-reader",
+      "slug": "faithformbench-reader",
+      "type": "repository",
+      "title": "faithformbench-reader",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/faithformbench-reader"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "repository_kind": "own",
+      "description": "A wrong step adds a number. In two thirds of false positives, the Lean omits it.",
+      "url": "https://github.com/wcook04/faithformbench-reader",
+      "publicly_available": true
+    },
+    {
+      "id": "link:spec-change-map-site",
+      "slug": "spec-change-map-site",
+      "type": "link",
+      "title": "Spec change map · Website",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/pdd-spec-change-map/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/pdd-spec-change-map/",
+      "publicly_available": true
+    },
+    {
+      "id": "link:spec-change-map-example",
+      "slug": "spec-change-map-example",
+      "type": "link",
+      "title": "Spec change map · Example",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/pdd-spec-change-map/#o=s%3Acorrect-password%3A0"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/pdd-spec-change-map/#o=s%3Acorrect-password%3A0",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:pdd-spec-change-map",
+      "slug": "pdd-spec-change-map",
+      "type": "repository",
+      "title": "pdd-spec-change-map",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/pdd-spec-change-map"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "repository_kind": "own",
+      "description": "What three corrected clauses changed in a login contract",
+      "url": "https://github.com/wcook04/pdd-spec-change-map",
+      "publicly_available": true
+    },
+    {
+      "id": "paper:code-ontology-bridge-paper",
+      "slug": "code-ontology-bridge-paper",
+      "type": "paper",
+      "title": "Code Ontology Bridge · Paper",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/code-ontology-bridge/blob/main/docs/case-study.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": true,
+      "paper_role": "study",
+      "url": "https://github.com/wcook04/code-ontology-bridge/blob/main/docs/case-study.pdf",
+      "publicly_available": true
+    },
+    {
+      "id": "link:stale-descriptions-results",
+      "slug": "stale-descriptions-results",
+      "type": "link",
+      "title": "Stale descriptions · Results",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/glean-description-staleness#results"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://github.com/wcook04/glean-description-staleness#results",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:glean-description-staleness",
+      "slug": "glean-description-staleness",
+      "type": "repository",
+      "title": "glean-description-staleness",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/glean-description-staleness"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "repository_kind": "own",
+      "description": "After an edit, which sentences about other files to reread",
+      "url": "https://github.com/wcook04/glean-description-staleness",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:edit-view",
+      "slug": "edit-view",
+      "type": "repository",
+      "title": "edit-view",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/edit-view"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "repository_kind": "own",
+      "description": "An edit can remove text that its monitor is never shown",
+      "url": "https://github.com/wcook04/edit-view",
+      "publicly_available": true
+    },
+    {
+      "id": "link:zenith-site",
+      "slug": "zenith-site",
+      "type": "link",
+      "title": "Zenith · Earlier studies",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/plectis-zenith/?studies=earlier"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/plectis-zenith/?studies=earlier",
+      "publicly_available": true
+    },
+    {
+      "id": "link:weekly-markets",
+      "slug": "weekly-markets",
+      "type": "link",
+      "title": "Weekly Markets",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/weekly-markets/"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/weekly-markets/",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:weekly-markets",
+      "slug": "weekly-markets",
+      "type": "repository",
+      "title": "weekly-markets",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/weekly-markets"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "description": "Published issue and interactive charts.",
+      "repository_kind": "own",
+      "url": "https://github.com/wcook04/weekly-markets",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:marketfill-audit",
+      "slug": "marketfill-audit",
+      "type": "repository",
+      "title": "marketfill-audit",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/marketfill-audit"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "description": "Compare exchange timestamps with recorder arrival times.",
+      "repository_kind": "own",
+      "url": "https://github.com/wcook04/marketfill-audit",
+      "publicly_available": true
+    },
+    {
+      "id": "paper:month-swaps",
+      "slug": "month-swaps",
+      "type": "paper",
+      "title": "Naming Monday, Looking Up Thursday",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/month-swap-study/releases/download/v0.1.16/month-swaps.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": false,
+      "paper_role": "study",
+      "url": "https://github.com/wcook04/month-swap-study/releases/download/v0.1.16/month-swaps.pdf",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:month-swap-study",
+      "slug": "month-swap-study",
+      "type": "repository",
+      "title": "month-swap-study",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/month-swap-study"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "description": "Weekday edits, chart lookups and reproducible model runs.",
+      "repository_kind": "own",
+      "url": "https://github.com/wcook04/month-swap-study",
+      "publicly_available": true
+    },
+    {
       "id": "term:agent-skill",
       "term": "agent skill",
       "aliases": [
@@ -7087,6 +8110,286 @@
       "to": "site:safety-core",
       "type": "available_through",
       "order": 1
+    },
+    {
+      "id": "rel:5886be4b3018c402",
+      "from": "site:library",
+      "to": "collection:readers",
+      "type": "resource_for",
+      "role": "library"
+    },
+    {
+      "id": "rel:b971277802c20e14",
+      "from": "site:erdos-257-reader",
+      "to": "collection:readers",
+      "type": "resource_for",
+      "role": "reader"
+    },
+    {
+      "id": "rel:0df062bf36657641",
+      "from": "paper:erdos-257-exposition",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:98437dcf384a9c3f",
+      "from": "paper:erdos-257-paper",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:c550abd4eb876d47",
+      "from": "paper:erdos-257-record",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:4f97b748a7f4f489",
+      "from": "link:pcp-theorem-exposition",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:579eea6a6deeea7e",
+      "from": "link:pcp-theorem-specialist",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:725444b66419429b",
+      "from": "link:pcp-theorem-full",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:3a8139a88a5f4b1d",
+      "from": "link:pcp-theorem-guide",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:7c49387183aec573",
+      "from": "site:euler-blow-up-site",
+      "to": "collection:readers",
+      "type": "resource_for",
+      "role": "reader"
+    },
+    {
+      "id": "rel:a878d03667b2c6a8",
+      "from": "link:euler-blow-up-adapted",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:494252d4f9f4dbe2",
+      "from": "link:euler-blow-up-argument-map",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:a582c7023a358762",
+      "from": "site:navier-stokes-blow-up-site",
+      "to": "collection:readers",
+      "type": "resource_for",
+      "role": "reader"
+    },
+    {
+      "id": "rel:51e25c92a6e58d5f",
+      "from": "link:navier-stokes-blow-up-adapted",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:07adecc05287dbc1",
+      "from": "link:navier-stokes-blow-up-argument-map",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:5b5f50f538b0d358",
+      "from": "site:vp-vnp-site",
+      "to": "collection:readers",
+      "type": "resource_for",
+      "role": "reader"
+    },
+    {
+      "id": "rel:ca9f7a391e83699f",
+      "from": "link:vp-vnp-openai",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:e8b207a980bcedfc",
+      "from": "link:vp-vnp-anthropic",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:c98de3cc462945a5",
+      "from": "repo:vp-vnp-reader",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:389570b70fe403f3",
+      "from": "site:riemann-hypothesis-rubinstein",
+      "to": "collection:readers",
+      "type": "resource_for",
+      "role": "reader"
+    },
+    {
+      "id": "rel:5e6d0d7092612fbb",
+      "from": "link:riemann-hypothesis-site",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:1689a43fe097ae69",
+      "from": "link:riemann-hypothesis-argument-map",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:dd5eee1bf1e44e07",
+      "from": "link:riemann-hypothesis-zeta-certificates",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:701c215684bbade3",
+      "from": "repo:riemann-hypothesis-reader",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:851c6bb7b768506f",
+      "from": "site:reader-websites-riemann-hypothesis-reader",
+      "to": "collection:readers",
+      "type": "resource_for",
+      "role": "reader"
+    },
+    {
+      "id": "rel:5a8d1e79e99d6f0d",
+      "from": "site:reader-websites-hilbert-space",
+      "to": "collection:readers",
+      "type": "resource_for",
+      "role": "reader"
+    },
+    {
+      "id": "rel:1a39cf858331b008",
+      "from": "site:medagentbench-site",
+      "to": "collection:readers",
+      "type": "resource_for",
+      "role": "reader"
+    },
+    {
+      "id": "rel:a06dc5f0030a2ebd",
+      "from": "paper:medagentbench-paper",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:1333e0556c321fec",
+      "from": "repo:medagentbench-reader",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:7b0911cd53ee3fb2",
+      "from": "site:faithformbench-site",
+      "to": "collection:readers",
+      "type": "resource_for",
+      "role": "reader"
+    },
+    {
+      "id": "rel:9c398c21db7c95f2",
+      "from": "link:faithformbench-example",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:6de4203199ad142c",
+      "from": "repo:faithformbench-reader",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:37ad69a3df9e611b",
+      "from": "link:spec-change-map-site",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:4d9d0095f18bd777",
+      "from": "link:spec-change-map-example",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:129fb7f8e5b36f2a",
+      "from": "repo:pdd-spec-change-map",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:a5e2b84429aac20e",
+      "from": "paper:code-ontology-bridge-paper",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:fb25e35cb479a830",
+      "from": "link:stale-descriptions-results",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:f62296df6463acbc",
+      "from": "repo:glean-description-staleness",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:d93ddf2eee83fe89",
+      "from": "repo:edit-view",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:ab6a4d6b69bcf70c",
+      "from": "link:zenith-site",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:549f518ea0c91727",
+      "from": "link:weekly-markets",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:423504a563b5b9a3",
+      "from": "repo:weekly-markets",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:2439352571d64d72",
+      "from": "repo:marketfill-audit",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:4e236210cf939dc4",
+      "from": "paper:month-swaps",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:31dd4427e6b4fc9e",
+      "from": "repo:month-swap-study",
+      "to": "home",
+      "type": "listed_in"
     },
     {
       "id": "termref:6e89c1a308d46450",

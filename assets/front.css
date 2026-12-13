@@ -357,10 +357,18 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   .stop__play { width: 24px; height: 24px; left: 6px; bottom: 6px; }
   .stop__play::after { left: 9px; top: 6px; border-left-width: 9px; border-top-width: 6px; border-bottom-width: 6px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 450px) {
+  .top__in { gap: 10px; }
   .brand img { display: none; }
-  .top__nav { gap: 12px; }
+  .top__nav { gap: 10px; }
   .top__nav a { font-size: 14.5px; }
+}
+
+@media (max-width: 355px) {
+  .top__in { column-gap: 6px; flex-wrap: wrap; }
+  .brand { font-size: 19px; white-space: nowrap; }
+  .top__nav { gap: 7px; flex-wrap: wrap; }
+  .top__nav a { font-size: 13.5px; white-space: nowrap; }
 }
 
 /* ------------------------------------------------------------ motion */

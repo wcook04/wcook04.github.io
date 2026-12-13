@@ -924,11 +924,11 @@ def front_pages(registry: dict) -> dict[str, str]:
     return front.pages(registry, ROOT, structured_data(registry), SimpleNamespace(versioned=versioned))
 
 
-def render_static_catalogue(registry: dict, glossary: dict | None = None) -> str:
+def render_static_catalogue(registry: dict, glossary: dict | None = None, *, index=None) -> str:
     """all.html: every link in one table. Written by scripts/register.py."""
     from types import SimpleNamespace
     import register
-    return register.render(registry, glossary or load_glossary(), ROOT, SimpleNamespace(versioned=versioned))
+    return register.render(registry, glossary or load_glossary(), ROOT, SimpleNamespace(versioned=versioned), index=index)
 
 
 def render_catalogue(registry: dict, glossary: dict) -> str:
@@ -1010,7 +1010,7 @@ def render_llms(registry: dict) -> str:
     import front
     pages = front.load(ROOT)
     lines = ["# Will Cook's websites", "",
-             f"This host's root page lists Will Cook's projects, websites and videos. Each of the {pages['count_word']} projects has a page at https://wcook04.github.io/work/<slug>/ with its videos, website, papers, proof and code in order from the quickest look to the most detail. Each website is its own project with its own source and its own agent entry where one exists.", ""]
+             f"Open the [Reading library](https://wcook04.github.io/library/) for readers and papers. The [portfolio index](https://wcook04.github.io/portfolio.json) connects projects to videos, transcripts, maps, studies and code. Each of the {pages['count_word']} featured and grouped projects has a page at https://wcook04.github.io/work/<slug>/ with its videos, website, papers, proof and code in order from the quickest look to the most detail.", ""]
     entries = {
         "maths": "https://wcook04.github.io/practical-formal-verification/llms.txt",
         "formal-verification": "https://wcook04.github.io/practical-formal-verification/llms.txt",
@@ -1026,7 +1026,9 @@ def render_llms(registry: dict) -> str:
         lines.append(f"- [{site['name']}]({site['url']}): {site['purpose']}{credit}{evidence}{tail}")
     lines += ["", "## Project pages", ""]
     lines += [f"- [{x['name']}]({front.HOME}work/{x['slug']}/): {x['line']}" for x in pages["entries"]]
-    lines += ["", "Every website, video, repository and term, with how they connect, is in https://wcook04.github.io/catalogue.json (a graph of typed nodes and edges, generated from https://wcook04.github.io/sites.json and https://wcook04.github.io/glossary.json).",
+    lines += ["", "## Finance and model experiments", ""]
+    lines += [f"- [{x['name']}]({front.HOME}all.html#project-{x['slug']}): {x['line']}" for x in pages["additional"]]
+    lines += ["", "The resource graph and glossary are in https://wcook04.github.io/catalogue.json (a graph of typed nodes and edges, generated from https://wcook04.github.io/sites.json and https://wcook04.github.io/glossary.json).",
               "Use each site's own source links and stated limits when describing its findings.", ""]
     return "\n".join(lines)
 
@@ -1042,7 +1044,8 @@ def render_family(registry: dict) -> str:
 
 def render_agent_guide(registry: dict) -> str:
     lines = ["# Will Cook's websites", "",
-             "Start at the [home page](https://wcook04.github.io/) or read [sites.json](https://wcook04.github.io/sites.json), which lists every website, video and repository.", ""]
+             "Start at the [home page](https://wcook04.github.io/) or the [Reading library](https://wcook04.github.io/library/).",
+             "Read [the inventory](docs/inventory.md) or filter [browse.json](https://wcook04.github.io/browse.json). Use [portfolio.json](https://wcook04.github.io/portfolio.json) for browsing by activity, work, reader, edition and transcript. The [guide](docs/portfolio.md) explains the data and refresh checks. Use [sites.json](https://wcook04.github.io/sites.json) for resource identities and relationships.", ""]
     for site in registry["sites"]:
         repos = ", ".join(f"[{r['name']}]({r['href']})" for r in repos_of(registry, site))
         lines.append(f"- [{site['name']}]({site['url']}). Source: {repos}.")
@@ -1121,9 +1124,16 @@ def render_plectis_forward(path: str) -> str:
 
 def outputs(registry: dict, glossary: dict | None = None, *, include_redirects: bool = True) -> dict[str, str]:
     glossary = glossary if glossary is not None else load_glossary()
+    import portfolio
+    import browse
+    index = portfolio.build(registry["_canonical_v3"], ROOT)
+    listing = browse.listing(index)
     pages = dict(front_pages(registry))
     pages.update({
-        "all.html": render_static_catalogue(registry, glossary),
+        "all.html": render_static_catalogue(registry, glossary, index=index),
+        "portfolio.json": portfolio.encode(index),
+        "browse.json": json.dumps(listing, ensure_ascii=False, separators=(",", ":")) + "\n",
+        "docs/inventory.md": browse.inventory(index, listing),
         "structured-data.jsonld": structured_data(registry) + "\n",
         "catalogue.json": render_catalogue(registry, glossary),
         "family.json": render_family(registry),
@@ -1167,10 +1177,13 @@ def main(argv: list[str] | None = None) -> int:
         out = Path(args.preview)
         out.mkdir(parents=True, exist_ok=True)
         for name, text in outputs(registry, include_redirects=False).items():
+            (out / name).parent.mkdir(parents=True, exist_ok=True)
             (out / name).write_text(text, encoding="utf-8")
         if out.resolve() != ROOT.resolve():
             shutil.copytree(ROOT / "assets", out / "assets", dirs_exist_ok=True)
-            for name in ("favicon.ico", "sites.json", "glossary.json", "explorer.json"):
+            shutil.copytree(ROOT / "content", out / "content", dirs_exist_ok=True)
+            shutil.copy2(ROOT / "docs/portfolio.md", out / "docs/portfolio.md")
+            for name in ("front.json", "favicon.ico", "sites.json", "glossary.json", "explorer.json"):
                 shutil.copy2(ROOT / name, out / name)
         print(out / "index.html")
         return 0

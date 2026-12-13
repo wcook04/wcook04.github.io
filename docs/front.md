@@ -7,14 +7,20 @@ Its look and behaviour are `assets/front.css`, `assets/front.js` and
 `assets/front-init.js`. Change the data or the builder, then run
 `python3 scripts/build_hub.py`. Never edit `index.html` or `work/*/index.html` by hand.
 
+## Which list to use
+
+Use the [portfolio guide](portfolio.md) for the next frontend. The existing strip and
+tiles preserve published addresses. The new index can group work by activity,
+keep reader-only pages out of the main project list and point to work that
+has a register entry without a separate page. The shared header links directly
+to the reading library. The register also lists transcripts by edition.
+
 ## The idea
 
-The full introduction video draws a map of the work: fifteen projects in five
-numbered groups. The home page is that map, with the projects made since the
-video added to their groups (twenty-one on 19 November 2026). The pages take
-the number from `front.json`, so no page states it by hand. Every project has its own page, and
-every project page opens the same way: a strip of levels, from a short video on
-the left down to the proof or the code on the right. A visitor chooses how deep
+The full introduction groups the work by topic. The project pages keep those
+five groups, with newer entries added. The count comes from `front.json` and
+covers pages in `entries`. Each page starts with a strip, from a quick look on
+the left to the proof or code on the right. A visitor chooses how deep
 to go. The strip is the one control the site uses, so it is learned once.
 
 The videos' ground colour is the page's ground colour, so a frame from a video
@@ -79,6 +85,10 @@ code is private.
 
 - `intro`: the home page's sentence, lede, the two introduction videos and the idle clip. `{count}` and `{Count}` in
   its words become the number of projects, written as a word.
+- `section` on an entry distinguishes reading pages from projects in the portfolio.
+- `additional` and `additional_bands` supply register-only work and topics.
+- `surface` classifies an interface. A reader also names a stable `library_id`.
+- `reader_aliases` and `video_reading` record verified older addresses and film examples.
 - `interfaces`: ordered references to website stops. Entries with a line reuse the stop’s screenshot; the others are text links.
 - `terms`: one plain sentence for each word a newcomer may not know (Lean,
   Dafny). A project page that uses the word prints the sentence under its credit.

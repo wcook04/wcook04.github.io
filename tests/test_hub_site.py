@@ -5,6 +5,8 @@ the important branching routes and staged-snapshot semantics. Visual layout
 and motion are checked in the browser, not duplicated as DOM-shape tests.
 """
 from copy import deepcopy
+from hashlib import sha256
+from unittest.mock import patch
 import importlib.util
 import json
 from pathlib import Path
@@ -18,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("hub_check", ROOT / "scripts/check_hub_site.py")
 CHECK = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CHECK)
+import portfolio
+import browse
 
 
 class HubTests(unittest.TestCase):
@@ -28,6 +32,176 @@ class HubTests(unittest.TestCase):
         cls.glossary = json.loads(cls.files["glossary.json"])
         cls.registry = CHECK.BUILD.load_registry(ROOT)
         cls.view = CHECK.site_view(ROOT)
+
+
+    def test_portfolio_browse_paths_resolve_and_reader_pages_keep_their_addresses(self):
+        idx = json.loads(self.files["portfolio.json"])
+        self.assertEqual(idx["schema"], "will-cook-portfolio/1")
+        browse, work, library = idx["browse"], idx["work"], idx["library"]
+        for name, ids in browse.items():
+            table = ("work" if name == "projects" else "library" if name in {"readers", "papers"}
+                     else "videos" if name in {"short", "long", "earlier"} else "destinations")
+            self.assertEqual(len(ids), len(set(ids)), name)
+            self.assertLessEqual(set(ids), idx[table].keys(), name)
+        self.assertLessEqual(set(idx["home"]["featured"]), set(browse["projects"]))
+        self.assertEqual(set(browse["readers"] + browse["papers"]), set(library))
+        self.assertEqual(set(browse["projects"]), {k for k, v in work.items() if v["section"] == "projects"})
+        self.assertNotIn("euler-blow-up", browse["projects"])
+        self.assertEqual(work["euler-blow-up"]["href"], "/work/euler-blow-up/")
+        self.assertIn("riemann-hypothesis", browse["readers"])
+        self.assertEqual(len(library["riemann-hypothesis"]["versions"]), 2)
+        self.assertEqual(library["riemann-hypothesis"]["return_href"], "/library/#riemann-hypothesis")
+        self.assertNotIn("link:lean-exposition-argument-map", browse["maps"])
+        self.assertEqual(idx["destinations"]["link:lean-exposition-argument-map"]["canonical"], "map:qaoa-sk")
+        self.assertEqual(set(library["vp-vnp"]["maps"]), {"map:vp-vnp:openai", "map:vp-vnp:anthropic"})
+        self.assertIn("site:atlas", browse["maps"])
+        self.assertLessEqual({"marketfill-audit", "weekly-markets", "month-swap-study"}, set(browse["projects"]))
+        self.assertEqual(set(browse["repositories"]), {r["id"] for r in self.canonical["resources"]
+            if r["type"] == "repository" and CHECK.CATALOGUE.public_location(r, "github")})
+        self.assertEqual(idx["destinations"]["repo:mathlib4"]["repository_kind"], "contribution_fork")
+        routes = set()
+        for slug, item in work.items():
+            self.assertIn(item["band"], idx["topics"])
+            for step in item["steps"]:
+                routes.add(step["route"])
+                for link in [step, *step["more"]]:
+                    dest = idx["destinations"][link["destination"]]
+                    self.assertIn(slug, dest["projects"])
+                if step["kind"] == "reader":
+                    paper = library[step["library_id"]]
+                    self.assertEqual(paper["format"], "reader")
+                    self.assertIn(slug, paper["projects"])
+                    self.assertIn(paper["id"], item["library_ids"])
+        for rid, video in idx["videos"].items():
+            routes.update(video["routes"])
+            for pid in video["library_ids"]:
+                self.assertIn(rid, library[pid]["videos"])
+        pages = {}
+        for route in routes:
+            name, _, anchor = route.lstrip("/").partition("#")
+            path = name + "index.html" if not name or name.endswith("/") else name
+            if path not in pages:
+                pages[path] = CHECK.Page(self.files[path].decode())
+                self.assertIn("/library/", {a.get("href") for a in pages[path].all("a")})
+            if anchor:
+                self.assertIn(anchor, pages[path].ids, route)
+
+    def test_transcripts_keep_edition_and_timing_and_only_name_the_readers_shown(self):
+        idx = json.loads(self.files["portfolio.json"])
+        films = idx["videos"]
+        self.assertEqual(set(films), set().union(*(idx["browse"][k] for k in ("short", "long", "earlier"))))
+        intro = films["film:short-introduction"]
+        self.assertEqual((intro["transcript"]["cut_seconds"], intro["seconds"]), (95, 97))
+        self.assertEqual(set(films["film:long-lean-readers"]["library_ids"]),
+                         {"qaoa-sk", "quartic", "contextual-embeddings"})
+        hrefs = {a.get("href") for a in CHECK.Page(self.files["all.html"].decode()).all("a")}
+        for rid, film in films.items():
+            text = film["transcript"]
+            if text["scope"] == "unavailable":
+                self.assertIsNone(text["href"])
+                continue
+            self.assertIn(text["href"], hrefs)
+            if text["scope"] == "machine_cut":
+                self.assertEqual(sha256(self.files[text["href"].lstrip("/")]).hexdigest(), text["sha256"])
+            else:
+                self.assertEqual(text["video_href"], film["href"])
+        hits = list(portfolio.search(idx, "one file is on the right"))
+        self.assertEqual([(h["id"], h["scope"]) for h in hits], [("film:long-lean-readers", "machine_cut")])
+
+    def test_rejects_an_unclassified_stop_wrong_reader_or_dangling_film(self):
+        for change, error in (({"surface": None}, "Classify"), ({"library_id": "missing"}, "missing from"),
+                              ({"library_id": "vp-vnp"}, "does not match")):
+            raw = portfolio.front.load(ROOT)
+            stop = next(s for e in raw["entries"] for s in e["stops"] if s.get("library_id") == "euler")
+            stop.update(change)
+            with patch.object(portfolio.front, "load", return_value=raw), self.assertRaisesRegex(ValueError, error):
+                portfolio.build(self.canonical)
+        raw = portfolio.front.load(ROOT)
+        raw["video_reading"]["film:missing"] = ["quartic"]
+        with patch.object(portfolio.front, "load", return_value=raw), self.assertRaisesRegex(ValueError, "video reading"):
+            portfolio.build(self.canonical)
+
+    def test_refuses_unpublished_or_unmatched_sources(self):
+        for url in ("javascript:void(0)", "//host", "/%2e%2e/private", "https://localhost/file", "file:///file"):
+            with self.assertRaises(ValueError):
+                portfolio.checked_url(url)
+        bad = deepcopy(self.canonical)
+        next(r for r in bad["resources"] if r["id"] == "repo:weekly-markets")["publications"][0]["state"] = "draft"
+        with self.assertRaisesRegex(ValueError, "Unpublished URL"):
+            portfolio.build(bad)
+        sources = json.loads(self.files[portfolio.SNAPSHOT])
+        sources["library"]["papers"].append(sources["library"]["papers"][0])
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            portfolio.build(self.canonical, sources=sources)
+        sources = json.loads(self.files[portfolio.SNAPSHOT])
+        text = next(iter(sources["transcripts"].values()))
+        text["video_href"] = "https://www.youtube.com/watch?v=AAAAAAAAAAA"
+        with self.assertRaisesRegex(ValueError, "Invalid release transcript"):
+            portfolio.build(self.canonical, sources=sources)
+        sources = json.loads(self.files[portfolio.SNAPSHOT])
+        sources["transcripts"]["AAAAAAAAAAA"] = sources["transcripts"].pop(next(iter(sources["transcripts"])))
+        with self.assertRaisesRegex(ValueError, "Unmatched transcript"):
+            portfolio.build(self.canonical, sources=sources)
+
+    def test_sync_requires_the_correct_upload_hash_and_library_anchor(self):
+        sources = json.loads(self.files[portfolio.SNAPSHOT])
+        video, text = next(iter(sources["transcripts"].items()))
+        paper = next(p for p in sources["library"]["papers"] if not p["here"])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "index.html").write_text(f'<a id="{paper["id"]}" href="{paper["href"]}">Read</a>')
+            (root / "catalog.json").write_text(json.dumps({"schema": "library-catalog/3", "papers": [paper]}))
+            source = {**text, "url": text["video_href"], "path": "transcripts/example.txt",
+                      "sha256": sha256(b"verified").hexdigest()}
+            index = {"schema": "plectis_film_transcript_index_v1",
+                     "films": [source, {**source, "url": "https://www.youtube.com/watch?v=AAAAAAAAAAA"}]}
+            (root / "index.json").write_text(json.dumps(index))
+            (root / "example.txt").write_bytes(b"verified")
+            self.assertEqual(list(portfolio.extract(root, root, self.canonical)["transcripts"]), [video])
+            (root / "example.txt").write_bytes(b"other")
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                portfolio.extract(root, root, self.canonical)
+            (root / "index.html").write_text("")
+            with self.assertRaisesRegex(ValueError, "does not reach"):
+                portfolio.extract(root, root, self.canonical)
+
+    def test_browse_is_self_describing_and_every_item_resolves_to_a_detail(self):
+        data = json.loads(self.files["browse.json"])
+        graph = json.loads(self.files["portfolio.json"])
+        self.assertEqual(data, browse.listing(graph))
+        self.assertEqual(len(data["items"]), len({r["key"] for r in data["items"]}))
+        self.assertEqual(len(data["items"]), sum(map(len, graph["browse"].values())))
+        for row in data["items"]:
+            table = data["formats"][row["format"]]["table"]
+            self.assertEqual(row["key"], table + "/" + row["id"])
+            self.assertEqual(graph[table][row["id"]]["href"], row["href"])
+            self.assertTrue(row["title"] and row["summary"] and row["subjects"])
+            self.assertLessEqual(set(row["subjects"]), data["subjects"].keys())
+            if row.get("image"):
+                self.assertIn(row["image"].lstrip("/"), self.files)
+        self.assertIn("map:vp-vnp:anthropic", {r["id"] for r in browse.select(data, subject="maths", format="map")})
+        self.assertEqual({r["id"] for r in browse.select(data, subject="finance") if r["format"] == "project"},
+                         {"weekly-markets", "marketfill-audit"})
+        experiments = browse.select(data, subject="models", work_type="experiment", has="run-guide")
+        self.assertEqual({r["id"] for r in experiments}, {"month-swap-study", "zenith"})
+        self.assertTrue(all(r["run_guide"].startswith("https://github.com/") for r in experiments))
+        self.assertNotIn("map", graph["work"]["codemap"]["formats"])
+        self.assertIn("map", graph["work"]["vp-vnp"]["formats"])
+        self.assertEqual(self.files["docs/inventory.md"].decode(), browse.inventory(graph, data))
+
+    def test_profiles_bind_actions_to_existing_stops_and_use_controlled_terms(self):
+        idx = json.loads(self.files["portfolio.json"])
+        for row in idx["work"].values():
+            first = row["first"]
+            target = next(s for s in row["steps"] if s["id"] == first["step"])
+            self.assertEqual(idx["destinations"][target["destination"]]["href"], first["href"])
+            self.assertEqual(target["route"], first["route"])
+        for change in ({"first": {"step": "gone", "action": "Go"}}, {"subjects": ["unclassified"]},
+                       {"work_type": "video"}, {"overview": ""}):
+            raw = portfolio.front.load(ROOT)
+            raw["entries"][0].update(change)
+            with patch.object(portfolio.front, "load", return_value=raw), self.assertRaises(ValueError):
+                portfolio.build(self.canonical)
 
     def test_v3_load_retains_the_canonical_record(self):
         self.assertEqual(self.registry["_canonical_v3"], self.canonical)

@@ -61,9 +61,143 @@
     {"id": "assistants", "n": 4, "name": "AI coding assistants at work", "about": "Tools for working with AI coding assistants, and experiments on what they do."},
     {"id": "videos", "n": 5, "name": "How I make these videos", "about": "The plan I write before AI draws any animation."}
   ],
+  "video_reading": {
+    "film:long-lean-readers": ["qaoa-sk", "quartic", "contextual-embeddings"],
+    "film:short-mathematics": ["erdos-257"],
+    "film:mathematics": ["erdos-257"],
+    "film:short-funnel": ["erdos-257"],
+    "film:long-funnel": ["erdos-257"],
+    "film:short-quartic": ["quartic"],
+    "film:quartic-query": ["quartic"],
+    "film:short-sk-no-gap": ["qaoa-sk"],
+    "film:sk-no-gap": ["qaoa-sk"]
+  },
+  "guide": {
+    "subjects": {
+      "film:short-introduction": ["overview"],
+      "film:long-introduction": ["overview"],
+      "film:introduction": ["overview"],
+      "film:introduction-alternate": ["overview"],
+      "film:introduction-v2": ["overview"],
+      "film:interfaces": ["maths", "physics"],
+      "repo:formal-conjectures": ["maths", "verification"],
+      "repo:mathlib4": ["maths", "verification"],
+      "repo:PalomarSubmission": ["maths", "verification"],
+      "repo:whataifound": ["verification", "models"],
+      "repo:agent-changes": ["coding"],
+      "repo:o8": ["coding"],
+      "repo:HungryCrab": ["coding"],
+      "repo:agent-commons-connect": ["coding"],
+      "repo:hidden-ai-society-discovery": ["coding"],
+      "repo:project-room": ["coding"],
+      "repo:plectis": ["coding", "verification"],
+      "repo:microcosm-substrate": ["coding", "verification"]
+    },
+    "descriptions": {
+      "site:safety-core": "Pick a rule for a coding assistant and see which checks enforce it.",
+      "site:code-ontology-bridge": "Trace a Python call through the extracted database and compare answers with and without that database.",
+      "site:proof-reader": "Choose a paper and inspect its highlighted phrases alongside the Lean source.",
+      "link:riemann-hypothesis-argument-map": "Follow dependencies in Qui Vincit and Fable’s account of the proposed proof.",
+      "link:code-ontology-bridge-the-study": "Compare model answers on questions about callers, definitions and code structure.",
+      "link:stale-descriptions-results": "Inspect the caller and the sentences flagged after the function it describes changes.",
+      "site:zenith": "Compare bug detection on new programs before and after the model saw its earlier mistakes.",
+      "link:zenith-site": "Review the earlier testing runs and the changes between studies.",
+      "link:weekly-markets": "Open the dated issue and trace a company comparison back to its reported figures."
+    }
+  },
+  "map_aliases": {"link:lean-exposition-argument-map": "qaoa-sk"},
+  "reader_aliases": {
+    "site:erdos-257-reader": "erdos-257",
+    "site:quartic": "quartic",
+    "site:lean-exposition": "qaoa-sk",
+    "link:pcp-theorem-exposition": "pcp"
+  },
+  "additional_bands": [{"id": "finance", "name": "Finance"}, {"id": "models", "name": "Model experiments"}],
+  "additional": [
+    {
+      "slug": "weekly-markets",
+      "work_type": "publication",
+      "subjects": ["finance"],
+      "overview": "A dated markets briefing with company charts and the figures behind them.",
+      "first": {"step": "issue", "action": "Choose a company, then follow a comparison from the brief to the underlying numbers."},
+      "name": "Weekly Markets",
+      "band": "finance",
+      "line": "Read the week ahead and inspect the figures behind each comparison.",
+      "claim": "Follow a company from the short brief to its reported figures and the calculations behind the charts.",
+      "limit": "The public edition covers a dated reporting period. The figures belong to that issue.",
+      "stops": [
+        {
+          "kind": "site",
+          "res": "link:weekly-markets",
+          "label": "Open the issue",
+          "surface": "publication",
+          "id": "issue"
+        },
+        {
+          "kind": "code",
+          "res": "repo:weekly-markets",
+          "label": "Published files",
+          "id": "code"
+        }
+      ]
+    },
+    {
+      "slug": "marketfill-audit",
+      "run_guide": "code",
+      "work_type": "audit",
+      "subjects": ["finance", "verification"],
+      "overview": "A replay of exchange quotes using the time each message reached one recorder.",
+      "first": {"step": "code", "action": "Compare the two clocks and see which quote pairs were available at the decision time."},
+      "name": "MarketFill Audit",
+      "band": "finance",
+      "line": "Could the recorder have seen the price a backtest used?",
+      "claim": "Exchange timestamps made 1,034 price pairs look usable. In 584, the Binance price reached the recorder after the Polymarket quote.",
+      "limit": "One recorder, four Bitcoin markets and 49.7 seconds of quotes. The test measures data availability. It does not simulate profit.",
+      "by": "Market data from Gregory Young’s OpenMarket recorder.",
+      "stops": [
+        {
+          "kind": "code",
+          "res": "repo:marketfill-audit",
+          "label": "Code and replay",
+          "id": "code"
+        }
+      ]
+    },
+    {
+      "slug": "month-swap-study",
+      "run_guide": "code",
+      "work_type": "experiment",
+      "subjects": ["models"],
+      "overview": "An experiment on whether a language model uses the weekday it was made to name.",
+      "first": {"step": "paper", "action": "Compare the answer the model gives for a day with the colour it looks up for that day."},
+      "name": "Naming Monday, Looking Up Thursday",
+      "band": "models",
+      "line": "Can a model use the weekday it just named?",
+      "claim": "On 40 lookups where both unedited prompts gave the correct colour, the edited model gave the original day’s colour five times. Replacing earlier attention entries corrected all five.",
+      "limit": "Across all 96 lookups, accuracy rose from 53 to 60 correct. The five corrections describe the narrower set on these charts.",
+      "stops": [
+        {
+          "kind": "paper",
+          "res": "paper:month-swaps",
+          "label": "Paper",
+          "id": "paper"
+        },
+        {
+          "kind": "code",
+          "res": "repo:month-swap-study",
+          "label": "Code and data",
+          "id": "code"
+        }
+      ]
+    }
+  ],
   "entries": [
     {
       "slug": "funnel",
+      "work_type": "method",
+      "subjects": ["maths", "communication"],
+      "overview": "A method for turning a checked proof into explanations of different lengths.",
+      "first": {"step": "example", "action": "Open the Erdős example and compare one claim in the short paper with its Lean statement."},
       "start": true,
       "primary": {"stop": "example", "label": "Open the example"},
       "name": "The funnel",
@@ -79,12 +213,16 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-funnel"},
         {"id": "long", "kind": "long", "res": "film:long-funnel"},
-        {"id": "example", "kind": "site", "label": "Example", "detail": "one problem, every version", "href": "https://wcook04.github.io/erdos-257-reader/", "plate": "p257-reader", "fallback": "assets/sites/maths-dark-720.webp"},
+        {"id": "example", "kind": "site", "surface": "reader", "library_id": "erdos-257", "label": "Example", "detail": "one problem, every version", "res": "site:erdos-257-reader", "plate": "p257-reader", "fallback": "assets/sites/maths-dark-720.webp"},
         {"id": "code", "kind": "code", "res": "repo:lean-exposition", "detail": "writing guides and reader tools", "plate": "repo-lean-exposition", "fallback": "assets/sites/repo-funnel-720.webp"}
       ]
     },
     {
       "slug": "maths-map",
+      "work_type": "map",
+      "subjects": ["maths", "verification"],
+      "overview": "An interactive index of results and proof records across eight Erdős problems.",
+      "first": {"step": "site", "action": "Pick a theorem and follow it to the paper that states it."},
       "primary": {"stop": "site", "label": "Open the map"},
       "name": "Maths Map",
       "band": "maths",
@@ -100,7 +238,7 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-mathematics-overview"},
         {"id": "long", "kind": "long", "res": "film:mathematics-overview"},
-        {"id": "site", "kind": "site", "res": "link:maths-maths-map", "label": "Website", "detail": "the map", "plate": "maths-universe", "fallback": "assets/sites/maths-dark-720.webp", "more": [{"label": "The eight problems", "res": "link:maths-the-eight-problems"}, {"label": "Front page", "res": "site:maths"}]},
+        {"id": "site", "kind": "site", "surface": "map", "res": "link:maths-maths-map", "label": "Website", "detail": "the map", "plate": "maths-universe", "fallback": "assets/sites/maths-dark-720.webp", "more": [{"label": "The eight problems", "res": "link:maths-the-eight-problems"}, {"label": "Front page", "res": "site:maths"}]},
         {"id": "papers", "kind": "paper", "res": "link:maths-the-papers", "label": "Papers", "detail": "the full list", "plate": "maths-papers"},
         {"id": "proof", "kind": "proof", "res": "repo:plectis-erdos-lean", "label": "Lean proofs", "detail": "on GitHub", "plate": "repo-plectis-erdos-lean"},
         {"id": "code", "kind": "code", "res": "repo:plectis-erdos", "label": "Papers and records", "detail": "on GitHub", "plate": "repo-plectis-erdos"}
@@ -108,6 +246,10 @@
     },
     {
       "slug": "erdos-257",
+      "work_type": "result",
+      "subjects": ["maths"],
+      "overview": "A proof of irrationality for a restricted family of infinite sums.",
+      "first": {"step": "site", "action": "Check which choices of exponents the proof covers and which remain open."},
       "primary": {"stop": "site", "label": "Open the reader"},
       "name": "Erdős #257",
       "band": "maths",
@@ -123,15 +265,19 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-mathematics"},
         {"id": "long", "kind": "long", "res": "film:mathematics"},
-        {"id": "site", "kind": "site", "label": "Erdős 257 Reader", "detail": "three papers beside the Lean", "href": "https://wcook04.github.io/erdos-257-reader/", "plate": "p257-reader", "fallback": "assets/sites/maths-dark-720.webp", "more": [{"label": "The problem as Erdős stated it", "href": "https://www.erdosproblems.com/257"}]},
-        {"id": "exposition", "kind": "paper", "label": "Exposition", "detail": "PDF, 16 pages", "href": "https://wcook04.github.io/practical-formal-verification/papers/erdos257-expository-sums-never-fractions.pdf", "plate": "p257-exposition"},
-        {"id": "paper", "kind": "paper", "label": "Paper for experts", "detail": "PDF, 26 pages", "href": "https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf", "plate": "p257-paper"},
-        {"id": "record", "kind": "paper", "label": "Research record", "detail": "PDF, 153 pages", "href": "https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf", "plate": "p257-record"},
+        {"id": "site", "kind": "site", "surface": "reader", "library_id": "erdos-257", "label": "Erdős 257 Reader", "detail": "three papers beside the Lean", "res": "site:erdos-257-reader", "plate": "p257-reader", "fallback": "assets/sites/maths-dark-720.webp", "more": [{"label": "The problem as Erdős stated it", "href": "https://www.erdosproblems.com/257"}]},
+        {"id": "exposition", "kind": "paper", "label": "Exposition", "detail": "PDF, 16 pages", "res": "paper:erdos-257-exposition", "plate": "p257-exposition"},
+        {"id": "paper", "kind": "paper", "label": "Paper for experts", "detail": "PDF, 26 pages", "res": "paper:erdos-257-paper", "plate": "p257-paper"},
+        {"id": "record", "kind": "paper", "label": "Research record", "detail": "PDF, 153 pages", "res": "paper:erdos-257-record", "plate": "p257-record"},
         {"id": "proof", "kind": "proof", "label": "Lean proof", "detail": "the 1968 case", "href": "https://github.com/wcook04/plectis-erdos-lean/blob/ec92e5ce12c6117a24e4b532ea565ba332a1df7b/verification/FC257ReciprocalSupport/verification/Solutions/FC257Subtype.lean#L10-L17", "plate": "p257-lean", "more": [{"label": "All the Lean proofs", "res": "repo:plectis-erdos-lean"}]}
       ]
     },
     {
       "slug": "quantum-computers",
+      "work_type": "result",
+      "subjects": ["maths", "computing", "verification"],
+      "overview": "An independent Lean reconstruction of OpenAI’s bound on classical and quantum queries.",
+      "first": {"step": "site", "action": "Find the exponent four in the paper and compare it with the formal theorem."},
       "primary": {"stop": "site", "label": "Open Quartic Reader"},
       "name": "Quartic separation",
       "band": "maths",
@@ -150,7 +296,7 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-quartic"},
         {"id": "long", "kind": "long", "res": "film:quartic-query"},
-        {"id": "site", "kind": "site", "res": "site:quartic", "label": "Website", "detail": "Quartic Reader", "plate": "quartic-site", "fallback": "assets/sites/quartic-dark-720.webp"},
+        {"id": "site", "kind": "site", "surface": "reader", "library_id": "quartic", "res": "site:quartic", "label": "Website", "detail": "Quartic Reader", "plate": "quartic-site", "fallback": "assets/sites/quartic-dark-720.webp"},
         {"id": "paper", "kind": "paper", "res": "paper:quartic-original", "label": "OpenAI's paper", "detail": "in the reader", "plate": "quartic-original", "fallback": "assets/sites/quartic-dark-720.webp", "more": [{"label": "Exposition", "res": "paper:quartic-exposition"}, {"label": "OpenAI's PDF", "href": "https://github.com/openai/math/blob/main/preprints/A-Nearly-Quartic-Separation-Between-Randomized-and-Quantum-Query-Complexity-October-5-2026/quartic-query-separation.pdf"}]},
         {"id": "proof", "kind": "proof", "label": "Lean proof", "detail": "the main theorem", "href": "https://github.com/wcook04/quartic-query-lean/blob/main/lean/QuarticQuery/Results/Unconditional.lean", "plate": "quartic-lean"},
         {"id": "code", "kind": "code", "res": "repo:quartic-query-lean", "detail": "on GitHub", "plate": "repo-quartic-query-lean"}
@@ -158,6 +304,10 @@
     },
     {
       "slug": "spin-glass",
+      "work_type": "result",
+      "subjects": ["maths", "physics"],
+      "overview": "An argument about how different two almost optimal arrangements of magnets can be.",
+      "first": {"step": "paper", "action": "Compare the claim about pairs of arrangements with the theorem that OpenAI proved in Lean."},
       "primary": {"stop": "site", "label": "Open Lean Exposition"},
       "name": "Spin glass",
       "band": "maths",
@@ -176,7 +326,7 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-sk-no-gap"},
         {"id": "long", "kind": "long", "res": "film:sk-no-gap"},
-        {"id": "site", "kind": "site", "res": "site:lean-exposition", "label": "Website", "detail": "Lean Exposition", "plate": "sk-site", "fallback": "assets/sites/lean-exposition-dark-720.webp"},
+        {"id": "site", "kind": "site", "surface": "reader", "library_id": "qaoa-sk", "res": "site:lean-exposition", "label": "Website", "detail": "Lean Exposition", "plate": "sk-site", "fallback": "assets/sites/lean-exposition-dark-720.webp"},
         {"id": "paper", "kind": "paper", "res": "paper:sk-exposition", "label": "Exposition", "detail": "in the reader", "plate": "sk-exposition", "fallback": "assets/sites/lean-exposition-dark-720.webp", "more": [{"label": "The papers as PDFs", "res": "link:lean-exposition-the-papers-as-pdfs"}, {"label": "OpenAI's paper", "href": "https://github.com/openai/math/blob/main/preprints/Full-support-of-the-zero-temperature-Sherrington-Kirkpatrick-order-parameter-September-27-2026/main.pdf"}, {"label": "Hong-Bin Chen's paper", "href": "https://arxiv.org/abs/2607.18032"}]},
         {"id": "proof", "kind": "proof", "label": "OpenAI's Lean proof", "detail": "the full-support theorem", "href": "https://github.com/wcook04/lean-exposition/blob/main/examples/qaoa-sk/upstream/lean/OAI/Probability/SKSupport/Main.lean#L35", "plate": "sk-lean"},
         {"id": "code", "kind": "code", "res": "repo:lean-exposition", "detail": "on GitHub", "plate": "repo-lean-exposition", "fallback": "assets/sites/repo-funnel-720.webp"}
@@ -184,6 +334,11 @@
     },
     {
       "slug": "pcp-theorem",
+      "work_type": "reader",
+      "subjects": ["computing", "maths"],
+      "overview": "Three explanations of Troy Lee’s formal proof of the PCP theorem.",
+      "first": {"step": "exposition", "action": "Start with the random checks and follow one step through to the underlying proof."},
+      "section": "reading",
       "primary": {"stop": "exposition", "label": "Open the exposition"},
       "name": "PCP theorem",
       "band": "maths",
@@ -199,16 +354,21 @@
       "description": "The PCP theorem says a proof can be rewritten so that a checker reads only a fixed number of its bits, chosen at random, and still rejects every proof of a false claim at least half the time. Troy Lee proved it in Lean. Three AI-written explanations of his proof, linked to his Lean and not yet reviewed by him.",
       "card_alt": "PCP theorem: Troy Lee's Lean proof, explained at three lengths. The exposition open in Proof Reader beside a graph of the proof.",
       "stops": [
-        {"id": "exposition", "kind": "site", "label": "Exposition", "detail": "worked examples", "href": "https://wcook04.github.io/proof-reader/#/pcp-exposition", "plate": "pcp-exposition"},
-        {"id": "specialist", "kind": "paper", "label": "Specialist paper", "detail": "in the reader", "href": "https://wcook04.github.io/proof-reader/#/pcp-specialist", "plate": "pcp-specialist"},
-        {"id": "full", "kind": "paper", "label": "Detailed account", "detail": "in the reader", "href": "https://wcook04.github.io/proof-reader/#/pcp-full-argument", "plate": "pcp-full-argument"},
-        {"id": "guide", "kind": "paper", "label": "Lee's reading guide", "detail": "his own text", "href": "https://wcook04.github.io/proof-reader/#/pcp-reading-guide", "plate": "pcp-reading-guide"},
+        {"id": "exposition", "kind": "site", "surface": "reader", "library_id": "pcp", "label": "Exposition", "detail": "worked examples", "res": "link:pcp-theorem-exposition", "plate": "pcp-exposition"},
+        {"id": "specialist", "kind": "paper", "label": "Specialist paper", "detail": "in the reader", "res": "link:pcp-theorem-specialist", "plate": "pcp-specialist"},
+        {"id": "full", "kind": "paper", "label": "Detailed account", "detail": "in the reader", "res": "link:pcp-theorem-full", "plate": "pcp-full-argument"},
+        {"id": "guide", "kind": "paper", "label": "Lee's reading guide", "detail": "his own text", "res": "link:pcp-theorem-guide", "plate": "pcp-reading-guide"},
         {"id": "proof", "kind": "proof", "label": "Lean proof", "detail": "the main theorem", "href": "https://github.com/troyjlee/tcs-formalizations/blob/a0ce13ed0fa264f051c1278e039596ce65557fa4/PCP/Theorem.lean#L25-L33", "plate": "pcp-lean"},
         {"id": "code", "kind": "code", "res": "repo:proof-reader", "detail": "on GitHub"}
       ]
     },
     {
       "slug": "euler-blow-up",
+      "work_type": "reader",
+      "subjects": ["maths", "physics"],
+      "overview": "A parallel edition of a fluid dynamics paper and its Lean proof.",
+      "first": {"step": "site", "action": "Choose a step about vorticity and open the corresponding declaration."},
+      "section": "reading",
       "primary": {
         "stop": "site",
         "label": "Open the paper"
@@ -231,10 +391,10 @@
       "stops": [
         {
           "id": "site",
-          "kind": "site",
+          "kind": "site", "surface": "reader", "library_id": "euler",
           "label": "Their paper",
           "detail": "in the reader",
-          "href": "https://wcook04.github.io/library/euler/",
+          "res": "site:euler-blow-up-site",
           "plate": "euler-site"
         },
         {
@@ -242,15 +402,15 @@
           "kind": "paper",
           "label": "Adapted edition",
           "detail": "every change marked",
-          "href": "https://wcook04.github.io/library/euler/adapted/",
+          "res": "link:euler-blow-up-adapted",
           "plate": "euler-adapted"
         },
         {
           "id": "argument-map",
-          "kind": "site",
+          "kind": "site", "surface": "map",
           "label": "Map of the argument",
           "detail": "coloured by topic",
-          "href": "https://wcook04.github.io/library/euler/map/",
+          "res": "link:euler-blow-up-argument-map",
           "plate": "euler-map"
         },
         {
@@ -264,6 +424,11 @@
     },
     {
       "slug": "navier-stokes-blow-up",
+      "work_type": "reader",
+      "subjects": ["maths", "physics"],
+      "overview": "A paper and proof reader for a construction that depends on a numerical certificate.",
+      "first": {"step": "site", "action": "Trace a claim back to the inequalities assumed of the certificate."},
+      "section": "reading",
       "primary": {
         "stop": "site",
         "label": "Open the paper"
@@ -286,10 +451,10 @@
       "stops": [
         {
           "id": "site",
-          "kind": "site",
+          "kind": "site", "surface": "reader", "library_id": "navier-stokes",
           "label": "Their paper",
           "detail": "in the reader",
-          "href": "https://wcook04.github.io/library/navier-stokes/",
+          "res": "site:navier-stokes-blow-up-site",
           "plate": "navier-stokes-site"
         },
         {
@@ -297,15 +462,15 @@
           "kind": "paper",
           "label": "Adapted edition",
           "detail": "every change marked",
-          "href": "https://wcook04.github.io/library/navier-stokes/adapted/",
+          "res": "link:navier-stokes-blow-up-adapted",
           "plate": "navier-stokes-adapted"
         },
         {
           "id": "argument-map",
-          "kind": "site",
+          "kind": "site", "surface": "map",
           "label": "Map of the argument",
           "detail": "coloured by topic",
-          "href": "https://wcook04.github.io/library/navier-stokes/map/",
+          "res": "link:navier-stokes-blow-up-argument-map",
           "plate": "navier-stokes-map"
         },
         {
@@ -319,6 +484,11 @@
     },
     {
       "slug": "vp-vnp",
+      "work_type": "reader",
+      "subjects": ["maths", "computing"],
+      "overview": "A comparison of two papers on lower bounds for arithmetic circuits.",
+      "first": {"step": "site", "action": "Switch papers at a linked passage to see how the two arguments differ."},
+      "section": "reading",
       "primary": {"stop": "site", "label": "Choose a paper"},
       "name": "VP versus VNP",
       "band": "maths",
@@ -334,14 +504,19 @@
       "description": "Read the OpenAI and Anthropic papers on arithmetic circuit lower bounds beside their Lean formalizations, with maps of both arguments and links between selected passages.",
       "card_alt": "The VP versus VNP reader's choice of the OpenAI and Anthropic papers.",
       "stops": [
-        {"id": "site", "kind": "site", "label": "Choose a paper", "detail": "both papers with summaries", "href": "https://wcook04.github.io/vp-vnp-reader/", "plate": "vp-vnp-library"},
-        {"id": "openai", "kind": "paper", "label": "OpenAI paper", "detail": "November 24 edition", "href": "https://wcook04.github.io/vp-vnp-reader/openai/", "plate": "vp-vnp-openai", "more": [{"label": "November 23 edition", "href": "https://wcook04.github.io/vp-vnp-reader/openai-2026-11-23/"}]},
-        {"id": "anthropic", "kind": "paper", "label": "Anthropic paper", "detail": "VP versus VNP over every field", "href": "https://wcook04.github.io/vp-vnp-reader/anthropic/", "plate": "vp-vnp-anthropic", "more": [{"label": "Anthropic's Lean", "href": "https://github.com/anthropics/formal-math/tree/11b6c7e3c927df2658f513b6b68ea7f8929c62c5/vp-vnp"}]},
-        {"id": "site-files", "kind": "code", "label": "Published reader files", "href": "https://github.com/wcook04/vp-vnp-reader"}
+        {"id": "site", "kind": "site", "surface": "reader", "library_id": "vp-vnp", "label": "Choose a paper", "detail": "both papers with summaries", "res": "site:vp-vnp-site", "plate": "vp-vnp-library"},
+        {"id": "openai", "kind": "paper", "label": "OpenAI paper", "detail": "November 24 edition", "res": "link:vp-vnp-openai", "plate": "vp-vnp-openai", "more": [{"label": "November 23 edition", "href": "https://wcook04.github.io/vp-vnp-reader/openai-2026-11-23/"}]},
+        {"id": "anthropic", "kind": "paper", "label": "Anthropic paper", "detail": "VP versus VNP over every field", "res": "link:vp-vnp-anthropic", "plate": "vp-vnp-anthropic", "more": [{"label": "Anthropic's Lean", "href": "https://github.com/anthropics/formal-math/tree/11b6c7e3c927df2658f513b6b68ea7f8929c62c5/vp-vnp"}]},
+        {"id": "site-files", "kind": "code", "label": "Published reader files", "res": "repo:vp-vnp-reader"}
       ]
     },
     {
       "slug": "riemann-hypothesis",
+      "work_type": "reader",
+      "subjects": ["maths"],
+      "overview": "Two accounts of a proposed proof, each with links to the formal development.",
+      "first": {"step": "rubinstein", "action": "Inspect a step in Rubinstein’s outline and check the scope of its supporting statement."},
+      "section": "reading",
       "primary": {"stop": "rubinstein", "label": "Open RH v2"},
       "name": "Riemann Hypothesis reader",
       "band": "maths",
@@ -357,16 +532,21 @@
       "description": "Read Michael O. Rubinstein’s short Riemann Hypothesis outline and the earlier account by Qui Vincit and Fable, with passage notes, linked Lean declarations and argument maps.",
       "card_alt": "Landau’s lemma in RH v2 beside its annotation, Lean declaration and argument graph.",
       "stops": [
-        {"id": "rubinstein", "kind": "site", "label": "Read Rubinstein’s outline", "detail": "RH v2, with annotations, Lean and a proof map", "href": "https://wcook04.github.io/riemann-hypothesis-reader-v2/", "plate": "riemann-hypothesis-rubinstein", "more": [{"label": "RH v2 source and releases", "href": "https://github.com/wcook04/riemann-hypothesis-reader-v2"}]},
-        {"id": "site", "kind": "site", "label": "Read the earlier edition", "detail": "Statement 2.1 beside its Lean", "href": "https://wcook04.github.io/riemann-hypothesis-reader/?n=rh.result&l=b11474-11623&v=lean&view=pdf&page=4", "plate": "riemann-hypothesis-reader", "more": [{"label": "Paper and verification records", "href": "https://github.com/vincitamore/riemann-lean-account/tree/dd9bfc30bf9fc605251a22aa41004d1e22cc303b"}]},
-        {"id": "argument-map", "kind": "site", "label": "Earlier argument map", "detail": "start at the main result", "href": "https://wcook04.github.io/riemann-hypothesis-reader/map/?n=rh.result", "plate": "riemann-hypothesis-map"},
-        {"id": "zeta-certificates", "kind": "site", "label": "Zeta Certificate Explorer", "detail": "Mercuri and Mehta's separate check up to height 10,011", "href": "https://wcook04.github.io/zeta-certificate-explorer/", "plate": "zeta-certificates"},
+        {"id": "rubinstein", "kind": "site", "surface": "reader", "library_id": "riemann-hypothesis", "label": "Read Rubinstein’s outline", "detail": "RH v2, with annotations, Lean and a proof map", "res": "site:riemann-hypothesis-rubinstein", "plate": "riemann-hypothesis-rubinstein", "more": [{"label": "RH v2 source and releases", "href": "https://github.com/wcook04/riemann-hypothesis-reader-v2"}]},
+        {"id": "site", "kind": "site", "surface": "reader", "library_id": "riemann-hypothesis", "label": "Read the earlier edition", "detail": "Statement 2.1 beside its Lean", "res": "link:riemann-hypothesis-site", "plate": "riemann-hypothesis-reader", "more": [{"label": "Paper and verification records", "href": "https://github.com/vincitamore/riemann-lean-account/tree/dd9bfc30bf9fc605251a22aa41004d1e22cc303b"}]},
+        {"id": "argument-map", "kind": "site", "surface": "map", "label": "Earlier argument map", "detail": "start at the main result", "res": "link:riemann-hypothesis-argument-map", "plate": "riemann-hypothesis-map"},
+        {"id": "zeta-certificates", "kind": "site", "surface": "tool", "label": "Zeta Certificate Explorer", "detail": "Mercuri and Mehta's separate check up to height 10,011", "res": "link:riemann-hypothesis-zeta-certificates", "plate": "zeta-certificates"},
         {"id": "proof", "kind": "proof", "label": "Lean source", "detail": "the reader's pinned revision", "href": "https://github.com/leanprover-community/riemann-hypothesis/tree/8b83d5e7b319ebc7b3be6e59ce3411ba2b09d116"},
-        {"id": "site-files", "kind": "code", "label": "Earlier reader files", "href": "https://github.com/wcook04/riemann-hypothesis-reader"}
+        {"id": "site-files", "kind": "code", "label": "Earlier reader files", "res": "repo:riemann-hypothesis-reader"}
       ]
     },
     {
       "slug": "reader-websites",
+      "work_type": "collection",
+      "subjects": ["maths", "computing", "communication"],
+      "overview": "A guide to reading a paper and the proof code behind it side by side.",
+      "first": {"step": "long", "action": "Watch the same task in three readers and see who wrote the paper, code and notes."},
+      "section": "reading",
       "name": "Reader websites",
       "band": "maths",
       "aliases": ["proof-reader"],
@@ -382,15 +562,19 @@
       "card_alt": "Reader websites: Click a linked sentence, open the Lean beside it. A frame from the project’s video.",
       "stops": [
         {"id": "long", "kind": "long", "res": "film:long-lean-readers", "detail_prefix": "all three, "},
-        {"id": "lean-exposition", "kind": "site", "res": "site:lean-exposition", "label": "Lean Exposition", "detail": "OpenAI's spin-glass theorem", "plate": "sk-site", "fallback": "assets/sites/lean-exposition-dark-720.webp", "watched": "film:short-sk-website", "more": [{"label": "Short video", "res": "film:short-sk-website"}, {"label": "Map of the argument", "res": "link:lean-exposition-argument-map"}, {"label": "Code", "res": "repo:lean-exposition-site"}]},
-        {"id": "quartic-reader", "kind": "site", "res": "site:quartic", "label": "Quartic Reader", "detail": "OpenAI's quantum paper", "plate": "quartic-site", "fallback": "assets/sites/quartic-dark-720.webp", "watched": "film:short-quartic-reader", "more": [{"label": "Short video", "res": "film:short-quartic-reader"}, {"label": "Code", "res": "repo:quartic-query-lean"}]},
-        {"id": "proof-reader", "kind": "site", "res": "site:proof-reader", "label": "Proof Reader", "detail": "Contextual Embeddings and five more", "plate": "proof-reader-site", "fallback": "assets/sites/proof-reader-dark-720.webp", "watched": "film:short-proof-reader", "more": [{"label": "Short video", "res": "film:short-proof-reader"}, {"label": "Open the paper", "res": "paper:contextual-embeddings"}, {"label": "Code", "res": "repo:proof-reader"}]},
-        {"id": "riemann-hypothesis-reader", "kind": "site", "label": "Riemann Hypothesis reader", "detail": "Independent candidate edition", "href": "https://wcook04.github.io/riemann-hypothesis-reader/", "more": [{"label": "Paper by Qui Vincit and Fable", "href": "https://github.com/vincitamore/riemann-lean-account"}, {"label": "Reader repository", "href": "https://github.com/wcook04/riemann-hypothesis-reader"}]},
-        {"id": "hilbert-space", "kind": "site", "label": "Hilbert Space Reader", "detail": "The invariant subspace counterexample", "href": "https://wcook04.github.io/library/isp-hilbert-spaces/", "more": [{"label": "Terence Tao’s walkthrough", "href": "https://www.youtube.com/watch?v=uMrZxpr8gWE"}]}
+        {"id": "lean-exposition", "kind": "site", "surface": "reader", "library_id": "qaoa-sk", "res": "site:lean-exposition", "label": "Lean Exposition", "detail": "OpenAI's spin-glass theorem", "plate": "sk-site", "fallback": "assets/sites/lean-exposition-dark-720.webp", "watched": "film:short-sk-website", "more": [{"label": "Short video", "res": "film:short-sk-website"}, {"label": "Map of the argument", "surface": "map", "res": "link:lean-exposition-argument-map"}, {"label": "Code", "res": "repo:lean-exposition-site"}]},
+        {"id": "quartic-reader", "kind": "site", "surface": "reader", "library_id": "quartic", "res": "site:quartic", "label": "Quartic Reader", "detail": "OpenAI's quantum paper", "plate": "quartic-site", "fallback": "assets/sites/quartic-dark-720.webp", "watched": "film:short-quartic-reader", "more": [{"label": "Short video", "res": "film:short-quartic-reader"}, {"label": "Code", "res": "repo:quartic-query-lean"}]},
+        {"id": "proof-reader", "kind": "site", "surface": "collection", "res": "site:proof-reader", "label": "Proof Reader", "detail": "Papers and their Lean declarations", "plate": "proof-reader-site", "fallback": "assets/sites/proof-reader-dark-720.webp", "watched": "film:short-proof-reader", "more": [{"label": "Short video", "res": "film:short-proof-reader"}, {"label": "Open the paper", "res": "paper:contextual-embeddings"}, {"label": "Code", "res": "repo:proof-reader"}]},
+        {"id": "riemann-hypothesis-reader", "kind": "site", "surface": "reader", "library_id": "riemann-hypothesis", "label": "Riemann Hypothesis reader", "detail": "Independent candidate edition", "res": "site:reader-websites-riemann-hypothesis-reader", "more": [{"label": "Paper by Qui Vincit and Fable", "href": "https://github.com/vincitamore/riemann-lean-account"}, {"label": "Reader repository", "res": "repo:riemann-hypothesis-reader"}]},
+        {"id": "hilbert-space", "kind": "site", "surface": "reader", "library_id": "isp-hilbert-spaces", "label": "Hilbert Space Reader", "detail": "The invariant subspace counterexample", "res": "site:reader-websites-hilbert-space", "more": [{"label": "Terence Tao’s walkthrough", "href": "https://www.youtube.com/watch?v=uMrZxpr8gWE"}]}
       ]
     },
     {
       "slug": "atlas",
+      "work_type": "map",
+      "subjects": ["maths", "verification"],
+      "overview": "An index of OpenAI’s mathematics release and two independent assessments of its formal statements.",
+      "first": {"step": "example", "action": "Open the example where reviewers disagree and compare their labels against the paper."},
       "primary": {"stop": "site", "label": "Open the map of papers"},
       "name": "Atlas",
       "band": "checks",
@@ -409,14 +593,18 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-atlas"},
         {"id": "long", "kind": "long", "res": "film:atlas"},
-        {"id": "site", "kind": "site", "res": "site:atlas", "label": "Website", "detail": "the map of papers", "plate": "atlas-site", "fallback": "assets/sites/atlas-dark-720.webp", "more": [{"label": "How to use it", "res": "link:atlas-how-to-use-the-atlas"}]},
-        {"id": "example", "kind": "site", "res": "link:atlas-example-two-reports-on-a-paper-about", "label": "Example", "detail": "the paper about π", "plate": "atlas-017", "fallback": "assets/sites/atlas-dark-720.webp"},
+        {"id": "site", "kind": "site", "surface": "map", "res": "site:atlas", "label": "Website", "detail": "the map of papers", "plate": "atlas-site", "fallback": "assets/sites/atlas-dark-720.webp", "more": [{"label": "How to use it", "res": "link:atlas-how-to-use-the-atlas"}]},
+        {"id": "example", "kind": "site", "surface": "example", "res": "link:atlas-example-two-reports-on-a-paper-about", "label": "Example", "detail": "the paper about π", "plate": "atlas-017", "fallback": "assets/sites/atlas-dark-720.webp"},
         {"id": "statements", "kind": "proof", "res": "link:atlas-lean-statements", "label": "Lean statements", "detail": "the list", "plate": "atlas-statements", "fallback": "assets/sites/atlas-dark-720.webp"},
         {"id": "code", "kind": "code", "res": "repo:plectis-atlas", "detail": "on GitHub", "plate": "repo-plectis-atlas"}
       ]
     },
     {
       "slug": "verification-map",
+      "work_type": "map",
+      "subjects": ["verification", "coding"],
+      "overview": "A component map showing which software calculations have formal proofs, tests or both.",
+      "first": {"step": "coverage", "action": "Compare the evidence for one calculation with the claim for the whole component."},
       "primary": {"stop": "site", "label": "Open the map"},
       "name": "Verification map",
       "band": "checks",
@@ -431,14 +619,18 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-plectis-verification"},
         {"id": "long", "kind": "long", "res": "film:plectis-verification"},
-        {"id": "site", "kind": "site", "res": "site:formal-verification", "label": "Website", "detail": "the map", "plate": "pfv-explorer", "fallback": "assets/sites/formal-verification-dark-720.webp", "more": [{"label": "All 88 components", "res": "link:formal-verification-all-88-components"}, {"label": "Documentation", "res": "link:formal-verification-documentation"}]},
-        {"id": "coverage", "kind": "site", "res": "link:formal-verification-which-proofs-and-tests-cover-each-one", "label": "Coverage", "detail": "proofs and tests, by component", "plate": "pfv-coverage", "fallback": "assets/sites/formal-verification-dark-720.webp"},
+        {"id": "site", "kind": "site", "surface": "map", "res": "site:formal-verification", "label": "Website", "detail": "the map", "plate": "pfv-explorer", "fallback": "assets/sites/formal-verification-dark-720.webp", "more": [{"label": "All 88 components", "res": "link:formal-verification-all-88-components"}, {"label": "Documentation", "res": "link:formal-verification-documentation"}]},
+        {"id": "coverage", "kind": "site", "surface": "example", "res": "link:formal-verification-which-proofs-and-tests-cover-each-one", "label": "Coverage", "detail": "proofs and tests, by component", "plate": "pfv-coverage", "fallback": "assets/sites/formal-verification-dark-720.webp"},
         {"id": "proof", "kind": "proof", "label": "Dafny proofs", "detail": "what each one covers", "href": "https://github.com/wcook04/practical-formal-verification/blob/main/formal/README.md", "plate": "repo-practical-formal-verification"},
         {"id": "code", "kind": "code", "res": "repo:practical-formal-verification", "detail": "on GitHub", "plate": "repo-practical-formal-verification"}
       ]
     },
     {
       "slug": "medagentbench",
+      "work_type": "audit",
+      "subjects": ["models", "verification"],
+      "overview": "A test of what the grader rewards in one task from a medical AI benchmark.",
+      "first": {"step": "site", "action": "Follow a case where the first page omits the newest result and see why the script still passes."},
       "primary": {"stop": "site", "label": "Open the study"},
       "name": "MedAgentBench study",
       "band": "checks",
@@ -455,14 +647,18 @@
       "description": "MedAgentBench's potassium task, followed from its instruction to its grading code. A script that reads only the first page of search results passes Stanford's grader on all 30 released cases, and on 299 of 629 further cases built from the benchmark's own records. One task, one model, and a prototype nobody outside has reviewed.",
       "card_alt": "MedAgentBench study: a script that reads one page of results passes all 30 released cases. A table from the study's page.",
       "stops": [
-        {"id": "site", "kind": "site", "label": "Website", "detail": "the study on one page", "href": "https://wcook04.github.io/medagentbench-reader/", "plate": "medagentbench-site"},
-        {"id": "paper", "kind": "paper", "label": "Paper", "detail": "PDF, 33 pages", "href": "https://wcook04.github.io/medagentbench-reader/medagentbench-potassium-task.pdf", "plate": "medagentbench-pdf"},
+        {"id": "site", "kind": "site", "surface": "reader", "library_id": "medagentbench", "label": "Website", "detail": "the study on one page", "res": "site:medagentbench-site", "plate": "medagentbench-site"},
+        {"id": "paper", "kind": "paper", "label": "Paper", "detail": "PDF, 33 pages", "res": "paper:medagentbench-paper", "plate": "medagentbench-pdf"},
         {"id": "proof", "kind": "proof", "label": "Lean specification", "detail": "the task's rule", "href": "https://github.com/wcook04/medagentbench-reader/blob/main/lean/Potassium.lean", "plate": "medagentbench-lean"},
-        {"id": "code", "kind": "code", "href": "https://github.com/wcook04/medagentbench-reader", "detail": "with the results"}
+        {"id": "code", "kind": "code", "res": "repo:medagentbench-reader", "detail": "with the results"}
       ]
     },
     {
       "slug": "faithformbench",
+      "work_type": "audit",
+      "subjects": ["models", "verification"],
+      "overview": "A study of how translating reasoning steps into Lean can lose the error being tested.",
+      "first": {"step": "example", "action": "Compare the changed arithmetic with the statement that was actually proved."},
       "primary": {"stop": "site", "label": "Open the reader"},
       "name": "FaithformBench Reader",
       "band": "checks",
@@ -479,13 +675,17 @@
       "description": "FaithformBench changes a step of reasoning to make it wrong and counts how often its Lean translation is still proved. Where the change put a new number into the step, that number is missing from the Lean in 9,223 of 13,606 false positives of this kind. A reader shows every step beside its Lean. Independent of the benchmark's authors.",
       "card_alt": "FaithformBench Reader: a wrong step adds a number, and in two thirds of false positives the Lean omits it. One step beside its Lean statement in the reader.",
       "stops": [
-        {"id": "site", "kind": "site", "label": "Website", "detail": "1,179 reasoning chains", "href": "https://wcook04.github.io/faithformbench-reader/", "plate": "faithformbench-site", "more": [{"label": "The benchmark's paper", "href": "https://arxiv.org/abs/2608.10916"}]},
-        {"id": "example", "kind": "site", "label": "Example", "detail": "one step and its Lean", "href": "https://wcook04.github.io/faithformbench-reader/#/gsm8k-221/step_3/llm", "plate": "faithformbench-example"},
-        {"id": "code", "kind": "code", "href": "https://github.com/wcook04/faithformbench-reader", "detail": "with the counts"}
+        {"id": "site", "kind": "site", "surface": "reader", "library_id": "faithformbench", "label": "Website", "detail": "1,179 reasoning chains", "res": "site:faithformbench-site", "plate": "faithformbench-site", "more": [{"label": "The benchmark's paper", "href": "https://arxiv.org/abs/2608.10916"}]},
+        {"id": "example", "kind": "site", "surface": "example", "label": "Example", "detail": "one step and its Lean", "res": "link:faithformbench-example", "plate": "faithformbench-example"},
+        {"id": "code", "kind": "code", "res": "repo:faithformbench-reader", "detail": "with the counts"}
       ]
     },
     {
       "slug": "spec-change-map",
+      "work_type": "map",
+      "subjects": ["coding", "verification"],
+      "overview": "A comparison of two published versions of a login specification.",
+      "first": {"step": "example", "action": "Choose a successful login and see which responses a corrected clause removes."},
       "primary": {"stop": "site", "label": "Open the map"},
       "name": "Spec change map",
       "band": "checks",
@@ -501,13 +701,18 @@
       "description": "PDD Kit's login contract has been published twice, the second time with three clauses corrected. For a login with the right password, the first listing allows a token or a server error and the corrected one allows only the token. A map of every situation the correction changed, from a finite model of the two printed listings.",
       "card_alt": "Spec change map: what three corrected clauses changed in a login contract. The map of responses each version of the contract allows.",
       "stops": [
-        {"id": "site", "kind": "site", "label": "Website", "detail": "the map", "href": "https://wcook04.github.io/pdd-spec-change-map/", "plate": "spec-change-map-site"},
-        {"id": "example", "kind": "site", "label": "Example", "detail": "the right password", "href": "https://wcook04.github.io/pdd-spec-change-map/#o=s%3Acorrect-password%3A0", "plate": "spec-change-map-example"},
-        {"id": "code", "kind": "code", "href": "https://github.com/wcook04/pdd-spec-change-map", "detail": "on GitHub"}
+        {"id": "site", "kind": "site", "surface": "map", "label": "Website", "detail": "the map", "res": "link:spec-change-map-site", "plate": "spec-change-map-site"},
+        {"id": "example", "kind": "site", "surface": "example", "label": "Example", "detail": "the right password", "res": "link:spec-change-map-example", "plate": "spec-change-map-example"},
+        {"id": "code", "kind": "code", "res": "repo:pdd-spec-change-map", "detail": "on GitHub"}
       ]
     },
     {
       "slug": "frontier-essay-reader",
+      "work_type": "reader",
+      "subjects": ["ai-policy"],
+      "overview": "An annotated edition of two essays on who should control frontier AI development.",
+      "first": {"step": "site", "action": "Choose a claim and follow its notes back to a source or to the other essay."},
+      "section": "reading",
       "primary": {"stop": "site", "label": "Open the reader"},
       "name": "Frontier Essay Reader",
       "band": "checks",
@@ -519,12 +724,16 @@
       "page_title": "Frontier Essay Reader",
       "description": "Read Dario Amodei’s “We Must Pace the Frontier, Part 2” and OpenAI’s “People must remain in control of the future” word for word, with an explanation, questions and sourced notes beside every sentence.",
       "stops": [
-        {"id": "site", "kind": "site", "res": "site:frontier-essay-reader", "label": "Read the essays", "detail": "with sentence-by-sentence notes", "plate": "frontier-essay-reader"},
+        {"id": "site", "kind": "site", "surface": "reader", "library_id": "frontier-essay-reader", "res": "site:frontier-essay-reader", "label": "Read the essays", "detail": "with sentence-by-sentence notes", "plate": "frontier-essay-reader"},
         {"id": "code", "kind": "code", "res": "repo:frontier-essay-reader", "label": "Published reader files", "detail": "on GitHub"}
       ]
     },
     {
       "slug": "codemap",
+      "work_type": "tool",
+      "subjects": ["coding"],
+      "overview": "A local tool that draws a codebase using descriptions stored in the files.",
+      "first": {"step": "short", "action": "Watch how selecting a file reveals its purpose and connections."},
       "name": "CodeMap",
       "band": "code",
       "aliases": ["codemap"],
@@ -542,6 +751,10 @@
     },
     {
       "slug": "code-ontology-bridge",
+      "work_type": "tool",
+      "subjects": ["models", "coding"],
+      "overview": "A Python exporter that turns functions and their calls into a queryable database.",
+      "first": {"step": "site", "action": "Follow a question about a caller from the code to the database and compare the model’s answers."},
       "start": true,
       "primary": {"stop": "site", "label": "Open the website"},
       "name": "Code Ontology Bridge",
@@ -560,15 +773,19 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-code-ontology"},
         {"id": "long", "kind": "long", "res": "film:long-code-ontology"},
-        {"id": "site", "kind": "site", "res": "site:code-ontology-bridge", "label": "Website", "detail": "example and results", "plate": "cob-site", "fallback": "assets/sites/code-ontology-bridge-dark-720.webp", "more": [{"label": "Follow one question", "res": "link:code-ontology-bridge-caller-example"}]},
+        {"id": "site", "kind": "site", "surface": "tool", "res": "site:code-ontology-bridge", "label": "Website", "detail": "example and results", "plate": "cob-site", "fallback": "assets/sites/code-ontology-bridge-dark-720.webp", "more": [{"label": "Follow one question", "res": "link:code-ontology-bridge-caller-example"}]},
         {"id": "study", "kind": "study", "res": "link:code-ontology-bridge-the-study", "label": "The study", "detail": "every run, with the failures", "plate": "cob-study", "fallback": "assets/sites/code-ontology-bridge-dark-720.webp"},
-        {"id": "paper", "kind": "paper", "label": "Paper", "detail": "PDF", "href": "https://github.com/wcook04/code-ontology-bridge/blob/main/docs/case-study.pdf", "plate": "cob-paper"},
+        {"id": "paper", "kind": "paper", "label": "Paper", "detail": "PDF", "res": "paper:code-ontology-bridge-paper", "plate": "cob-paper"},
         {"id": "code", "kind": "code", "res": "repo:code-ontology-bridge", "detail": "on GitHub", "plate": "repo-code-ontology-bridge"},
         {"id": "issue", "kind": "issue", "label": "Issue", "detail": "on NVIDIA's repository", "href": "https://github.com/NVIDIA/auto-ontology/issues/431", "plate": "cob-issue", "more": [{"label": "NVIDIA Auto Ontology", "href": "https://github.com/NVIDIA/auto-ontology"}]}
       ]
     },
     {
       "slug": "stale-descriptions",
+      "work_type": "experiment",
+      "subjects": ["coding", "verification"],
+      "overview": "A small test of which descriptions need another look when a function changes.",
+      "first": {"step": "results", "action": "Follow the change from doubling to tripling and inspect the descriptions flagged for review."},
       "primary": {"stop": "code", "label": "Code on GitHub"},
       "name": "Stale descriptions",
       "band": "code",
@@ -585,12 +802,16 @@
       "description": "Editing a function in one file can make a sentence about another file false. This project tests whether Glean, Meta's open-source code index, can list those sentences for rereading by asking which functions call or refer to the changed code. Three files from Glean's own example, with hand-written verdicts.",
       "card_alt": "Stale descriptions: after an edit, which sentences about other files to reread. A table of results from the project's README.",
       "stops": [
-        {"id": "results", "kind": "study", "label": "Results", "detail": "in the README", "href": "https://github.com/wcook04/glean-description-staleness#results", "plate": "stale-descriptions-results"},
-        {"id": "code", "kind": "code", "href": "https://github.com/wcook04/glean-description-staleness", "detail": "on GitHub"}
+        {"id": "results", "kind": "study", "label": "Results", "detail": "in the README", "res": "link:stale-descriptions-results", "plate": "stale-descriptions-results"},
+        {"id": "code", "kind": "code", "res": "repo:glean-description-staleness", "detail": "on GitHub"}
       ]
     },
     {
       "slug": "one-checkout",
+      "work_type": "tool",
+      "subjects": ["coding"],
+      "overview": "A Git tool for saving one contributor’s change while others edit the same file.",
+      "first": {"step": "short", "action": "Watch which lines reach the commit and which edits stay in the working file."},
       "primary": {"stop": "code", "label": "Code on GitHub"},
       "name": "One Checkout",
       "band": "assistants",
@@ -610,6 +831,10 @@
     },
     {
       "slug": "safety-core",
+      "work_type": "experiment",
+      "subjects": ["models", "coding", "verification"],
+      "overview": "A comparison of written rules and executable checks for AI coding assistants.",
+      "first": {"step": "site", "action": "Choose a rule, inspect how it is enforced and compare the outcomes of the trials."},
       "primary": {"stop": "site", "label": "Open interactive map"},
       "name": "Safety Core",
       "band": "assistants",
@@ -624,12 +849,16 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-safety-core"},
         {"id": "long", "kind": "long", "res": "film:safety-core"},
-        {"id": "site", "kind": "site", "res": "site:safety-core", "label": "Interactive map", "detail": "rules and a recorded run", "plate": "safety-core-map", "more": [{"label": "Map guide", "res": "link:safety-core-map-guide"}, {"label": "Experiment report", "res": "link:safety-core-experiment-report"}]},
+        {"id": "site", "kind": "site", "surface": "map", "res": "site:safety-core", "label": "Interactive map", "detail": "rules and a recorded run", "plate": "safety-core-map", "more": [{"label": "Map guide", "res": "link:safety-core-map-guide"}, {"label": "Experiment report", "res": "link:safety-core-experiment-report"}]},
         {"id": "code", "kind": "code", "res": "repo:safety-core", "detail": "with the run records", "plate": "repo-safety-core", "fallback": "assets/sites/repo-safety-core-720.webp"}
       ]
     },
     {
       "slug": "edit-view",
+      "work_type": "tool",
+      "subjects": ["coding", "verification"],
+      "overview": "A way to present an edit to a monitor while keeping the removed text visible.",
+      "first": {"step": "code", "action": "Compare the two sample edits and inspect the input each monitor receives."},
       "primary": {"stop": "code", "label": "Code on GitHub"},
       "name": "Edit View",
       "band": "assistants",
@@ -646,13 +875,17 @@
       "description": "Anthropic's released program shows a monitor the first 3,000 characters of the text an edit replaces. When an edit begins with 3,000 unchanged characters, removing a comment and removing a security setting give the monitor the same input. Edit View always includes the removed text. Tested on the released code only.",
       "card_alt": "Edit View: an edit can remove text that its monitor is never shown. Output from the project's own script.",
       "stops": [
-        {"id": "code", "kind": "code", "href": "https://github.com/wcook04/edit-view", "detail": "with the replays"},
+        {"id": "code", "kind": "code", "res": "repo:edit-view", "detail": "with the replays"},
         {"id": "proof", "kind": "proof", "label": "Lean proof", "detail": "same view, same edit", "href": "https://github.com/wcook04/edit-view/blob/main/lean/EditView.lean", "plate": "edit-view-lean"},
         {"id": "issue", "kind": "issue", "label": "Issue", "detail": "reported upstream", "href": "https://github.com/safety-research/red-teaming-auto-mode/issues/3"}
       ]
     },
     {
       "slug": "agent-trace",
+      "work_type": "tool",
+      "subjects": ["coding"],
+      "overview": "A local viewer for Claude Code and Codex activity saved on your computer.",
+      "first": {"step": "short", "action": "Watch a command, its output and a selected excerpt move between sessions."},
       "start": true,
       "primary": {"stop": "code", "label": "Code on GitHub"},
       "name": "Agent Trace",
@@ -673,6 +906,10 @@
     },
     {
       "slug": "zenith",
+      "work_type": "experiment",
+      "subjects": ["models", "coding"],
+      "overview": "A test of whether feedback on missed bugs helps an AI tester on fresh programs.",
+      "first": {"step": "study", "action": "Compare which types of bugs were caught before and after feedback."},
       "primary": {"stop": "study", "label": "Read the study report"},
       "name": "Zenith",
       "band": "assistants",
@@ -687,13 +924,17 @@
       "stops": [
         {"id": "short", "kind": "short", "res": "film:short-zenith"},
         {"id": "long", "kind": "long", "res": "film:zenith"},
-        {"id": "study", "kind": "study", "label": "Study report", "detail": "method, results and limits", "res": "site:zenith", "plate": "zenith-study", "more": [{"label": "Study source on GitHub", "href": "https://github.com/wcook04/plectis-zenith/blob/2b325e2de0fb763d0998f2a4f61fac59001ded59/docs/studies/kept-experience/README.md"}, {"label": "Pull request #13", "res": "link:zenith-study-pull-request-13"}]},
+        {"id": "study", "kind": "study", "label": "Study report", "detail": "method, results and limits", "res": "site:zenith", "plate": "zenith-study", "more": [{"label": "Study source on GitHub", "run_guide": true, "href": "https://github.com/wcook04/plectis-zenith/blob/2b325e2de0fb763d0998f2a4f61fac59001ded59/docs/studies/kept-experience/README.md"}, {"label": "Pull request #13", "res": "link:zenith-study-pull-request-13"}]},
         {"id": "code", "kind": "code", "res": "repo:plectis-zenith", "detail": "on GitHub", "plate": "repo-plectis-zenith"},
-        {"id": "site", "kind": "site", "href": "https://wcook04.github.io/plectis-zenith/?studies=earlier", "label": "Earlier studies", "detail": "website", "plate": "zenith-site", "fallback": "assets/sites/zenith-dark-720.webp", "more": [{"label": "Earlier paper on program repair, PDF", "res": "paper:zenith-program-repair"}]}
+        {"id": "site", "kind": "site", "surface": "study", "res": "link:zenith-site", "label": "Earlier studies", "detail": "website", "plate": "zenith-site", "fallback": "assets/sites/zenith-dark-720.webp", "more": [{"label": "Earlier paper on program repair, PDF", "res": "paper:zenith-program-repair"}]}
       ]
     },
     {
       "slug": "narration-ir",
+      "work_type": "method",
+      "subjects": ["communication"],
+      "overview": "A planning format for linking a spoken explanation to words, source material and animation timing.",
+      "first": {"step": "code", "action": "Inspect a worked plan and follow one spoken phrase to its source and visual cue."},
       "primary": {"stop": "code", "label": "Code on GitHub"},
       "name": "Narration IR",
       "band": "videos",

@@ -13,14 +13,15 @@ back. Every site carries the same three elements, implemented in its own code:
 3. **Links to the other sites** in its footer: the websites by name, and
    "All projects and videos" back to the home page.
 
-The list of websites, videos and repositories is [`sites.json`](../sites.json)
-in this repository. A website's `repos` names repositories by id from its
-top-level `repos` list (name, address and a one-sentence description). Since
-November 2026 `sites.json` uses schema v3; the build writes the same content in
-the v2 shape these sites read as [`family.json`](../family.json). Each site keeps
-an unchanged copy of `family.json` beside its own source (also named `family.json`) and
-renders from it at build time, so no page requests anything from another host
-or depends on JavaScript to show its videos.
+[sites.json](../sites.json) holds v3 resource records and relationships.
+The build keeps [family.json](../family.json) in the v2 shape for existing
+sites. In that file a website’s `repos` names entries from the top-level
+repository list. Sites can copy it and render locally at build time.
+
+Use the [portfolio guide](portfolio.md) for browsing by format. A reader
+should link to `https://wcook04.github.io/library/#<id>`, with the ID from
+its library entry. A collection can link to the library root. Keep the
+original reader, passage and map URLs working when a new edition appears.
 
 The home page features the current introduction. Earlier introductions stay in
 the final `earlier-introductions` group, below the current videos, with the

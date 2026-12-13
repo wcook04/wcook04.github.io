@@ -66,6 +66,7 @@
 }
 
 /* ------------------------------------------------------------ the sections under it */
+#recent .reg-item { scroll-margin-top: 72px; }
 .reg-sec { border-top: 1px solid var(--line); padding-block: 34px 52px; }
 .reg-sec__title { font: 700 clamp(26px, 2.3vw, 32px)/1 var(--display); margin-bottom: 8px; }
 .reg-sec__title--next { margin-top: 40px; }

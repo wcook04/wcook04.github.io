@@ -1,6 +1,6 @@
 # Will Cook's websites
 
-This host's root page lists Will Cook's projects, websites and videos. Each of the twenty-six projects has a page at https://wcook04.github.io/work/<slug>/ with its videos, website, papers, proof and code in order from the quickest look to the most detail. Each website is its own project with its own source and its own agent entry where one exists.
+Open the [Reading library](https://wcook04.github.io/library/) for readers and papers. The [portfolio index](https://wcook04.github.io/portfolio.json) connects projects to videos, transcripts, maps, studies and code. Each of the twenty-six featured and grouped projects has a page at https://wcook04.github.io/work/<slug>/ with its videos, website, papers, proof and code in order from the quickest look to the most detail.
 
 - [Maths Map](https://wcook04.github.io/practical-formal-verification/map/): AI-assisted research on eight Erdős problems, with papers, records of failed approaches and Lean 4 proofs of partial results. Seven original questions remain open. The #1041 formal-statement counterexample is due to ani. The papers are not peer reviewed. Agent entry: https://wcook04.github.io/practical-formal-verification/llms.txt
 - [SK Reader](https://wcook04.github.io/lean-exposition-site/): Three explanations of OpenAI’s full-support theorem for the Sherrington–Kirkpatrick spin glass, linked to Lean declarations and an argument map. The theorem and Lean proof are OpenAI’s. I made the explanations and links with AI; no mathematician has reviewed them.
@@ -41,5 +41,11 @@ This host's root page lists Will Cook's projects, websites and videos. Each of t
 - [Zenith](https://wcook04.github.io/work/zenith/): Showing an AI tester the bugs it missed
 - [Narration IR](https://wcook04.github.io/work/narration-ir/): Plan what each sentence means, then animate
 
-Every website, video, repository and term, with how they connect, is in https://wcook04.github.io/catalogue.json (a graph of typed nodes and edges, generated from https://wcook04.github.io/sites.json and https://wcook04.github.io/glossary.json).
+## Finance and model experiments
+
+- [Weekly Markets](https://wcook04.github.io/all.html#project-weekly-markets): Read the week ahead and inspect the figures behind each comparison.
+- [MarketFill Audit](https://wcook04.github.io/all.html#project-marketfill-audit): Could the recorder have seen the price a backtest used?
+- [Naming Monday, Looking Up Thursday](https://wcook04.github.io/all.html#project-month-swap-study): Can a model use the weekday it just named?
+
+The resource graph and glossary are in https://wcook04.github.io/catalogue.json (a graph of typed nodes and edges, generated from https://wcook04.github.io/sites.json and https://wcook04.github.io/glossary.json).
 Use each site's own source links and stated limits when describing its findings.
