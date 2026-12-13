@@ -1,0 +1,150 @@
+{
+  "link-code-ontology-bridge-the-study": {
+    "url": "https://wcook04.github.io/code-ontology-bridge/#/study",
+    "width": 660,
+    "height": 371,
+    "steps": [
+      {
+        "hide": "header"
+      },
+      {
+        "eval": "(()=>{const h=[...document.querySelectorAll('h2')].find(e=>e.textContent.includes('asked directly'));h.nextElementSibling.style.display='none';window.scrollTo(0,h.getBoundingClientRect().top+scrollY-22)})()",
+        "wait": 600
+      }
+    ]
+  },
+  "link-stale-descriptions-results": {
+    "url": "https://github.com/wcook04/glean-description-staleness#results",
+    "width": 760,
+    "height": 428,
+    "steps": [
+      {
+        "eval": "(()=>{const h=[...document.querySelectorAll('article h3')].find(e=>e.textContent.includes('match a fresh index'));const w=h.closest('.markdown-heading')||h;let e=w.nextElementSibling;while(e&&!e.querySelector('table')&&e.tagName!=='TABLE'){e.style.display='none';e=e.nextElementSibling}window.scrollTo(0,w.getBoundingClientRect().top+scrollY-72)})()",
+        "wait": 600
+      }
+    ]
+  },
+  "site-zenith": {
+    "url": "https://wcook04.github.io/plectis-zenith/",
+    "width": 1000,
+    "height": 563,
+    "steps": [],
+    "clip": [
+      20,
+      100,
+      960,
+      540
+    ]
+  },
+  "link-zenith-site": {
+    "url": "https://wcook04.github.io/plectis-zenith/?studies=earlier",
+    "width": 900,
+    "height": 506,
+    "steps": [
+      {
+        "eval": "document.querySelectorAll('img').forEach(i=>i.loading='eager')",
+        "wait": 1500
+      },
+      {
+        "eval": "(()=>{const f=document.querySelector('img[src*=repair-loop]').closest('figure');window.scrollTo(0,f.getBoundingClientRect().top+scrollY-100)})()",
+        "wait": 1500
+      }
+    ]
+  },
+  "link-weekly-markets": {
+    "url": "https://wcook04.github.io/weekly-markets/",
+    "width": 760,
+    "height": 428,
+    "steps": [
+      {
+        "hide": ".tour-nudge"
+      },
+      {
+        "eval": "window.scrollTo(0,140)",
+        "wait": 500
+      }
+    ]
+  },
+  "work-weekly-markets": {
+    "url": "https://wcook04.github.io/weekly-markets/",
+    "width": 800,
+    "height": 450,
+    "steps": [
+      {
+        "hide": ".tour-nudge"
+      },
+      {
+        "eval": "[...document.querySelectorAll('button,a')].find(b=>b.textContent.trim()==='Charts').click()",
+        "wait": 1200
+      },
+      {
+        "eval": "(()=>{const h=[...document.querySelectorAll('h2,h3')].find(e=>e.textContent.includes('top of its range'));window.scrollTo(0,h.getBoundingClientRect().top+scrollY-108)})()",
+        "wait": 600
+      }
+    ]
+  },
+  "work-marketfill-audit": {
+    "url": "https://github.com/wcook04/marketfill-audit",
+    "width": 760,
+    "height": 428,
+    "steps": [
+      {
+        "eval": "(()=>{const h=[...document.querySelectorAll('article h2')].find(e=>e.textContent.includes('584'));const w=h.parentElement;w.nextElementSibling.style.display='none';w.nextElementSibling.nextElementSibling.style.display='none';window.scrollTo(0,w.getBoundingClientRect().top+scrollY-72)})()",
+        "wait": 600
+      }
+    ]
+  },
+  "site-formal-verification": {
+    "url": "https://wcook04.github.io/practical-formal-verification/explorer/",
+    "width": 860,
+    "height": 484,
+    "settle": 2500,
+    "steps": [
+      {
+        "eval": "[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Hide panel').click()",
+        "wait": 1500
+      }
+    ]
+  },
+  "link-spec-change-map-site": {
+    "url": "https://wcook04.github.io/pdd-spec-change-map/",
+    "width": 1000,
+    "height": 563,
+    "settle": 2500,
+    "steps": [
+      {
+        "eval": "[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Hide panel').click()",
+        "wait": 1500
+      }
+    ]
+  },
+  "site-safety-core": {
+    "url": "https://wcook04.github.io/safety-core/",
+    "width": 1000,
+    "height": 563,
+    "settle": 2500,
+    "steps": []
+  },
+  "site-code-ontology-bridge": {
+    "url": "https://wcook04.github.io/code-ontology-bridge/",
+    "width": 1000,
+    "height": 563,
+    "steps": [
+      {
+        "eval": "window.scrollTo(0,40)",
+        "wait": 500
+      }
+    ]
+  },
+  "site-proof-reader": {
+    "url": "https://wcook04.github.io/proof-reader/",
+    "width": 1000,
+    "height": 563,
+    "steps": [
+      {
+        "eval": "window.scrollTo(0,72)",
+        "wait": 500
+      }
+    ]
+  }
+}
