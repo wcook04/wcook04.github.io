@@ -281,7 +281,7 @@ def library(index: dict, model: dict) -> str:
                       f'{fit("books", reports)}</div>')
     stray = "".join(old.values())
     searchable = sum(1 for k in order if lib[k].get("search"))
-    note = (f'{len(order)} papers and essays. In {len(index["browse"]["readers"])} of them you click a sentence and its Lean statement '
+    note = (f'{len(order)} papers and essays. In {len(index["browse"]["readers"])} of them you click a sentence and its statement in Lean, a program that checks proofs, '
             f'or its source opens beside the text.')
     extra = (f'<p class="shelf__tools"><a href="{e(index["home"]["library"])}">Search the statements and Lean names in {searchable} papers</a></p>')
     # The two lead papers stand open; every other paper, essay and report is one fold, so the
@@ -317,7 +317,7 @@ def explore(index: dict) -> str:
         body += (f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">Argument maps inside the readers</h3>'
                  f'<p class="reads__note">Each draws one paper’s results and what each one depends on.</p></div>'
                  f'{more([plate(k) for k in inside], 0, "argument maps", "plates plates--small")}</div>')
-    note = f"{len(keys)} maps and tools. Each opens full screen. Pick something on the map and it shows what that thing depends on."
+    note = f"{len(keys)} maps and tools. Each opens full screen. Select a result or a file on a map to see what it depends on."
     return shelf("maps", "Maps and tools", e(note), body, aliases=("interfaces",))
 
 
@@ -391,7 +391,7 @@ def code(index: dict) -> str:
             groups.append(f'<details class="more more--quiet" data-group><summary><span class="more__show">{e(title)}, {len(rows)}</span>'
                           f'<span class="more__hide">Hide {e(title[0].lower() + title[1:])}</span></summary>'
                           f'<ul class="lines lines--two" role="list">{"".join(rows)}</ul></details>')
-    note = f"{len(keys)} repositories on GitHub: the source of each website, the Lean proofs, and the scripts behind each study."
+    note = f"{len(keys)} repositories on GitHub, with the source of each website, the Lean proofs and the scripts each study ran."
     return shelf("code", "Code", e(note), "".join(groups))
 
 
