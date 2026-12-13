@@ -1,0 +1,257 @@
+{
+ "lib-navier-stokes": {
+  "url": "https://wcook04.github.io/library/navier-stokes/",
+  "width": 1150,
+  "height": 647,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "wait": 1500
+   }
+  ]
+ },
+ "lib-euler": {
+  "url": "https://wcook04.github.io/library/euler/",
+  "width": 1150,
+  "height": 647,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "eval": "(()=>{const v=[...document.querySelectorAll('.paper .tie')].filter(e=>e.textContent.trim().length>20&&e.getBoundingClientRect().height>0);const r=e=>e.getBoundingClientRect();const t=v.find(e=>r(e).top>90&&r(e).bottom<innerHeight-20)||v[0];if(t)t.click();})()",
+    "wait": 2500
+   }
+  ]
+ },
+ "lib-riemann-hypothesis": {
+  "url": "https://wcook04.github.io/riemann-hypothesis-reader-v2/",
+  "width": 1000,
+  "height": 563,
+  "settle": 3000
+ },
+ "lib-adriazola-arithmetic-criterion": {
+  "url": "https://wcook04.github.io/proof-reader/#/adriazola-arithmetic-criterion",
+  "width": 1000,
+  "height": 563,
+  "settle": 3000,
+  "steps": [
+   {
+    "click": "button:has-text('Map')",
+    "wait": 3500
+   }
+  ]
+ },
+ "lib-vp-vnp": {
+  "url": "https://wcook04.github.io/vp-vnp-reader/anthropic/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "eval": "(()=>{const v=[...document.querySelectorAll('.paper .tie')].filter(e=>e.textContent.trim().length>20&&e.getBoundingClientRect().height>0);const r=e=>e.getBoundingClientRect();const t=v.find(e=>r(e).top>90&&r(e).bottom<innerHeight-20)||v[0];if(t)t.click();})()",
+    "wait": 2500
+   }
+  ]
+ },
+ "lib-isp-hilbert-spaces": {
+  "url": "https://wcook04.github.io/library/isp-hilbert-spaces/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "wait": 1500
+   }
+  ]
+ },
+ "lib-talagrand-parisi": {
+  "url": "https://wcook04.github.io/library/talagrand-parisi/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "wait": 1500
+   }
+  ]
+ },
+ "lib-quantum-programs": {
+  "url": "https://wcook04.github.io/library/quantum-programs/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "eval": "(()=>{const v=[...document.querySelectorAll('.paper .tie')].filter(e=>e.textContent.trim().length>20&&e.getBoundingClientRect().height>0);const r=e=>e.getBoundingClientRect();const t=v.find(e=>r(e).top>90&&r(e).bottom<innerHeight-20)||v[0];if(t)t.click();})()",
+    "wait": 2500
+   }
+  ]
+ },
+ "lib-contextual-embeddings": {
+  "url": "https://wcook04.github.io/library/contextual-embeddings/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "eval": "(()=>{const v=[...document.querySelectorAll('.paper .tie')].filter(e=>e.textContent.trim().length>20&&e.getBoundingClientRect().height>0);const r=e=>e.getBoundingClientRect();const t=v.find(e=>r(e).top>90&&r(e).bottom<innerHeight-20)||v[0];if(t)t.click();})()",
+    "wait": 2500
+   }
+  ]
+ },
+ "lib-smtlib": {
+  "url": "https://wcook04.github.io/library/smtlib/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "eval": "document.querySelector('.pdf-view__mark').scrollIntoView({block:'center'})",
+    "wait": 2500
+   },
+   {
+    "eval": "document.querySelector('.pdf-view__mark').click()",
+    "wait": 2500
+   }
+  ]
+ },
+ "lib-physlib-gauge-theory": {
+  "url": "https://wcook04.github.io/proof-reader/#/physlib-gauge-theory",
+  "width": 1000,
+  "height": 563,
+  "settle": 3000
+ },
+ "lib-pcp": {
+  "url": "https://wcook04.github.io/library/pcp/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "wait": 1500
+   }
+  ]
+ },
+ "lib-quartic": {
+  "url": "https://wcook04.github.io/library/quartic/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "eval": "(()=>{const v=[...document.querySelectorAll('.paper .tie')].filter(e=>e.textContent.trim().length>20&&e.getBoundingClientRect().height>0);const r=e=>e.getBoundingClientRect();const t=v.find(e=>r(e).top>90&&r(e).bottom<innerHeight-20)||v[0];if(t)t.click();})()",
+    "wait": 2500
+   }
+  ]
+ },
+ "lib-qaoa-sk": {
+  "url": "https://wcook04.github.io/library/qaoa-sk/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "eval": "(()=>{const v=[...document.querySelectorAll('.paper .tie')].filter(e=>e.textContent.trim().length>20&&e.getBoundingClientRect().height>0);const r=e=>e.getBoundingClientRect();const t=v.find(e=>r(e).top>90&&r(e).bottom<innerHeight-20)||v[0];if(t)t.click();})()",
+    "wait": 2500
+   }
+  ]
+ },
+ "lib-coupled-spring": {
+  "url": "https://wcook04.github.io/library/coupled-spring/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "eval": "(()=>{const v=[...document.querySelectorAll('.paper .tie')].filter(e=>e.textContent.trim().length>20&&e.getBoundingClientRect().height>0);const r=e=>e.getBoundingClientRect();const t=v.find(e=>r(e).top>90&&r(e).bottom<innerHeight-20)||v[0];if(t)t.click();})()",
+    "wait": 2500
+   }
+  ]
+ },
+ "lib-frontier-essay-reader": {
+  "url": "https://wcook04.github.io/frontier-essay-reader/",
+  "width": 1000,
+  "height": 563,
+  "settle": 3000
+ },
+ "lib-faithformbench": {
+  "url": "https://wcook04.github.io/faithformbench-reader/#/gsm8k-221/step_3/llm",
+  "width": 1000,
+  "height": 563,
+  "settle": 3000
+ },
+ "lib-medagentbench": {
+  "url": "https://wcook04.github.io/medagentbench-reader/",
+  "width": 1000,
+  "height": 563,
+  "settle": 2500,
+  "steps": [
+   {
+    "eval": "(()=>{const h=[...document.querySelectorAll('h2')].find(h=>h.textContent.includes('newer reading'));window.scrollTo(0,h.getBoundingClientRect().top+scrollY-70)})()",
+    "wait": 900
+   }
+  ]
+ },
+ "lib-erdos-257": {
+  "url": "https://wcook04.github.io/library/erdos-257/",
+  "width": 1024,
+  "height": 576,
+  "settle": 3000,
+  "steps": [
+   {
+    "eval": "document.querySelectorAll('.reader-hint,.front-credit,.account-line,.reader-tour-trigger').forEach(e=>e.style.display='none')",
+    "wait": 600
+   },
+   {
+    "wait": 1500
+   }
+  ]
+ }
+}

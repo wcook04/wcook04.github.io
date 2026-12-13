@@ -319,6 +319,9 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .more__hide, .more[open] .more__show { display: none; }
 .more[open] .more__hide { display: inline; }
 .more[open] > summary { margin-bottom: 20px; }
+.more--all { margin-top: 30px; }
+.more--all > summary { font-size: 24px; padding: 15px 22px; }
+.more--all[open] > summary { margin-bottom: 0; }
 .more--quiet { margin-top: 26px; }
 .more--quiet > summary { color: var(--muted); font: 400 16px/1 var(--text); }
 .sifted .more > summary { display: none; }
@@ -335,14 +338,73 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .reads__title { font: 700 24px/1.1 var(--display); }
 .reads__note { color: var(--muted); font-size: 15px; }
 
+/* Rows that are always full. The build gives each card the number of cards on its row at each
+   screen size (shelves.py fit()); a row of three cards is three thirds, so no row ends in blank space. */
+ul.fit { display: flex; flex-wrap: wrap; gap: 30px var(--gap); }
+ul.lines.fit { row-gap: 0; }
+.fit > li { min-width: 0; flex: 0 0 auto; }
+@media (min-width: 1500px) {
+  .fit > .w1 { width: calc((100% - 0 * var(--gap)) / 1); }
+  .fit > .w2 { width: calc((100% - 1 * var(--gap)) / 2); }
+  .fit > .w3 { width: calc((100% - 2 * var(--gap)) / 3); }
+  .fit > .w4 { width: calc((100% - 3 * var(--gap)) / 4); }
+  .fit > .w5 { width: calc((100% - 4 * var(--gap)) / 5); }
+  .fit > .w2 .tile__name, .fit > .w2 .plate__name { font-size: clamp(28px, 2.2vw, 38px); }
+  .fit > .w2 .book__title { font-size: clamp(26px, 2vw, 34px); }
+  .fit > .w3 .tile__name, .fit > .w3 .plate__name { font-size: clamp(24px, 1.9vw, 32px); }
+  .fit > .w2 .tile__line, .fit > .w2 .plate__line, .fit > .w3 .tile__line, .fit > .w3 .plate__line { font-size: 17px; display: block; }
+}
+@media (min-width: 1181px) and (max-width: 1499.98px) {
+  .fit > .a1 { width: calc((100% - 0 * var(--gap)) / 1); }
+  .fit > .a2 { width: calc((100% - 1 * var(--gap)) / 2); }
+  .fit > .a3 { width: calc((100% - 2 * var(--gap)) / 3); }
+  .fit > .a4 { width: calc((100% - 3 * var(--gap)) / 4); }
+  .fit > .a5 { width: calc((100% - 4 * var(--gap)) / 5); }
+  .fit > .a2 .tile__name, .fit > .a2 .plate__name { font-size: clamp(26px, 2.2vw, 34px); }
+  .fit > .a2 .book__title { font-size: clamp(24px, 2vw, 30px); }
+  .fit > .a2 .tile__line, .fit > .a2 .plate__line { font-size: 16.5px; display: block; }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .fit > .b1 { width: calc((100% - 0 * var(--gap)) / 1); }
+  .fit > .b2 { width: calc((100% - 1 * var(--gap)) / 2); }
+  .fit > .b3 { width: calc((100% - 2 * var(--gap)) / 3); }
+  .fit > .b4 { width: calc((100% - 3 * var(--gap)) / 4); }
+  .fit > .b5 { width: calc((100% - 4 * var(--gap)) / 5); }
+}
+@media (max-width: 860px) {
+  .fit > .c1 { width: calc((100% - 0 * var(--gap)) / 1); }
+  .fit > .c2 { width: calc((100% - 1 * var(--gap)) / 2); }
+  .fit > .c3 { width: calc((100% - 2 * var(--gap)) / 3); }
+  .fit > .c4 { width: calc((100% - 3 * var(--gap)) / 4); }
+  .fit > .c5 { width: calc((100% - 4 * var(--gap)) / 5); }
+}
+/* A list of one card: the picture takes half the row and the words stand beside it. */
+@media (min-width: 861px) {
+  .fit--solo > li > a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--gap); align-content: center; align-items: center; }
+  .fit--solo > li > a > :first-child { grid-row: 1 / span 3; margin-bottom: 0; }
+  .fit--solo > li > a > :not(:first-child) { grid-column: 2; }
+  .fit--solo .tile__name, .fit--solo .plate__name { font-size: clamp(30px, 2.6vw, 44px); align-self: end; }
+  .fit--solo .book__title { font-size: clamp(28px, 2.4vw, 40px); }
+  .fit--solo .tile__line, .fit--solo .plate__line { font-size: 18px; align-self: start; display: block; }
+}
+/* Neighbouring groups of one or two projects share a row, each as wide as the cards it holds. */
+.bandrow { display: flex; gap: var(--gap); border-top: 1px solid var(--line); }
+.bandrow > .band { border-top: 0; min-width: 0; flex: 1 1 0; }
+.bandrow > .band--n2 { flex-grow: 2; flex-basis: var(--gap); }
+.bandrow .band__head { display: block; min-height: 3.4em; }
+.bandrow .fit--solo > li > a { display: block; }
+.bandrow .fit--solo > li > a > :first-child { margin-bottom: 12px; }
+.bandrow .fit--solo .tile__name { font-size: clamp(22px, 1.8vw, 28px); }
+.bandrow .fit--solo .tile__line { font-size: 15px; }
+@media (max-width: 860px) { .bandrow { display: block; border-top: 0; } .bandrow > .band { border-top: 1px solid var(--line); } }
+
 /* Every row on a shelf is a picture of the real thing with its name under it. */
 /* Projects: the picture leads; the name and one line sit under it. */
 .shelf--map .band { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 26px 34px; }
 .shelf--map .band__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
 .shelf--map .band__name { font-size: 26px; }
 .shelf--map .band__about, .shelf--map .band__note { margin-top: 0; max-width: none; }
-.shelf--map .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px var(--gap); }
-@media (min-width: 1500px) { .shelf--map .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.shelf--map .tiles { display: flex; }
 .shelf--map .tile { display: block; }
 .shelf--map .tile > .tile__pic { margin-bottom: 12px; }
 .shelf--map .tile__name { font-size: clamp(22px, 1.8vw, 28px); }
@@ -381,10 +443,6 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .plates--small .plate__name { font-size: clamp(19px, 1.45vw, 22px); }
 .plate__open:hover .plate__name, .plate__open:focus-visible .plate__name { text-decoration: underline; text-underline-offset: 3px; }
 .plate__open:hover .tile__pic { outline-color: var(--muted); }
-/* The first two maps are set larger: one from maths, one from software. */
-.plates--lead > .plate:nth-child(-n+2) { grid-column: span 2; }
-.plates--lead > .plate:nth-child(-n+2) .plate__name { font-size: clamp(26px, 2.3vw, 34px); }
-.plates--lead > .plate:nth-child(-n+2) .plate__line { font-size: clamp(16px, 1.25vw, 18px); max-width: 30em; }
 
 /* Videos */
 .films { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px var(--gap); }

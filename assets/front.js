@@ -213,6 +213,15 @@
   } else root.classList.remove("moves");
 
   /* ---- one subject across every shelf ---- */
+  /* An address that names a row inside a closed fold opens the folds around it. */
+  function unfold() {
+    var id = decodeURIComponent(location.hash.slice(1)), target = id && document.getElementById(id), opened = false;
+    for (var el = target; el; el = el.parentElement) if (el.tagName === "DETAILS" && !el.open) { el.open = true; opened = true; }
+    if (opened) target.scrollIntoView();
+  }
+  unfold();
+  window.addEventListener("hashchange", unfold);
+
   (function sift() {
     var bar = document.getElementById("sift");
     if (!bar) return;
@@ -228,6 +237,22 @@
       all("details.more").forEach(function (d) {
         if (subject) { if (!d.open) { d.open = true; d.setAttribute("data-sifted", ""); } }
         else if (d.hasAttribute("data-sifted")) { d.open = false; d.removeAttribute("data-sifted"); }
+      });
+      /* Rows stay full: each list recounts the cards it still shows (the same sum as shelves.py fit()). */
+      all("ul.fit").forEach(function (list) {
+        var caps = (list.getAttribute("data-fit") || "4,4,3,2").split(",").map(Number);
+        var shown = all(":scope > li", list).filter(function (li) { return !li.hidden; });
+        list.classList.toggle("fit--solo", shown.length === 1);
+        "wabc".split("").forEach(function (letter, j) {
+          var n = shown.length, count = Math.ceil(n / caps[j]), base = Math.floor(n / count), extra = n % count, i = 0;
+          for (var r = 0; r < count; r++) {
+            var k = r < count - extra ? base : base + 1;
+            for (var x = 0; x < k; x++, i++) {
+              var li = shown[i];
+              li.className = li.className.replace(new RegExp("(^|\\s)" + letter + "\\d(?=\\s|$)"), "$1" + letter + k);
+            }
+          }
+        });
       });
       all("[data-group]").forEach(function (group) { group.hidden = !!subject && !one("[data-s]:not([hidden])", group); });
       all("[data-shelf]").forEach(function (shelf) {

@@ -64,15 +64,37 @@ def shot(key: str) -> dict | None:
 CARD = "(min-width: 1181px) 24vw, (min-width: 641px) 46vw, 92vw"
 
 
-def more(rows: list[str], first: int, noun: str, cls: str) -> str:
+def rows_of(n: int, most: int) -> list[int]:
+    """How many cards stand on each row so that every row is full: 5 cards at most 4 a row are 2 then 3."""
+    if n <= 0:
+        return []
+    count = -(-n // most)
+    base, extra = divmod(n, count)
+    return [base] * (count - extra) + [base + 1] * extra
+
+
+def fit(cls: str, items: list[str], caps: tuple[int, int, int, int] = (4, 4, 3, 2)) -> str:
+    """A list whose rows are always full. caps: the most cards a row holds on a wide screen, a laptop,
+    a tablet and a phone. Each card's class says how many share its row at each size (w3 a3 b2 c2);
+    front.css turns that into a width, and front.js recounts when a subject hides some cards."""
+    out = []
+    spans = [[k for k in rows_of(len(items), cap) for _ in range(k)] for cap in caps]
+    for i, item in enumerate(items):
+        names = " ".join(f"{letter}{spans[j][i]}" for j, letter in enumerate("wabc"))
+        out.append(item.replace('<li class="', f'<li class="{names} ', 1))
+    solo = " fit--solo" if len(items) == 1 else ""
+    return f'<ul class="{cls} fit{solo}" role="list" data-fit="{",".join(map(str, caps))}">{"".join(out)}</ul>'
+
+
+def more(rows: list[str], first: int, noun: str, cls: str, caps: tuple[int, int, int, int] = (4, 4, 3, 2)) -> str:
     """The first few rows, then the rest behind one control that says how many it holds."""
     if len(rows) <= first + 3:   # a fold that hides one or two rows costs more than it saves
         first = len(rows)
     head, rest = rows[:first], rows[first:]
-    out = f'<ul class="{cls}" role="list">{"".join(head)}</ul>'
+    out = fit(cls, head, caps) if head else ""
     if rest:
-        out += (f'<details class="more"><summary><span class="more__show">Show the other {len(rest)} {e(noun)}</span>'
-                f'<span class="more__hide">Show fewer</span></summary><ul class="{cls}" role="list">{"".join(rest)}</ul></details>')
+        out += (f'<details class="more"><summary><span class="more__show">Show the {"other " if head else ""}{len(rest)} {e(noun)}</span>'
+                f'<span class="more__hide">Show fewer</span></summary>{fit(cls, rest, caps)}</details>')
     return out
 
 
@@ -119,7 +141,15 @@ def projects(index: dict, model: dict, tile, lead_card) -> str:
     listed = index["browse"]["projects"]
     cards = "".join(lead_card(x).replace('<li class="leads__item"', f'<li class="leads__item"{subjects(work[x["slug"]])}', 1)
                     for x in model["entries"] if x.get("start"))
-    bands, n = [], 0
+    bands, n, small = [], 0, []   # small: neighbouring groups of one or two projects share one row
+
+    def flush():
+        if len(small) == 1:
+            bands.append(small[0][1])
+        elif small:
+            bands.append('<div class="bandrow">' + "".join(html.replace('<section class="band ', f'<section class="band band--n{count} ', 1)
+                                                         for count, html in small) + "</div>")
+        small.clear()
     for band, name in index["topics"].items():
         slugs = [s for s in listed if work[s]["band"] == band]
         info = about.get(band, {})
@@ -143,9 +173,20 @@ def projects(index: dict, model: dict, tile, lead_card) -> str:
             tiles.append(html.replace('<li class="tiles__item"', f'<li class="tiles__item"{subjects(work[slug])}', 1))
         said = f'<p class="band__about">{e(info["about"])}</p>' if info.get("about") else ""
         aside = f'<p class="band__note">{e(info["note"])}</p>' if info.get("note") else ""
-        bands.append(f'<section class="band band--{e(band)}" aria-labelledby="band-{e(band)}" data-group>'
-                     f'<div class="band__head"><h4 class="band__name" id="band-{e(band)}"><span class="band__n">{n}</span> {e(name)}</h4>{said}{aside}</div>'
-                     f'<ul class="tiles" role="list">{"".join(tiles)}</ul></section>')
+        few = len(tiles) <= 2
+        caps = (len(tiles), len(tiles), len(tiles), 2) if few else (5, 4, 3, 2)
+        html = (f'<section class="band band--{e(band)}" aria-labelledby="band-{e(band)}" data-group>'
+                f'<div class="band__head"><h4 class="band__name" id="band-{e(band)}"><span class="band__n">{n}</span> {e(name)}</h4>{said}{aside}</div>'
+                f'{fit("tiles", tiles, caps)}</section>')
+        if few and sum(c for c, _ in small) + len(tiles) <= 4:
+            small.append((len(tiles), html))
+        else:
+            flush()
+            if few:
+                small.append((len(tiles), html))
+            else:
+                bands.append(html)
+    flush()
     # Reading pages left the project list for the library. Their old tile addresses land on the library row.
     body = (f'<div class="starts" id="start" data-group><div class="starts__head"><h3 class="starts__title">{e(intro["start_title"])}</h3>'
             f'<p class="starts__note">{e(intro["start_note"])}</p></div><ul class="leads" role="list">{cards}</ul></div>'
@@ -196,7 +237,7 @@ def library(index: dict, model: dict) -> str:
         rows = [row(k) for k in order if lib[k]["tier"] == tier]
         if rows:
             groups.append(f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">{e(title)}</h3>'
-                          f'<p class="reads__note">{e(lede)}</p></div>{more(rows, FIRST.get(tier, 8), "papers", "books")}</div>')
+                          f'<p class="reads__note">{e(lede)}</p></div>{fit("books", rows)}</div>')
 
     def report(k: str) -> str:
         d = dest[k]
@@ -212,13 +253,21 @@ def library(index: dict, model: dict) -> str:
     if reports:
         groups.append(f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">Study reports</h3>'
                       f'<p class="reads__note">Written results of my own experiments, and the weekly markets issue.</p></div>'
-                      f'<ul class="books" role="list">{"".join(reports)}</ul></div>')
+                      f'{fit("books", reports)}</div>')
     stray = "".join(old.values())
     searchable = sum(1 for k in order if lib[k].get("search"))
     note = (f'{len(order)} papers and essays. In {len(index["browse"]["readers"])} of them you click a sentence and its Lean statement '
             f'or its source opens beside the text.')
     extra = (f'<p class="shelf__tools"><a href="{e(index["home"]["library"])}">Search the statements and Lean names in {searchable} papers</a></p>')
-    return shelf("library", "Library", e(note), stray + "".join(groups), aliases=("reading",), extra=extra)
+    # The two lead papers stand open; every other paper, essay and report is one fold, so the
+    # library's 30-odd rows do not push the maps, videos and code down the page (Will, 13 December 2026).
+    rest = len(order) + len(reports) - sum(1 for k in order if lib[k]["tier"] == "lead")
+    body = groups[0] if leads else ""
+    tail = "".join(groups[1:] if leads else groups)
+    if tail:
+        body += (f'<details class="more more--all"><summary><span class="more__show">Show the other {rest} papers, essays and study reports</span>'
+                 f'<span class="more__hide">Show only the first two</span></summary>{tail}</details>')
+    return shelf("library", "Library", e(note), stray + body, aliases=("reading",), extra=extra)
 
 
 # ---------------------------------------------------------------- maps and tools
@@ -238,11 +287,11 @@ def explore(index: dict) -> str:
                 f'<span class="plate__name">{e(name(dest[k]))}</span><span class="vh">: </span>'
                 f'<span class="plate__line">{e(dest[k]["summary"])}</span></a></li>')
 
-    body = f'<div data-group><ul class="plates plates--lead" role="list">{"".join(plate(k) for k in shown)}</ul></div>'
+    body = f'<div data-group>{fit("plates plates--lead", [plate(k) for k in shown])}</div>'
     if inside:
         body += (f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">Argument maps inside the readers</h3>'
                  f'<p class="reads__note">Each draws one paper’s results and what each one depends on.</p></div>'
-                 f'{more([plate(k) for k in inside], 8, "argument maps", "plates plates--small")}</div>')
+                 f'{more([plate(k) for k in inside], 0, "argument maps", "plates plates--small")}</div>')
     note = f"{len(keys)} maps and tools. Each opens full screen. Pick something on the map and it shows what that thing depends on."
     return shelf("maps", "Maps and tools", e(note), body, aliases=("interfaces",))
 
@@ -277,14 +326,14 @@ def videos(index: dict) -> str:
                 f'<span class="film__title">{e(v["title"])}</span></a>{script}</li>')
 
     short = more([film(k) for k in browse["short"]], FIRST["short"], "short videos", "films")
-    full = more([row(k) for k in browse["long"]], 5, "full videos", "films films--small")
+    full = more([row(k) for k in browse["long"]], 5, "full videos", "films films--small", (5, 4, 3, 2))
     body = (f'<div data-group><h3 class="reads__title vh">Short videos</h3>{short}</div>'
             f'<div class="reads" data-group><div class="reads__head"><h3 class="reads__title">Full videos</h3>'
             f'<p class="reads__note">The same projects at full length, from ten minutes to half an hour.</p></div>{full}</div>')
     if browse["earlier"]:
         body += (f'<details class="more more--quiet" data-group><summary><span class="more__show">Show {len(browse["earlier"])} earlier versions</span>'
                  f'<span class="more__hide">Hide the earlier versions</span></summary>'
-                 f'<ul class="films films--small" role="list">{"".join(row(k) for k in browse["earlier"])}</ul></details>')
+                 f'{fit("films films--small", [row(k) for k in browse["earlier"]], (5, 4, 3, 2))}</details>')
     note = f'{len(browse["short"])} short videos of about two minutes and {len(browse["long"])} full ones. They open on YouTube.'
     return shelf("videos", "Videos", e(note), body)
 
@@ -311,7 +360,7 @@ def code(index: dict) -> str:
         if not rows:
             continue
         if kind == "own":
-            groups.append(f'<div data-group><h3 class="reads__title vh">{e(title)}</h3>{more(rows, FIRST["own"], "repositories", "lines lines--two")}</div>')
+            groups.append(f'<div data-group><h3 class="reads__title vh">{e(title)}</h3>{more(rows, FIRST["own"], "repositories", "lines lines--two", (2, 2, 2, 1))}</div>')
         else:
             groups.append(f'<details class="more more--quiet" data-group><summary><span class="more__show">{e(title)}, {len(rows)}</span>'
                           f'<span class="more__hide">Hide {e(title[0].lower() + title[1:])}</span></summary>'
