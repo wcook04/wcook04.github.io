@@ -168,10 +168,18 @@ def validate_landing(files, view: dict) -> list[str]:
         front = json.loads(files["front.json"])
     except (KeyError, ValueError) as exc:
         return errors + ["front.json: " + str(exc)]
-    tiles = [a.get("href") for a in home.all("a") if a.get("class") == "tile"]
+    tiles = [a.get("href") for a in home.all("a") if a.get("class") == "tile__more"]
     # Reading pages are on the Library shelf, not among the project tiles.
     expected = ["/work/" + entry["slug"] + "/" for entry in front["entries"] if entry.get("section") != "reading"]
     if tiles != expected: errors.append("index.html: the Projects shelf must hold one tile per project, in front.json's order")
+    # A card on the home page opens the thing itself, never another page of this site (Will, 14 December 2026).
+    cards = {"tile", "tile tile--extra", "lead", "book__open", "plate__open", "film__open"}
+    for a in home.all("a"):
+        href = a.get("href") or ""
+        # /library/ is the reading website, a separate site served under this address.
+        inside = not href.startswith(("https://", "/library/")) or "/all.html" in href or "github.io/work/" in href or href.rstrip("/") == "https://wcook04.github.io"
+        if a.get("class") in cards and inside:
+            errors.append("index.html: a card must open its website, video, paper or repository, not a page of this site: " + href)
     for shelf in ("map", "library", "maps", "videos", "code"):
         if shelf not in home.ids: errors.append("index.html: missing shelf: " + shelf)
     for address in expected:

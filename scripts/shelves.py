@@ -9,6 +9,7 @@ continues behind a native <details>, so nothing is unreachable without JavaScrip
 """
 from __future__ import annotations
 
+import re
 from html import escape as e
 
 # (heading, lede) per library tier, in reading order. The tiers are the library's own.
@@ -138,12 +139,41 @@ def sift(index: dict) -> str:
             f'<span class="sift__label">Show</span>{buttons}</div></div>')
 
 
+# ---------------------------------------------------------------- where a card opens
+def kind(href: str) -> str:
+    """What a card opens when it is not one of the websites: said on the card, so the click is no surprise."""
+    if "youtube.com" in href or "youtu.be" in href:
+        return "Video on YouTube"
+    if href.lower().endswith(".pdf"):
+        return "Paper, PDF"
+    if href.startswith("https://github.com/"):
+        return "Code on GitHub"
+    return ""
+
+
+def opens(href: str) -> str:
+    return f'<span class="vh">. </span><span class="tile__to">{e(kind(href))}</span>' if kind(href) else ""
+
+
+def straight(html: str, path: str, item: dict, *, lead: bool = False) -> str:
+    """A card on the home page opens the thing itself (Will, 14 December 2026): the website, or the video, paper or
+    repository where a project has no website. Its page on this site is a second, smaller link under the card."""
+    to = item["primary"]
+    html = html.replace(f'href="/{e(path)}"', f'href="{e(to)}"{off(to)}', 1)
+    if lead:
+        return re.sub(r'<span class="lead__meta">[^<]*</span>', f'<span class="lead__meta">{e(kind(to) or "Website")}</span>', html, count=1)
+    more = (f'<a class="tile__more" href="/{e(path)}" aria-label="Videos, papers and code for {e(item["name"])}">'
+            f'Videos, papers and code</a>')
+    return html.replace("</a></li>", f'{opens(to)}</a>{more}</li>', 1)
+
+
 # ---------------------------------------------------------------- projects
 def projects(index: dict, model: dict, tile, lead_card) -> str:
     intro, work = model["intro"], index["work"]
     about = {b["id"]: b for b in model["bands"]}
     listed = index["browse"]["projects"]
-    cards = "".join(lead_card(x).replace('<li class="leads__item"', f'<li class="leads__item"{subjects(work[x["slug"]])}', 1)
+    cards = "".join(straight(lead_card(x), x["path"], work[x["slug"]], lead=True)
+                    .replace('<li class="leads__item"', f'<li class="leads__item"{subjects(work[x["slug"]])}', 1)
                     for x in model["entries"] if x.get("start"))
     bands, n, small = [], 0, []   # small: neighbouring groups of one or two projects share one row
 
@@ -166,14 +196,14 @@ def projects(index: dict, model: dict, tile, lead_card) -> str:
         for slug in slugs:
             entry = model["by_slug"].get(slug)
             if entry:
-                html = tile(entry, here=False, home=True)
+                html = straight(tile(entry, here=False, home=True), entry["path"], work[slug])
             else:
                 item = work[slug]
                 pic = shot("work-" + slug)
                 pic = f'<span class="tile__pic">{picture(pic, CARD)}</span>' if pic else ""
-                html = (f'<li class="tiles__item"><a class="tile tile--extra" href="{e(item["href"])}" data-entry="{e(slug)}">{pic}'
+                html = (f'<li class="tiles__item"><a class="tile tile--extra" href="{e(item["primary"])}"{off(item["primary"])} data-entry="{e(slug)}">{pic}'
                         f'<span class="tile__name">{e(item["name"])}</span><span class="vh">: </span>'
-                        f'<span class="tile__line">{e(item["line"])}</span></a></li>')
+                        f'<span class="tile__line">{e(item["line"])}</span>{opens(item["primary"])}</a></li>')
             tiles.append(html.replace('<li class="tiles__item"', f'<li class="tiles__item"{subjects(work[slug])}', 1))
         said = f'<p class="band__about">{e(info["about"])}</p>' if info.get("about") else ""
         aside = f'<p class="band__note">{e(info["note"])}</p>' if info.get("note") else ""
@@ -195,7 +225,7 @@ def projects(index: dict, model: dict, tile, lead_card) -> str:
     body = (f'<div class="starts" id="start" data-group><div class="starts__head"><h3 class="starts__title">{e(intro["start_title"])}</h3>'
             f'<p class="starts__note">{e(intro["start_note"])}</p></div><ul class="leads" role="list">{cards}</ul></div>'
             f'<h3 class="map__all" id="all">All {len(listed)}, by group</h3><div class="bands">{"".join(bands)}</div>')
-    note = f'{len(listed)} projects. Each has its own page, with its videos, website, papers and code in order from the quickest look to the most detail.'
+    note = f'{len(listed)} projects. A picture opens the website, or the video, paper or code where there is no website. The link under it lists that project’s videos, papers and code.'
     return shelf("map", "Projects", e(note), body, aliases=("projects", "explore", "films"))
 
 

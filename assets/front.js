@@ -83,7 +83,7 @@
   function ahead(tile) {
     /* Fetch the project page while the visitor is deciding, so the picture has somewhere to travel to at once. */
     var href = tile.getAttribute("href");
-    if (fetched[href] || saving) return;
+    if (fetched[href] || saving || href.charAt(0) !== "/") return;
     fetched[href] = true;
     var link = document.createElement("link");
     link.rel = "prefetch";

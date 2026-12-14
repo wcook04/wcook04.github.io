@@ -239,3 +239,11 @@ The earlier home page used `#p-<id>` anchors and `#p=<id>`, `#d=<group>`,
 the home page (on the matching tile), and the script forwards the other forms,
 including `#h-<id>`, `#t-<term>`, `#terms` and `#more`, which now live on
 `all.html`.
+
+## A card opens the thing itself
+
+Will, 14 December 2026, after a Weekly Markets card opened a list on `all.html`: a card on the home page never
+leads to another page of this site. A project card opens `primary` from `portfolio.json`: the website, or the
+video, paper or repository where the project has no website, and then the card says which ("Code on GitHub").
+The project's page on this site is the smaller link under the card, "Videos, papers and code".
+`scripts/check_hub_site.py` and the tests reject a card whose address is on this site.

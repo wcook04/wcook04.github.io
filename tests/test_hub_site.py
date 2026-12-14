@@ -338,7 +338,12 @@ class HubTests(unittest.TestCase):
         # and no picture depends on YouTube (posters, plates and loops are this repository's own files).
         page = self.files["index.html"].decode()
         parsed = CHECK.Page(page)
-        tiles = [a.get("href") for a in parsed.all("a") if a.get("class") == "tile"]
+        tiles = [a.get("href") for a in parsed.all("a") if a.get("class") == "tile__more"]
+        # A card opens the thing itself: no card on the home page leads to another page of this site.
+        cards = {"tile", "tile tile--extra", "lead", "book__open", "plate__open", "film__open"}
+        opened = [a.get("href") for a in parsed.all("a") if a.get("class") in cards]
+        self.assertGreaterEqual(len(opened), 40)
+        self.assertEqual([h for h in opened if not h.startswith(("https://", "/library/")) or "/all.html" in h or "github.io/work/" in h], [])
         entries = json.loads(self.files["front.json"])["entries"]
         # Reading pages are rows on the Library shelf; every other entry is a project tile.
         self.assertEqual(len(tiles), sum(entry.get("section") != "reading" for entry in entries))
@@ -346,7 +351,7 @@ class HubTests(unittest.TestCase):
         # One page, five shelves: every row of browse.json can be opened from the home page.
         browse = json.loads(self.files["browse.json"])
         hrefs = {a.get("href") for a in parsed.all("a")}
-        missing = [row["key"] for row in browse["items"] if row["href"] not in hrefs]
+        missing = [row["key"] for row in browse["items"] if row["href"] not in hrefs and row.get("action_href") not in hrefs]
         self.assertEqual(missing, [])
         for shelf in ("map", "library", "maps", "videos", "code"):
             self.assertIn(shelf, parsed.ids)
@@ -362,7 +367,8 @@ class HubTests(unittest.TestCase):
         home = CHECK.Page(self.files["index.html"].decode())
         # The home page leads with the three projects the introduction uses, then lists every project by group.
         leads = [a.get("href") for a in home.all("a") if a.get("class") == "lead"]
-        self.assertEqual(leads, ["/work/" + e["slug"] + "/" for e in front["entries"] if e.get("start")])
+        work = json.loads(self.files["portfolio.json"])["work"]
+        self.assertEqual(leads, [work[e["slug"]]["primary"] for e in front["entries"] if e.get("start")])
         self.assertEqual(len(leads), 3)
         for band in front["bands"]:
             self.assertIn("band-" + band["id"], home.ids)
