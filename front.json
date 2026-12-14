@@ -24,6 +24,16 @@
     "start_title": "Three places to start",
     "start_note": "These three are my examples in the introduction, one each from maths, code and working with AI coding assistants.",
     "all_title": "All {count}, by group",
+    "library_open": ["frontier-essay-reader"],
+    "newest": {
+      "title": "New",
+      "note": "Three websites from December: medical trials, two essays on frontier AI, and a weekly markets brief.",
+      "items": [
+        {"work": "living-evidence", "picture": "work-living-evidence"},
+        {"library": "frontier-essay-reader", "picture": "lib-frontier-essay-reader", "line": "Dario Amodei’s and OpenAI’s essays on pacing frontier AI, with sourced notes beside every sentence."},
+        {"work": "weekly-markets", "picture": "link-weekly-markets"}
+      ]
+    },
     "card_alt": "Will Cook: I use AI to make AI-written maths and code easier to understand. A frame from the introduction video."
   },
   "kinds": {"short": "Short video", "long": "Full video", "site": "Website", "paper": "Paper", "proof": "Lean proof", "code": "Code", "study": "Study", "issue": "Issue"},
@@ -52,7 +62,8 @@
     {"project": "faithformbench", "stop": "site", "label": "FaithformBench Reader"},
     {"project": "safety-core", "stop": "site", "label": "Safety Core"},
     {"project": "code-ontology-bridge", "stop": "site", "label": "Code Ontology Bridge"},
-    {"project": "frontier-essay-reader", "stop": "site", "label": "Frontier Essay Reader"}
+    {"project": "frontier-essay-reader", "stop": "site", "label": "Frontier Essay Reader"},
+    {"project": "living-evidence", "stop": "site", "label": "Living Evidence", "line": "Search a condition or a medicine and read what its clinical trials found, with the trial behind each sentence."}
   ],
   "bands": [
     {"id": "maths", "n": 1, "name": "Maths", "about": "Research on Erdős problems and readers for papers and proofs in Lean, from the PCP theorem and fluid blow-up to VP versus VNP and the Riemann Hypothesis.", "note": "Lean is a program that checks mathematical proofs."},
@@ -102,7 +113,8 @@
       "link:stale-descriptions-results": "Inspect the caller and the sentences flagged after the function it describes changes.",
       "site:zenith": "Compare bug detection on new programs before and after the model saw its earlier mistakes.",
       "link:zenith-site": "Review the earlier testing runs and the changes between studies.",
-      "link:weekly-markets": "Open the dated issue and trace a company comparison back to its reported figures."
+      "link:weekly-markets": "Open the dated issue and trace a company comparison back to its reported figures.",
+      "link:living-evidence": "Look up a condition or a medicine and read what its clinical trials found, with the trial behind each sentence."
     }
   },
   "map_aliases": {"link:lean-exposition-argument-map": "qaoa-sk"},
@@ -112,8 +124,36 @@
     "site:lean-exposition": "qaoa-sk",
     "link:pcp-theorem-exposition": "pcp"
   },
-  "additional_bands": [{"id": "finance", "name": "Finance"}, {"id": "models", "name": "Model experiments"}],
+  "additional_bands": [{"id": "medicine", "name": "Medicine"}, {"id": "finance", "name": "Finance"}, {"id": "models", "name": "Model experiments"}],
   "additional": [
+    {
+      "slug": "living-evidence",
+      "work_type": "reader",
+      "subjects": ["medicine"],
+      "overview": "A reader for medical evidence: what clinical trials found for each condition, in plain words, with the trial behind each sentence.",
+      "first": {"step": "site", "action": "Search a condition or a medicine, then select a sentence of the answer to see the trial behind it."},
+      "name": "Living Evidence",
+      "band": "medicine",
+      "line": "What clinical trials have found, condition by condition, in plain words.",
+      "claim": "Each answer is written in plain words, and every sentence links to the trial results it rests on.",
+      "limit": "No doctor has reviewed the answers. It is not medical advice.",
+      "stops": [
+        {
+          "kind": "site",
+          "res": "link:living-evidence",
+          "label": "Open the reader",
+          "surface": "tool",
+          "plate": "living-evidence",
+          "id": "site"
+        },
+        {
+          "kind": "code",
+          "res": "repo:living-evidence",
+          "label": "Published files",
+          "id": "code"
+        }
+      ]
+    },
     {
       "slug": "weekly-markets",
       "work_type": "publication",

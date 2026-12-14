@@ -146,5 +146,16 @@
         "wait": 500
       }
     ]
+  },
+  "work-living-evidence": {
+    "url": "https://wcook04.github.io/living-evidence/#/q/gbm",
+    "width": 960,
+    "height": 540,
+    "settle": 3000,
+    "steps": [
+      {
+        "wait": 800
+      }
+    ]
   }
 }

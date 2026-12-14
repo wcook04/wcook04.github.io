@@ -22,6 +22,12 @@ fails if any row of `browse.json` cannot be opened from the home page.
 | Videos | `/#videos` | Short videos with their full video, transcript and project; full videos; earlier versions | Posters with the running time on them |
 | Code | `/#code` | Repositories: mine, contributions to other people's projects, earlier work | The repository's name beside its project's picture |
 
+Above the shelves, straight under the five shelf links, is one row on the raised ground: **New**, the newest
+websites as three large cards (Will, 14 December 2026: Living Evidence on the home page, and the Frontier Essay
+Reader and Weekly Markets "higher up"). `front.json` `intro.newest` names each card by its index row (`work` or
+`library`) and its picture; the card opens the website itself. Replace the three when newer websites go out. A
+reader named in `intro.library_open` also stands open beside the Library's lead papers instead of in the fold.
+
 Rules the shelves follow:
 
 - **The header is the same on every page and on every sister site.** The first thing in
@@ -57,7 +63,8 @@ Rules the shelves follow:
   space"). `shelves.py fit()` gives each card the number of cards on its row at each
   screen size, so five cards are two then three, never four and a stray one;
   `front.css` turns that into widths and `front.js` recounts when a subject hides
-  cards. Neighbouring groups of one or two cards share one row. A list of one card puts
+  cards. Neighbouring groups of one or two cards share one row, up to five cards, and line up: every head in the row is
+  as tall as the tallest and every name is one size. A list of one card puts
   its picture on the left half and its words beside it.
 - **The library does not crowd the other shelves.** Its two lead papers stand open; the
   other papers, essays and study reports are one fold, and the argument maps inside

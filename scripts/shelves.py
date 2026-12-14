@@ -29,6 +29,10 @@ REPOSITORY_KINDS = (
 FIRST = {"short": 8, "long": 6, "own": 8, "research": 6}
 
 
+def count_word(n: int) -> str:
+    return ("none", "one", "two", "three", "four", "five", "six")[n] if n < 7 else str(n)
+
+
 def clock(seconds: int | None) -> str:
     return f"{seconds // 60}:{seconds % 60:02d}" if seconds else ""
 
@@ -139,6 +143,36 @@ def sift(index: dict) -> str:
             f'<span class="sift__label">Show</span>{buttons}</div></div>')
 
 
+# ---------------------------------------------------------------- the newest work
+def newest(index: dict, model: dict) -> str:
+    """The newest websites, large, straight under the shelf links (Will, 14 December 2026: "have [them] higher up").
+    front.json intro.newest names each by its index row; a row may override the name and the line."""
+    spec = model["intro"].get("newest")
+    if not spec:
+        return ""
+    labels = index["vocabulary"]["subjects"]
+    cards = []
+    for item in spec["items"]:
+        if "work" in item:
+            row = index["work"][item["work"]]
+            name, line, href, subs = row["name"], row["line"], row["primary"], row["subjects"]
+        else:
+            row = index["library"][item["library"]]
+            name, line, href, subs = row["title"], row.get("sentence", ""), row["href"], row["subjects"]
+        name, line = item.get("name", name), item.get("line", line)
+        pic = shot(item["picture"])
+        about = " and ".join(labels[s] for s in subs)
+        cards.append(f'<li class="leads__item new__item" data-s="{e(" ".join(subs))}"><a class="lead lead--new" href="{e(href)}"{off(href)}>'
+                     f'<span class="tile__pic lead__pic">{picture(pic, "(min-width: 861px) 31vw, 92vw")}</span>'
+                     f'<span class="lead__band">{e(about)}</span><span class="vh">: </span>'
+                     f'<span class="lead__name">{e(name)}</span><span class="vh">: </span>'
+                     f'<span class="lead__line">{e(line)}</span><span class="lead__meta">Website</span></a></li>')
+    return (f'<section class="new" id="new" aria-labelledby="new-title" data-group><div class="wrap">'
+            f'<div class="starts__head"><h2 class="new__title" id="new-title">{e(spec["title"])}</h2>'
+            f'<p class="starts__note">{e(spec["note"])}</p></div>'
+            f'<ul class="leads" role="list">{"".join(cards)}</ul></div></section>')
+
+
 # ---------------------------------------------------------------- where a card opens
 def kind(href: str) -> str:
     """What a card opens when it is not one of the websites: said on the card, so the click is no surprise."""
@@ -212,7 +246,7 @@ def projects(index: dict, model: dict, tile, lead_card) -> str:
         html = (f'<section class="band band--{e(band)}" aria-labelledby="band-{e(band)}" data-group>'
                 f'<div class="band__head"><h4 class="band__name" id="band-{e(band)}"><span class="band__n">{n}</span> {e(name)}</h4>{said}{aside}</div>'
                 f'{fit("tiles", tiles, caps)}</section>')
-        if few and sum(c for c, _ in small) + len(tiles) <= 4:
+        if few and sum(c for c, _ in small) + len(tiles) <= 5:   # five small cards still read on one row
             small.append((len(tiles), html))
         else:
             flush()
@@ -265,8 +299,12 @@ def library(index: dict, model: dict) -> str:
     def row(k: str, lead: bool = False) -> str:
         return book(k, lib[k], pic=shot("lib-" + k) or readers.get(k), material=materials.get(lib[k]["material"], ""), lead=lead, aliases=old.pop(k, ""))
 
-    leads = "".join(row(k, True) for k in order if lib[k]["tier"] == "lead")
-    groups = [f'<div class="reads reads--lead" data-group><ul class="books books--lead" role="list">{leads}</ul></div>'] if leads else []
+    # The lead papers stand open, with any reader front.json asks to keep beside them (Will, 14 December 2026:
+    # the Frontier Essay Reader "higher up"). A reader kept open is not repeated in its own group.
+    kept = [k for k in model["intro"].get("library_open", []) if k in lib]
+    opened = [k for k in order if lib[k]["tier"] == "lead"] + kept
+    leads = "".join(row(k, True) for k in opened)
+    groups = [f'<div class="reads reads--lead" data-group><ul class="books books--lead books--n{len(opened)}" role="list">{leads}</ul></div>'] if leads else []
     small = []   # neighbouring groups of one or two papers share one row, as small project groups do
 
     def flush():
@@ -278,7 +316,7 @@ def library(index: dict, model: dict) -> str:
         small.clear()
 
     for tier, title, lede in LIBRARY_TIERS:
-        rows = [row(k) for k in order if lib[k]["tier"] == tier]
+        rows = [row(k) for k in order if lib[k]["tier"] == tier and k not in kept]
         if not rows:
             continue
         few = len(rows) <= 2
@@ -316,12 +354,12 @@ def library(index: dict, model: dict) -> str:
     extra = (f'<p class="shelf__tools"><a href="{e(index["home"]["library"])}">Search the statements and Lean names in {searchable} papers</a></p>')
     # The two lead papers stand open; every other paper, essay and report is one fold, so the
     # library's 30-odd rows do not push the maps, videos and code down the page (Will, 13 December 2026).
-    rest = len(order) + len(reports) - sum(1 for k in order if lib[k]["tier"] == "lead")
+    rest = len(order) + len(reports) - len(opened)
     body = groups[0] if leads else ""
     tail = "".join(groups[1:] if leads else groups)
     if tail:
         body += (f'<details class="more more--all"><summary><span class="more__show">Show the other {rest} papers, essays and study reports</span>'
-                 f'<span class="more__hide">Show only the first two</span></summary>{tail}</details>')
+                 f'<span class="more__hide">Show only the first {count_word(len(opened))}</span></summary>{tail}</details>')
     return shelf("library", "Library", e(note), stray + body, aliases=("reading",), extra=extra)
 
 
@@ -428,4 +466,4 @@ def code(index: dict) -> str:
 def render(index: dict, model: dict, tile, lead_card, root=None) -> str:
     global SHOTS
     SHOTS = root / "assets" / "front" / "shelf" if root is not None else None
-    return "".join((projects(index, model, tile, lead_card), library(index, model), explore(index), videos(index), code(index)))
+    return "".join((newest(index, model), projects(index, model, tile, lead_card), library(index, model), explore(index), videos(index), code(index)))

@@ -370,6 +370,12 @@ class HubTests(unittest.TestCase):
         work = json.loads(self.files["portfolio.json"])["work"]
         self.assertEqual(leads, [work[e["slug"]]["primary"] for e in front["entries"] if e.get("start")])
         self.assertEqual(len(leads), 3)
+        # Over the projects, the newest websites named in front.json, each opening the website itself.
+        new = [a.get("href") for a in home.all("a") if a.get("class") == "lead lead--new"]
+        library = json.loads(self.files["portfolio.json"])["library"]
+        named = [work[i["work"]]["primary"] if "work" in i else library[i["library"]]["href"] for i in front["intro"]["newest"]["items"]]
+        self.assertEqual(new, named)
+        self.assertIn("new", home.ids)
         for band in front["bands"]:
             self.assertIn("band-" + band["id"], home.ids)
         for index, entry in enumerate(front["entries"]):

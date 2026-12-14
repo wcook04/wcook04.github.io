@@ -1,6 +1,6 @@
 {
   "schema": "will-cook-portfolio/1",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "home": {
     "library": "/library/",
     "cv": "/assets/william-cook-cv.pdf",
@@ -21,6 +21,7 @@
     "code": "Code",
     "assistants": "AI coding assistants at work",
     "videos": "How I make these videos",
+    "medicine": "Medicine",
     "finance": "Finance",
     "models": "Model experiments"
   },
@@ -45,6 +46,7 @@
       "agent-trace",
       "zenith",
       "narration-ir",
+      "living-evidence",
       "weekly-markets",
       "marketfill-audit",
       "month-swap-study"
@@ -149,7 +151,8 @@
     ],
     "tools": [
       "link:riemann-hypothesis-zeta-certificates",
-      "site:code-ontology-bridge"
+      "site:code-ontology-bridge",
+      "link:living-evidence"
     ],
     "collections": [
       "site:proof-reader"
@@ -186,6 +189,7 @@
       "repo:agent-trace-mechanism",
       "repo:plectis-zenith",
       "repo:narration-ir",
+      "repo:living-evidence",
       "repo:weekly-markets",
       "repo:marketfill-audit",
       "repo:month-swap-study",
@@ -4311,6 +4315,71 @@
         "long",
         "repository",
         "transcript"
+      ]
+    },
+    "living-evidence": {
+      "name": "Living Evidence",
+      "band": "medicine",
+      "line": "What clinical trials have found, condition by condition, in plain words.",
+      "claim": "Each answer is written in plain words, and every sentence links to the trial results it rests on.",
+      "limit": "No doctor has reviewed the answers. It is not medical advice.",
+      "work_type": "reader",
+      "subjects": [
+        "medicine"
+      ],
+      "overview": "A reader for medical evidence: what clinical trials found for each condition, in plain words, with the trial behind each sentence.",
+      "first": {
+        "step": "site",
+        "action": "Search a condition or a medicine, then select a sentence of the answer to see the trial behind it.",
+        "href": "https://wcook04.github.io/living-evidence/",
+        "route": "/all.html#project-living-evidence"
+      },
+      "section": "projects",
+      "href": "/all.html#project-living-evidence",
+      "library_ids": [],
+      "steps": [
+        {
+          "id": "site",
+          "kind": "tool",
+          "label": "Open the reader",
+          "detail": "",
+          "destination": "link:living-evidence",
+          "route": "/all.html#project-living-evidence",
+          "more": [],
+          "picture": {
+            "src": "assets/front/plates/living-evidence-640.webp",
+            "set": [
+              [
+                640,
+                "assets/front/plates/living-evidence-640.webp"
+              ],
+              [
+                1280,
+                "assets/front/plates/living-evidence-1280.webp"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "code",
+          "kind": "repository",
+          "label": "Published files",
+          "detail": "",
+          "destination": "repo:living-evidence",
+          "route": "/all.html#project-living-evidence",
+          "more": []
+        }
+      ],
+      "run_guide": null,
+      "primary": "https://wcook04.github.io/living-evidence/",
+      "maps": [],
+      "videos": [],
+      "repositories": [
+        "repo:living-evidence"
+      ],
+      "formats": [
+        "tool",
+        "repository"
       ]
     },
     "weekly-markets": {
@@ -9847,6 +9916,46 @@
         "communication"
       ]
     },
+    "link:living-evidence": {
+      "href": "https://wcook04.github.io/living-evidence/",
+      "label": "Living Evidence",
+      "kind": "tool",
+      "resource": "link:living-evidence",
+      "projects": [
+        "living-evidence"
+      ],
+      "summary": "Look up a condition or a medicine and read what its clinical trials found, with the trial behind each sentence.",
+      "picture": {
+        "src": "assets/front/plates/living-evidence-640.webp",
+        "set": [
+          [
+            640,
+            "assets/front/plates/living-evidence-640.webp"
+          ],
+          [
+            1280,
+            "assets/front/plates/living-evidence-1280.webp"
+          ]
+        ]
+      },
+      "subjects": [
+        "medicine"
+      ]
+    },
+    "repo:living-evidence": {
+      "href": "https://github.com/wcook04/living-evidence",
+      "label": "wcook04/living-evidence",
+      "kind": "repository",
+      "resource": "repo:living-evidence",
+      "projects": [
+        "living-evidence"
+      ],
+      "repository_kind": "own",
+      "summary": "The published website for Living Evidence.",
+      "subjects": [
+        "medicine"
+      ]
+    },
     "link:weekly-markets": {
       "href": "https://wcook04.github.io/weekly-markets/",
       "label": "Open the issue",
@@ -10294,6 +10403,7 @@
       "coding": "Software development",
       "models": "Model behaviour",
       "ai-policy": "AI policy",
+      "medicine": "Medicine",
       "finance": "Finance",
       "communication": "Explanation and video",
       "overview": "Across the portfolio"

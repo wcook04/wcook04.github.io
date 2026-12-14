@@ -390,6 +390,14 @@
   },
   {
    "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Aliving-evidence",
+   "name": "living-evidence",
+   "url": "https://github.com/wcook04/living-evidence",
+   "codeRepository": "https://github.com/wcook04/living-evidence",
+   "description": "The published website for Living Evidence."
+  },
+  {
+   "@type": "SoftwareSourceCode",
    "@id": "https://wcook04.github.io/#resource-repo%3Amarketfill-audit",
    "name": "marketfill-audit",
    "url": "https://github.com/wcook04/marketfill-audit",
@@ -790,19 +798,26 @@
      "@type": "ListItem",
      "position": 54,
      "item": {
-      "@id": "https://wcook04.github.io/#resource-repo%3Amarketfill-audit"
+      "@id": "https://wcook04.github.io/#resource-repo%3Aliving-evidence"
      }
     },
     {
      "@type": "ListItem",
      "position": 55,
      "item": {
-      "@id": "https://wcook04.github.io/#resource-paper%3Amonth-swaps"
+      "@id": "https://wcook04.github.io/#resource-repo%3Amarketfill-audit"
      }
     },
     {
      "@type": "ListItem",
      "position": 56,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Amonth-swaps"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 57,
      "item": {
       "@id": "https://wcook04.github.io/#resource-repo%3Amonth-swap-study"
      }

@@ -1,7 +1,7 @@
 {
   "schema": "will_cook_catalogue_graph_v2",
   "source_schema": "will_cook_site_family_v3",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "about": "Generated from sites.json and glossary.json; not an authoring source.",
   "node_types": [
     "area",
@@ -4823,6 +4823,53 @@
       "publicly_available": true
     },
     {
+      "id": "link:living-evidence",
+      "slug": "living-evidence",
+      "type": "link",
+      "title": "Living Evidence",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/living-evidence/",
+          "published_on": "2026-12-13"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/living-evidence/",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:living-evidence",
+      "slug": "living-evidence",
+      "type": "repository",
+      "title": "living-evidence",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/living-evidence"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "description": "The published website for Living Evidence.",
+      "repository_kind": "own",
+      "url": "https://github.com/wcook04/living-evidence",
+      "publicly_available": true
+    },
+    {
       "id": "repo:marketfill-audit",
       "slug": "marketfill-audit",
       "type": "repository",
@@ -8370,6 +8417,18 @@
     {
       "id": "rel:423504a563b5b9a3",
       "from": "repo:weekly-markets",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:8d8fa1ee2b6212e5",
+      "from": "link:living-evidence",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:6c294740da064470",
+      "from": "repo:living-evidence",
       "to": "home",
       "type": "listed_in"
     },

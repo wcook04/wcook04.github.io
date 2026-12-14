@@ -24,6 +24,12 @@ proof and the code on the right, so a visitor chooses how deep to go.
 Several projects use **Lean**, a language for writing mathematical statements
 and proofs that a computer can check.
 
+- **[Living Evidence](https://wcook04.github.io/living-evidence/)**.
+  Look up a condition or a medicine and read what its clinical trials found,
+  in plain words, with the trial behind each sentence. No doctor has reviewed
+  the answers.
+  Code: [living-evidence](https://github.com/wcook04/living-evidence).
+
 - **[Plectis Mathematics](https://wcook04.github.io/practical-formal-verification/map/)**.
   Research on eight mathematical questions known as Erdős problems. Read the
   papers, proofs checked in Lean, records of unsuccessful approaches and

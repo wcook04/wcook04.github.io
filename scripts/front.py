@@ -177,17 +177,20 @@ def resolve(front: dict, book: Book) -> dict:
         intro[key] = {**intro[key], **book.place(intro[key]["res"])}
     intro["poster"] = book.poster(intro["idle"]["loop"])
     by_slug = {entry["slug"]: entry for entry in entries}
+    additional = []
+    for item in front["additional"]:
+        stops = [{**stop, **book.place(stop["res"]), "detail": "", "more": [],
+                  "picture": book.plate(stop.get("plate"), stop.get("fallback"))} for stop in item["stops"]]
+        additional.append({**item, "stops": stops, "path": f"all.html#project-{item['slug']}"})
+    # A project with no page of its own (front.json "additional") can still be a featured interface.
+    findable = {**{item["slug"]: item for item in additional}, **by_slug}
     interfaces = []
     for item in front["interfaces"]:
-        project = by_slug[item["project"]]
+        project = findable[item["project"]]
         stop = next(stop for stop in project["stops"] if stop["id"] == item["stop"])
         if stop["kind"] != "site" or (item.get("line") and not stop["picture"]):
             raise ValueError(f'{item["label"]}: expected a website with a real screenshot for a featured interface')
         interfaces.append({**item, "href": stop["href"], "picture": stop["picture"]})
-    additional = []
-    for item in front["additional"]:
-        stops = [{**stop, **book.place(stop["res"]), "detail": "", "more": []} for stop in item["stops"]]
-        additional.append({**item, "stops": stops, "path": f"all.html#project-{item['slug']}"})
     return {"intro": intro, "bands": front["bands"], "entries": entries, "by_slug": by_slug,
             "additional": additional,
             "interfaces": interfaces, "videos": front["videos"], "terms": front.get("terms", {}),

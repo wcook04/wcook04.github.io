@@ -8,7 +8,7 @@ import front
 SUBJECTS = {
     "maths": "Mathematics", "physics": "Physics", "computing": "Computer science",
     "verification": "Proofs and checks", "coding": "Software development",
-    "models": "Model behaviour", "ai-policy": "AI policy", "finance": "Finance",
+    "models": "Model behaviour", "ai-policy": "AI policy", "medicine": "Medicine", "finance": "Finance",
     "communication": "Explanation and video", "overview": "Across the portfolio",
 }
 WORK_TYPES = {

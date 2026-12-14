@@ -269,6 +269,15 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .tile--plain[aria-current] { padding-left: 12px; border-left: 2px solid var(--paper); }
 .tile--plain .tile__here { position: static; display: inline-block; margin-top: 6px; border-radius: 3px; }
 
+/* ------------------------------------------------------------ the newest websites (shelves.newest) */
+/* Straight under the shelf links, on the raised ground, so the newest work is the first thing past the stage. */
+.new { background: var(--raise); border-block: 1px solid var(--line); padding-block: 26px 38px; margin-bottom: 8px; }
+.new .starts__head { margin-bottom: 18px; }
+.new__title { font: 700 clamp(30px, 2.6vw, 42px)/1 var(--display); }
+.new .starts__note { font-size: clamp(15px, 1.15vw, 17px); }
+.new .lead__band { color: var(--steel); }
+.new .tile__pic { background: var(--ground); }
+
 /* ------------------------------------------------------------ the home page's shelves (scripts/shelves.py) */
 /* Five doors under the stage: what the page holds, each a jump to its shelf. */
 
@@ -411,6 +420,13 @@ ul.lines.fit { row-gap: 0; }
   .fit--solo .book__title { font-size: clamp(28px, 2.4vw, 40px); }
   .fit--solo .tile__line, .fit--solo .plate__line { font-size: 18px; align-self: start; display: block; }
 }
+/* The project shelf sets its cards as blocks; a lone project card still takes the half-and-half layout above. */
+@media (min-width: 861px) {
+  .shelf--map .fit--solo > li > a.tile { display: grid; }
+  .shelf--map .fit--solo > li > a.tile > .tile__pic { margin-bottom: 0; }
+  .shelf--map .bandrow .fit--solo > li > a.tile { display: block; }
+  .shelf--map .bandrow .fit--solo > li > a.tile > .tile__pic { margin-bottom: 12px; }
+}
 /* A lone paper: its picture on the left half; title, authors and links stand together beside it. */
 @media (min-width: 861px) {
   .fit--solo > li.book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; gap: 6px var(--gap); }
@@ -437,6 +453,13 @@ ul.lines.fit { row-gap: 0; }
 .bandrow .fit--solo > li > a > :first-child { margin-bottom: 12px; }
 .bandrow .fit--solo .tile__name { font-size: clamp(22px, 1.8vw, 28px); }
 .bandrow .fit--solo .tile__line { font-size: 15px; }
+/* Groups sharing a row line up: every head is the height of the tallest, and every card's name is one size. */
+@media (min-width: 861px) {
+  .shelf--map .bandrow > .band { align-content: start; }
+  .shelf--map .bandrow .band__head { min-height: calc(26px * 1.1 + 2 * 15px * 1.42 + 6px); align-content: flex-start; }
+  .shelf--map .bandrow .tile__name { font-size: clamp(22px, 1.8vw, 28px); }
+  .shelf--map .bandrow .tile__line { font-size: 15px; }
+}
 @media (max-width: 860px) { .bandrow { display: block; border-top: 0; } .bandrow > .band { border-top: 1px solid var(--line); } }
 
 /* Every row on a shelf is a picture of the real thing with its name under it. */
@@ -465,6 +488,8 @@ ul.lines.fit { row-gap: 0; }
 .book__acts a { color: var(--steel); font-size: 14.5px; display: inline-flex; align-items: center; min-height: 28px; }
 .book__acts a:hover { color: var(--ink); }
 .books--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); padding-top: 0; }
+.books--lead.books--n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .books--lead.books--n3 { grid-template-columns: minmax(0, 1fr); } }
 .book--lead { gap: 6px; }
 .book__pic { display: block; position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: var(--raise); outline: 1px solid var(--line); outline-offset: -1px; margin-bottom: 12px; }
 .book__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }

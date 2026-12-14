@@ -304,6 +304,14 @@ Read Dario Amodei’s “We Must Pace the Frontier, Part 2” and OpenAI’s “
 
 I used AI to draft the explanations and notes. They give my reading of the essays.
 
+**[Living Evidence](https://wcook04.github.io/all.html#project-living-evidence)** · Medicine
+
+A reader for medical evidence: what clinical trials found for each condition, in plain words, with the trial behind each sentence. [Search a condition or a medicine, then select a sentence of the answer to see the trial behind it.](https://wcook04.github.io/living-evidence/)
+
+Each answer is written in plain words, and every sentence links to the trial results it rests on.
+
+No doctor has reviewed the answers. It is not medical advice.
+
 ### Interactive map
 
 **[Maths Map](https://wcook04.github.io/work/maths-map/)** · Mathematics / Proofs and checks
@@ -468,10 +476,11 @@ The public edition covers a dated reporting period. The figures belong to that i
 - [Frontier Essay Reader · Reasoning map](https://wcook04.github.io/frontier-essay-reader/#/map?r=company-pauses) — Compare which activities each essay proposes pausing and inspect the passages behind those claims.
 - [Which sums of 1/(2ⁿ − 1) are irrational?](https://wcook04.github.io/library/erdos-257/map/) — Find the condition on the exponents and compare it with the unrestricted question.
 
-## Online tools (2)
+## Online tools (3)
 
 - [Zeta Certificate Explorer](https://wcook04.github.io/zeta-certificate-explorer/) — Find one of 10,156 verified zero intervals and download its exact endpoints.
 - [Code Ontology Bridge](https://wcook04.github.io/code-ontology-bridge/) — Trace a Python call through the extracted database and compare answers with and without that database.
+- [Living Evidence](https://wcook04.github.io/living-evidence/) — Look up a condition or a medicine and read what its clinical trials found, with the trial behind each sentence.
 
 ## Collections (1)
 
@@ -488,7 +497,7 @@ The public edition covers a dated reporting period. The figures belong to that i
 
 - [Open the issue](https://wcook04.github.io/weekly-markets/) — Open the dated issue and trace a company comparison back to its reported figures.
 
-## Repositories (37)
+## Repositories (38)
 
 - [wcook04/lean-exposition](https://github.com/wcook04/lean-exposition) · own — The three papers, the Lean they link to at a fixed version, and the source of the reading website.
 - [wcook04/plectis-erdos](https://github.com/wcook04/plectis-erdos) · own — Papers, Lean proofs, experiments and open questions from the research on eight Erdős problems, and papers on how the research was done.
@@ -512,6 +521,7 @@ The public edition covers a dated reporting period. The figures belong to that i
 - [wcook04/agent-trace-mechanism](https://github.com/wcook04/agent-trace-mechanism) · own — The session viewer and the optional MCP server for Codex and Claude Code logs. Install it with pip and run agent-trace-app.
 - [wcook04/plectis-zenith](https://github.com/wcook04/plectis-zenith) · own — Code, data and paper for the experiments on showing an AI tester the bugs it missed, and the code-repair studies.
 - [wcook04/narration-ir](https://github.com/wcook04/narration-ir) · own — The portable skill, references, worked example and optional Python tools for validation and scene briefs.
+- [wcook04/living-evidence](https://github.com/wcook04/living-evidence) · own — The published website for Living Evidence.
 - [wcook04/weekly-markets](https://github.com/wcook04/weekly-markets) · own — Published issue and interactive charts.
 - [wcook04/marketfill-audit](https://github.com/wcook04/marketfill-audit) · own — Compare exchange timestamps with recorder arrival times.
 - [wcook04/month-swap-study](https://github.com/wcook04/month-swap-study) · own — Weekday edits, chart lookups and reproducible model runs.
