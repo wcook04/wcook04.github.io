@@ -43,6 +43,7 @@ REQUIRED = {
 }
 PRODUCTION_REQUIRED = {".github/workflows/public-site.yml", ".gitignore"}
 ALLOWED = REQUIRED | PRODUCTION_REQUIRED | {
+    "broadcom/index.html",  # Standalone interactive example, independent of the weekly issue build.
     "assets/hub.js", "assets/theme-init.js", "assets/family/family.css",
     "assets/favicon-32.png", "assets/apple-touch-icon.png", "scripts/capture_cards.py",
     "scripts/check_explorer_model.js", "scripts/build_portable.py", "tests/__init__.py", "requirements.txt",
