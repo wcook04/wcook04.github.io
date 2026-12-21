@@ -24,6 +24,12 @@ proof and the code on the right, so a visitor chooses how deep to go.
 Several projects use **Lean**, a language for writing mathematical statements
 and proofs that a computer can check.
 
+- **[What Pairwise Accuracy Misses in a Language Model Intervention](https://wcook04.github.io/all.html#project-pairwise-accuracy)**.
+  Qwen3-4B changes its first choice from Titanic to Toy Story. Both times it ranks
+  Toy Story above Finding Nemo. The [paper](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf)
+  compares the two ways of scoring answers in two language models.
+  [Code and data](https://github.com/wcook04/pairwise-accuracy).
+
 - **[Living Evidence](https://wcook04.github.io/living-evidence/)**.
   Look up a condition or a medicine and read what its clinical trials found,
   in plain words, with the trial behind each sentence. No doctor has reviewed

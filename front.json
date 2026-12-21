@@ -27,8 +27,9 @@
     "library_open": ["frontier-essay-reader"],
     "newest": {
       "title": "New",
-      "note": "Three websites from December: medical trials, two essays on frontier AI, and a weekly markets brief.",
+      "note": "A paper on language models and three websites from December.",
       "items": [
+        {"work": "pairwise-accuracy", "name": "What Pairwise Accuracy Misses", "picture": "work-pairwise-accuracy", "line": "We double the output of eight attention heads in Qwen. Toy Story overtakes Titanic and stays ahead of Finding Nemo.", "links": ["supplement", "code"]},
         {"work": "living-evidence", "picture": "work-living-evidence"},
         {"library": "frontier-essay-reader", "picture": "lib-frontier-essay-reader", "line": "Dario Amodei’s and OpenAI’s essays on pacing frontier AI, with sourced notes beside every sentence."},
         {"work": "weekly-markets", "picture": "link-weekly-markets"}
@@ -105,6 +106,7 @@
       "repo:microcosm-substrate": ["coding", "verification"]
     },
     "descriptions": {
+      "paper:pairwise-accuracy": "Compare the model’s choice between two answers with its first choice among sixteen.",
       "site:safety-core": "Pick a rule for a coding assistant and see which checks enforce it.",
       "site:code-ontology-bridge": "Trace a Python call through the extracted database and compare answers with and without that database.",
       "site:proof-reader": "Choose a paper and inspect its highlighted phrases alongside the Lean source.",
@@ -201,6 +203,24 @@
           "label": "Code and replay",
           "id": "code"
         }
+      ]
+    },
+    {
+      "slug": "pairwise-accuracy",
+      "run_guide": "code",
+      "work_type": "experiment",
+      "subjects": ["models"],
+      "overview": "An experiment on how the choice of accuracy measure affects which attention heads appear to matter in two Qwen3 language models.",
+      "first": {"step": "paper", "action": "See why Qwen3-4B passes a test between Toy Story and Finding Nemo even when its first choice is Titanic."},
+      "name": "What Pairwise Accuracy Misses in a Language Model Intervention",
+      "band": "models",
+      "line": "What changes when we score all sixteen answers instead of just two?",
+      "claim": "On 96 prompts, Qwen3-4B ranked the correct answer above one designated rival 72 times both before and after we doubled the outputs of eight attention heads. Among all sixteen choices, it corrected five errors and made seven new ones.",
+      "limit": "The number of correct first choices fell from 46 to 44 in Qwen3-4B. In Qwen3-1.7B it rose from 10 to 14.",
+      "stops": [
+        {"kind": "study", "res": "paper:pairwise-accuracy", "label": "Paper (8 pages, PDF)", "id": "paper"},
+        {"kind": "paper", "res": "paper:pairwise-accuracy-supplement", "label": "Supplement (PDF)", "id": "supplement"},
+        {"kind": "code", "res": "repo:pairwise-accuracy", "label": "Code and data", "id": "code"}
       ]
     },
     {

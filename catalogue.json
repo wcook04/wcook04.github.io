@@ -1,7 +1,7 @@
 {
   "schema": "will_cook_catalogue_graph_v2",
   "source_schema": "will_cook_site_family_v3",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "about": "Generated from sites.json and glossary.json; not an authoring source.",
   "node_types": [
     "area",
@@ -4942,6 +4942,78 @@
       "publicly_available": true
     },
     {
+      "id": "paper:pairwise-accuracy",
+      "slug": "pairwise-accuracy",
+      "type": "paper",
+      "title": "What Pairwise Accuracy Misses in a Language Model Intervention",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": false,
+      "paper_role": "study",
+      "url": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf",
+      "publicly_available": true
+    },
+    {
+      "id": "paper:pairwise-accuracy-supplement",
+      "slug": "pairwise-accuracy-supplement",
+      "type": "paper",
+      "title": "What Pairwise Accuracy Misses in a Language Model Intervention (Supplement)",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/Pairwise-Accuracy-Supplement.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": false,
+      "paper_role": "study",
+      "url": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/Pairwise-Accuracy-Supplement.pdf",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:pairwise-accuracy",
+      "slug": "pairwise-accuracy",
+      "type": "repository",
+      "title": "pairwise-accuracy",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/pairwise-accuracy"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "description": "Reproduce the comparison of two Qwen3 models on 96 multiple-choice prompts.",
+      "repository_kind": "own",
+      "url": "https://github.com/wcook04/pairwise-accuracy",
+      "publicly_available": true
+    },
+    {
       "id": "term:agent-skill",
       "term": "agent skill",
       "aliases": [
@@ -8447,6 +8519,24 @@
     {
       "id": "rel:31dd4427e6b4fc9e",
       "from": "repo:month-swap-study",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:8aaf0f4a25804909",
+      "from": "paper:pairwise-accuracy",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:1e1e64879d95902e",
+      "from": "paper:pairwise-accuracy-supplement",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:16c7dba5007c6752",
+      "from": "repo:pairwise-accuracy",
       "to": "home",
       "type": "listed_in"
     },

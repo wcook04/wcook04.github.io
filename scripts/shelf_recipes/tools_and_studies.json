@@ -1,4 +1,11 @@
 {
+  "work-pairwise-accuracy": {
+    "url": "https://cdn.jsdelivr.net/gh/wcook04/pairwise-accuracy@v1.9.0/paper/movies.svg",
+    "scheme": "light",
+    "width": 1100,
+    "height": 506,
+    "clip": [578, 48, 512, 288]
+  },
   "link-code-ontology-bridge-the-study": {
     "url": "https://wcook04.github.io/code-ontology-bridge/#/study",
     "width": 660,

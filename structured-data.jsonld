@@ -419,6 +419,26 @@
    "description": "Weekday edits, chart lookups and reproducible model runs."
   },
   {
+   "@type": "ScholarlyArticle",
+   "@id": "https://wcook04.github.io/#resource-paper%3Apairwise-accuracy",
+   "name": "What Pairwise Accuracy Misses in a Language Model Intervention",
+   "url": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://wcook04.github.io/#resource-paper%3Apairwise-accuracy-supplement",
+   "name": "What Pairwise Accuracy Misses in a Language Model Intervention (Supplement)",
+   "url": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/Pairwise-Accuracy-Supplement.pdf"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Apairwise-accuracy",
+   "name": "pairwise-accuracy",
+   "url": "https://github.com/wcook04/pairwise-accuracy",
+   "codeRepository": "https://github.com/wcook04/pairwise-accuracy",
+   "description": "Reproduce the comparison of two Qwen3 models on 96 multiple-choice prompts."
+  },
+  {
    "@type": "ItemList",
    "@id": "https://wcook04.github.io/#resources",
    "name": "Projects, papers and source code",
@@ -820,6 +840,27 @@
      "position": 57,
      "item": {
       "@id": "https://wcook04.github.io/#resource-repo%3Amonth-swap-study"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 58,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Apairwise-accuracy"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 59,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Apairwise-accuracy-supplement"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 60,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Apairwise-accuracy"
      }
     }
    ]

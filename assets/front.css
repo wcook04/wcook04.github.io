@@ -269,13 +269,15 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .tile--plain[aria-current] { padding-left: 12px; border-left: 2px solid var(--paper); }
 .tile--plain .tile__here { position: static; display: inline-block; margin-top: 6px; border-radius: 3px; }
 
-/* ------------------------------------------------------------ the newest websites (shelves.newest) */
+/* ------------------------------------------------------------ the newest work (shelves.newest) */
 /* Straight under the shelf links, on the raised ground, so the newest work is the first thing past the stage. */
 .new { background: var(--raise); border-block: 1px solid var(--line); padding-block: 26px 38px; margin-bottom: 8px; }
 .new .starts__head { margin-bottom: 18px; }
 .new__title { font: 700 clamp(30px, 2.6vw, 42px)/1 var(--display); }
 .new .starts__note { font-size: clamp(15px, 1.15vw, 17px); }
 .new .lead__band { color: var(--steel); }
+.new .lead__name { text-wrap: balance; }
+.new__item:has(.book__acts) .lead__meta { color: var(--steel); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .new .tile__pic { background: var(--ground); }
 
 /* ------------------------------------------------------------ the home page's shelves (scripts/shelves.py) */
@@ -426,6 +428,17 @@ ul.lines.fit { row-gap: 0; }
   .shelf--map .fit--solo > li > a.tile > .tile__pic { margin-bottom: 0; }
   .shelf--map .bandrow .fit--solo > li > a.tile { display: block; }
   .shelf--map .bandrow .fit--solo > li > a.tile > .tile__pic { margin-bottom: 12px; }
+}
+/* Keep the links beside the preview when a subject filter leaves one featured item. */
+@media (min-width: 861px) {
+  .new .fit--solo > li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto auto auto auto auto 1fr; column-gap: var(--gap); }
+  .new .fit--solo > li > a { grid-area: 1 / 1 / -1 / -1; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+  .new .fit--solo .lead__pic { grid-area: 1 / 1 / -1 / 2; }
+  .new .fit--solo .lead__band { grid-row: 2; margin-top: 0; }
+  .new .fit--solo .lead__name { grid-row: 3; }
+  .new .fit--solo .lead__line { grid-row: 4; }
+  .new .fit--solo .lead__meta { grid-row: 5; }
+  .new .fit--solo .book__acts { grid-area: 6 / 2; z-index: 1; }
 }
 /* A lone paper: its picture on the left half; title, authors and links stand together beside it. */
 @media (min-width: 861px) {

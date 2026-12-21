@@ -1,6 +1,6 @@
 {
   "schema": "will_cook_site_family_v3",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "about": "The one list of Will Cook's websites, films, repositories and how they connect. The home page at wcook04.github.io, its catalogue.json graph and its llms.txt are built from it and from glossary.json. The build also writes family.json, the same list in the older v2 shape; each website keeps a copy of family.json for its own header, footer and video slots. Edit this file, then follow README.md, 'Add a released film'.",
   "owner": {
     "id": "person:will-cook",
@@ -4357,6 +4357,72 @@
       "term_refs": [],
       "description": "Weekday edits, chart lookups and reproducible model runs.",
       "repository_kind": "own"
+    },
+    {
+      "id": "paper:pairwise-accuracy",
+      "slug": "pairwise-accuracy",
+      "type": "paper",
+      "title": "What Pairwise Accuracy Misses in a Language Model Intervention",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": false,
+      "paper_role": "study"
+    },
+    {
+      "id": "paper:pairwise-accuracy-supplement",
+      "slug": "pairwise-accuracy-supplement",
+      "type": "paper",
+      "title": "What Pairwise Accuracy Misses in a Language Model Intervention (Supplement)",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/Pairwise-Accuracy-Supplement.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": false,
+      "paper_role": "study"
+    },
+    {
+      "id": "repo:pairwise-accuracy",
+      "slug": "pairwise-accuracy",
+      "type": "repository",
+      "title": "pairwise-accuracy",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/pairwise-accuracy"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "description": "Reproduce the comparison of two Qwen3 models on 96 multiple-choice prompts.",
+      "repository_kind": "own"
     }
   ],
   "areas": [
@@ -6932,6 +6998,24 @@
     {
       "id": "rel:31dd4427e6b4fc9e",
       "from": "repo:month-swap-study",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:8aaf0f4a25804909",
+      "from": "paper:pairwise-accuracy",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:1e1e64879d95902e",
+      "from": "paper:pairwise-accuracy-supplement",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:16c7dba5007c6752",
+      "from": "repo:pairwise-accuracy",
       "to": "home",
       "type": "listed_in"
     }

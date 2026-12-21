@@ -1,6 +1,6 @@
 {
   "schema": "will-cook-portfolio/1",
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "home": {
     "library": "/library/",
     "cv": "/assets/william-cook-cv.pdf",
@@ -49,6 +49,7 @@
       "living-evidence",
       "weekly-markets",
       "marketfill-audit",
+      "pairwise-accuracy",
       "month-swap-study"
     ],
     "short": [
@@ -161,7 +162,8 @@
       "link:code-ontology-bridge-the-study",
       "link:stale-descriptions-results",
       "site:zenith",
-      "link:zenith-site"
+      "link:zenith-site",
+      "paper:pairwise-accuracy"
     ],
     "publications": [
       "link:weekly-markets"
@@ -192,6 +194,7 @@
       "repo:living-evidence",
       "repo:weekly-markets",
       "repo:marketfill-audit",
+      "repo:pairwise-accuracy",
       "repo:month-swap-study",
       "repo:formal-conjectures",
       "repo:mathlib4",
@@ -4475,6 +4478,69 @@
         "repo:marketfill-audit"
       ],
       "formats": [
+        "repository",
+        "run-guide"
+      ]
+    },
+    "pairwise-accuracy": {
+      "name": "What Pairwise Accuracy Misses in a Language Model Intervention",
+      "band": "models",
+      "line": "What changes when we score all sixteen answers instead of just two?",
+      "claim": "On 96 prompts, Qwen3-4B ranked the correct answer above one designated rival 72 times both before and after we doubled the outputs of eight attention heads. Among all sixteen choices, it corrected five errors and made seven new ones.",
+      "limit": "The number of correct first choices fell from 46 to 44 in Qwen3-4B. In Qwen3-1.7B it rose from 10 to 14.",
+      "work_type": "experiment",
+      "subjects": [
+        "models"
+      ],
+      "overview": "An experiment on how the choice of accuracy measure affects which attention heads appear to matter in two Qwen3 language models.",
+      "first": {
+        "step": "paper",
+        "action": "See why Qwen3-4B passes a test between Toy Story and Finding Nemo even when its first choice is Titanic.",
+        "href": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf",
+        "route": "/all.html#project-pairwise-accuracy"
+      },
+      "section": "projects",
+      "href": "/all.html#project-pairwise-accuracy",
+      "library_ids": [],
+      "steps": [
+        {
+          "id": "paper",
+          "kind": "study",
+          "label": "Paper (8 pages, PDF)",
+          "detail": "",
+          "destination": "paper:pairwise-accuracy",
+          "route": "/all.html#project-pairwise-accuracy",
+          "more": []
+        },
+        {
+          "id": "supplement",
+          "kind": "paper",
+          "label": "Supplement (PDF)",
+          "detail": "",
+          "destination": "paper:pairwise-accuracy-supplement",
+          "route": "/all.html#project-pairwise-accuracy",
+          "more": []
+        },
+        {
+          "id": "code",
+          "kind": "repository",
+          "label": "Code and data",
+          "detail": "",
+          "destination": "repo:pairwise-accuracy",
+          "route": "/all.html#project-pairwise-accuracy",
+          "more": []
+        }
+      ],
+      "run_guide": "https://github.com/wcook04/pairwise-accuracy",
+      "primary": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf",
+      "maps": [],
+      "videos": [],
+      "repositories": [
+        "repo:pairwise-accuracy"
+      ],
+      "formats": [
+        "study",
+        "paper",
         "repository",
         "run-guide"
       ]
@@ -9996,6 +10062,46 @@
       "subjects": [
         "finance",
         "verification"
+      ]
+    },
+    "paper:pairwise-accuracy": {
+      "href": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf",
+      "label": "Paper (8 pages, PDF)",
+      "kind": "study",
+      "resource": "paper:pairwise-accuracy",
+      "projects": [
+        "pairwise-accuracy"
+      ],
+      "context": "What Pairwise Accuracy Misses in a Language Model Intervention",
+      "subjects": [
+        "models"
+      ],
+      "summary": "Compare the model’s choice between two answers with its first choice among sixteen."
+    },
+    "paper:pairwise-accuracy-supplement": {
+      "href": "https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/Pairwise-Accuracy-Supplement.pdf",
+      "label": "Supplement (PDF)",
+      "kind": "paper",
+      "resource": "paper:pairwise-accuracy-supplement",
+      "projects": [
+        "pairwise-accuracy"
+      ],
+      "subjects": [
+        "models"
+      ]
+    },
+    "repo:pairwise-accuracy": {
+      "href": "https://github.com/wcook04/pairwise-accuracy",
+      "label": "wcook04/pairwise-accuracy",
+      "kind": "repository",
+      "resource": "repo:pairwise-accuracy",
+      "projects": [
+        "pairwise-accuracy"
+      ],
+      "repository_kind": "own",
+      "summary": "Reproduce the comparison of two Qwen3 models on 96 multiple-choice prompts.",
+      "subjects": [
+        "models"
       ]
     },
     "paper:month-swaps": {

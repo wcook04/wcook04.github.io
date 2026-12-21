@@ -184,7 +184,7 @@ class HubTests(unittest.TestCase):
         self.assertEqual({r["id"] for r in browse.select(data, subject="finance") if r["format"] == "project"},
                          {"weekly-markets", "marketfill-audit"})
         experiments = browse.select(data, subject="models", work_type="experiment", has="run-guide")
-        self.assertEqual({r["id"] for r in experiments}, {"month-swap-study", "zenith"})
+        self.assertEqual({r["id"] for r in experiments}, {"month-swap-study", "zenith", "pairwise-accuracy"})
         self.assertTrue(all(r["run_guide"].startswith("https://github.com/") for r in experiments))
         self.assertNotIn("map", graph["work"]["codemap"]["formats"])
         self.assertIn("map", graph["work"]["vp-vnp"]["formats"])
@@ -361,6 +361,31 @@ class HubTests(unittest.TestCase):
         self.assertTrue(all(href.lstrip("/") + "index.html" in self.files for href in tiles))
         self.assertNotIn("ytimg", page)
 
+    def test_featured_research_links_to_the_paper_supplement_and_code(self):
+        index = json.loads(self.files["portfolio.json"])
+        study = index["work"]["pairwise-accuracy"]
+        steps = {s["id"]: index["destinations"][s["destination"]]["href"] for s in study["steps"]}
+        self.assertEqual(study["primary"], steps["paper"])
+        self.assertIn("paper:pairwise-accuracy", index["browse"]["studies"])
+        # A paper can rotate out of New without breaking its permanent register links.
+        register = self.files["all.html"].decode().split('id="project-pairwise-accuracy"', 1)[1].split("</ul>", 1)[0]
+        self.assertEqual([a["href"] for a in CHECK.Page(register).all("a")],
+                         [steps["paper"], steps["supplement"], steps["code"]])
+        page = self.files["index.html"].decode()
+        section = page.split('id="new"', 1)[1].split("</section>", 1)[0]
+        entries = json.loads(self.files["front.json"])["intro"]["newest"]["items"]
+        for item, card in zip(entries, section.split("</li>")):
+            if "work" not in item:
+                continue
+            work = index["work"][item["work"]]
+            by_id = {s["id"]: index["destinations"][s["destination"]] for s in work["steps"]}
+            links = [by_id[key]["href"] for key in item.get("links", [])]
+            self.assertEqual([a["href"] for a in CHECK.Page(card).all("a")], [work["primary"], *links])
+            self.assertIn(item["picture"] + "-640.webp", card)
+            if work["primary"].endswith(".pdf"):
+                self.assertIn("PDF", card)
+                self.assertNotIn(">Website<", card)
+
     def test_every_project_page_has_the_same_way_back_and_around(self):
         front = json.loads(self.files["front.json"])
         slugs = [entry["slug"] for entry in front["entries"]]
@@ -370,7 +395,7 @@ class HubTests(unittest.TestCase):
         work = json.loads(self.files["portfolio.json"])["work"]
         self.assertEqual(leads, [work[e["slug"]]["primary"] for e in front["entries"] if e.get("start")])
         self.assertEqual(len(leads), 3)
-        # Over the projects, the newest websites named in front.json, each opening the website itself.
+        # Each featured card opens the primary resource directly.
         new = [a.get("href") for a in home.all("a") if a.get("class") == "lead lead--new"]
         library = json.loads(self.files["portfolio.json"])["library"]
         named = [work[i["work"]]["primary"] if "work" in i else library[i["library"]]["href"] for i in front["intro"]["newest"]["items"]]

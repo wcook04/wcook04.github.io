@@ -145,32 +145,43 @@ def sift(index: dict) -> str:
 
 # ---------------------------------------------------------------- the newest work
 def newest(index: dict, model: dict) -> str:
-    """The newest websites, large, straight under the shelf links (Will, 14 December 2026: "have [them] higher up").
-    front.json intro.newest names each by its index row; a row may override the name and the line."""
+    """The newest work, large, straight under the shelf links (Will, 14 December 2026: "have [them] higher up").
+    front.json intro.newest names each by its index row; a work can also link to its other steps."""
     spec = model["intro"].get("newest")
     if not spec:
         return ""
     labels = index["vocabulary"]["subjects"]
     cards = []
     for item in spec["items"]:
+        links = []
+        meta = "Website"
         if "work" in item:
             row = index["work"][item["work"]]
             name, line, href, subs = row["name"], row["line"], row["primary"], row["subjects"]
+            steps = {step["id"]: step for step in row["steps"]}
+            if kind(href):
+                meta = next(step["label"] for step in steps.values()
+                            if index["destinations"][step["destination"]]["href"] == href)
+            for key in item.get("links", []):
+                step = steps[key]
+                url = index["destinations"][step["destination"]]["href"]
+                links.append(f'<a href="{e(url)}"{off(url)}>{e(step["label"])}</a>')
         else:
             row = index["library"][item["library"]]
             name, line, href, subs = row["title"], row.get("sentence", ""), row["href"], row["subjects"]
         name, line = item.get("name", name), item.get("line", line)
         pic = shot(item["picture"])
+        actions = f'<span class="book__acts">{"".join(links)}</span>' if links else ""
         about = " and ".join(labels[s] for s in subs)
         cards.append(f'<li class="leads__item new__item" data-s="{e(" ".join(subs))}"><a class="lead lead--new" href="{e(href)}"{off(href)}>'
-                     f'<span class="tile__pic lead__pic">{picture(pic, "(min-width: 861px) 31vw, 92vw")}</span>'
+                     f'<span class="tile__pic lead__pic">{picture(pic, "(min-width: 1181px) 24vw, (min-width: 861px) 48vw, 92vw")}</span>'
                      f'<span class="lead__band">{e(about)}</span><span class="vh">: </span>'
                      f'<span class="lead__name">{e(name)}</span><span class="vh">: </span>'
-                     f'<span class="lead__line">{e(line)}</span><span class="lead__meta">Website</span></a></li>')
+                     f'<span class="lead__line">{e(line)}</span><span class="lead__meta">{e(meta)}</span></a>{actions}</li>')
     return (f'<section class="new" id="new" aria-labelledby="new-title" data-group><div class="wrap">'
             f'<div class="starts__head"><h2 class="new__title" id="new-title">{e(spec["title"])}</h2>'
             f'<p class="starts__note">{e(spec["note"])}</p></div>'
-            f'<ul class="leads" role="list">{"".join(cards)}</ul></div></section>')
+            f'{fit("leads", cards, (4, 4, 2, 1))}</div></section>')
 
 
 # ---------------------------------------------------------------- where a card opens
