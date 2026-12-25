@@ -1,4 +1,17 @@
 {
+  "work-sponsorship-labels": {
+    "url": "https://wcook04.github.io/sponsorship-labels/",
+    "scheme": "light",
+    "width": 480,
+    "height": 700,
+    "steps": [
+      {"wait": 2500},
+      {"hide": "header"},
+      {"eval": "window.scrollTo(0, document.querySelector('.exhibit__out .o1').getBoundingClientRect().top + scrollY - 5)"},
+      {"wait": 500}
+    ],
+    "clip": [7, 0, 466, 262]
+  },
   "work-pairwise-accuracy": {
     "url": "https://cdn.jsdelivr.net/gh/wcook04/pairwise-accuracy@v1.9.0/paper/movies.svg",
     "scheme": "light",

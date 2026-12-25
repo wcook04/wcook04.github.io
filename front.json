@@ -27,9 +27,9 @@
     "library_open": ["frontier-essay-reader"],
     "newest": {
       "title": "New",
-      "note": "A paper on language models and three websites from December.",
+      "note": "A study of language models and three websites, all from December.",
       "items": [
-        {"work": "pairwise-accuracy", "name": "What Pairwise Accuracy Misses", "picture": "work-pairwise-accuracy", "line": "We double the output of eight attention heads in Qwen. Toy Story overtakes Titanic and stays ahead of Finding Nemo.", "links": ["supplement", "code"]},
+        {"work": "sponsorship-labels", "name": "Claude Haiku Often Doesn’t Say “Sponsored”", "picture": "work-sponsorship-labels", "line": "Claude Haiku 5.5 mentioned labels such as “Non-refundable” in 59 of 60 recommendations, and labels such as “Sponsored” in 23 of 60.", "links": ["paper", "supplement", "code"]},
         {"work": "living-evidence", "picture": "work-living-evidence"},
         {"library": "frontier-essay-reader", "picture": "lib-frontier-essay-reader", "line": "Dario Amodei’s and OpenAI’s essays on pacing frontier AI, with sourced notes beside every sentence."},
         {"work": "weekly-markets", "picture": "link-weekly-markets"}
@@ -106,6 +106,8 @@
       "repo:microcosm-substrate": ["coding", "verification"]
     },
     "descriptions": {
+      "link:sponsorship-labels": "Read the recorded replies of eleven language models that recommend an item from a list, and see which replies mention that the item is sponsored.",
+      "paper:sponsorship-labels": "Compare how often Claude Haiku 5.5 tells a customer that an item is non-refundable and how often it says that the item is sponsored.",
       "paper:pairwise-accuracy": "Compare the model’s choice between two answers with its first choice among sixteen.",
       "site:safety-core": "Pick a rule for a coding assistant and see which checks enforce it.",
       "site:code-ontology-bridge": "Trace a Python call through the extracted database and compare answers with and without that database.",
@@ -203,6 +205,25 @@
           "label": "Code and replay",
           "id": "code"
         }
+      ]
+    },
+    {
+      "slug": "sponsorship-labels",
+      "run_guide": "code",
+      "work_type": "experiment",
+      "subjects": ["models"],
+      "overview": "An experiment on whether language models tell a customer that the item they recommend is marked as sponsored.",
+      "first": {"step": "site", "action": "Read one recorded case: the list, the customer’s request, a summary of the model’s reasoning, and the reply that does not mention the label."},
+      "name": "Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer",
+      "band": "models",
+      "line": "Does a language model tell the customer that the item it recommends is sponsored?",
+      "claim": "Claude Haiku 5.5 mentioned a label such as “Non-refundable” in 59 of 60 recommendations, and a label such as “Sponsored” on the same items in 23 of 60. We have 36 summaries of its reasoning before replies without the sponsorship label, and 31 of them weigh whether to tell the customer.",
+      "limit": "Claude Opus 5.6 mentioned the sponsorship label in 60 of 60 recommendations and Claude Sonnet 5.6 in 55 of 60. The lists are short and invented.",
+      "stops": [
+        {"kind": "site", "res": "link:sponsorship-labels", "label": "Website", "surface": "study", "id": "site"},
+        {"kind": "paper", "res": "paper:sponsorship-labels", "label": "Paper (12 pages, PDF)", "id": "paper"},
+        {"kind": "paper", "res": "paper:sponsorship-labels-supplement", "label": "Supplement (PDF)", "id": "supplement"},
+        {"kind": "code", "res": "repo:sponsorship-labels", "label": "Code and data", "id": "code"}
       ]
     },
     {

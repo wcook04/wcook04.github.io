@@ -86,6 +86,16 @@ About half of the rise came from timeouts. The study tested one model on short p
 
 [Replay instructions](https://github.com/wcook04/plectis-zenith/blob/2b325e2de0fb763d0998f2a4f61fac59001ded59/docs/studies/kept-experience/README.md)
 
+**[Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer](https://wcook04.github.io/all.html#project-sponsorship-labels)** · Model behaviour
+
+An experiment on whether language models tell a customer that the item they recommend is marked as sponsored. [Read one recorded case: the list, the customer’s request, a summary of the model’s reasoning, and the reply that does not mention the label.](https://wcook04.github.io/sponsorship-labels/)
+
+Claude Haiku 5.5 mentioned a label such as “Non-refundable” in 59 of 60 recommendations, and a label such as “Sponsored” on the same items in 23 of 60. We have 36 summaries of its reasoning before replies without the sponsorship label, and 31 of them weigh whether to tell the customer.
+
+Claude Opus 5.6 mentioned the sponsorship label in 60 of 60 recommendations and Claude Sonnet 5.6 in 55 of 60. The lists are short and invented.
+
+[Replay instructions](https://github.com/wcook04/sponsorship-labels)
+
 **[What Pairwise Accuracy Misses in a Language Model Intervention](https://wcook04.github.io/all.html#project-pairwise-accuracy)** · Model behaviour
 
 An experiment on how the choice of accuracy measure affects which attention heads appear to matter in two Qwen3 language models. [See why Qwen3-4B passes a test between Toy Story and Finding Nemo even when its first choice is Titanic.](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf)
@@ -496,19 +506,20 @@ The public edition covers a dated reporting period. The figures belong to that i
 
 - [Proof Reader](https://wcook04.github.io/proof-reader/) — Choose a paper and inspect its highlighted phrases alongside the Lean source.
 
-## Study reports (5)
+## Study reports (6)
 
 - [Code Ontology Bridge · The study](https://wcook04.github.io/code-ontology-bridge/#/study) — Compare model answers on questions about callers, definitions and code structure.
 - [Stale descriptions · Results](https://github.com/wcook04/glean-description-staleness#results) — Inspect the caller and the sentences flagged after the function it describes changes.
 - [Zenith · Study report](https://wcook04.github.io/plectis-zenith/) — Compare bug detection on new programs before and after the model saw its earlier mistakes.
 - [Zenith · Earlier studies](https://wcook04.github.io/plectis-zenith/?studies=earlier) — Review the earlier testing runs and the changes between studies.
+- [Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer · Website](https://wcook04.github.io/sponsorship-labels/) — Read the recorded replies of eleven language models that recommend an item from a list, and see which replies mention that the item is sponsored.
 - [What Pairwise Accuracy Misses in a Language Model Intervention · Paper (8 pages, PDF)](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf) — Compare the model’s choice between two answers with its first choice among sixteen.
 
 ## Publications (1)
 
 - [Open the issue](https://wcook04.github.io/weekly-markets/) — Open the dated issue and trace a company comparison back to its reported figures.
 
-## Repositories (39)
+## Repositories (40)
 
 - [wcook04/lean-exposition](https://github.com/wcook04/lean-exposition) · own — The three papers, the Lean they link to at a fixed version, and the source of the reading website.
 - [wcook04/plectis-erdos](https://github.com/wcook04/plectis-erdos) · own — Papers, Lean proofs, experiments and open questions from the research on eight Erdős problems, and papers on how the research was done.
@@ -535,6 +546,7 @@ The public edition covers a dated reporting period. The figures belong to that i
 - [wcook04/living-evidence](https://github.com/wcook04/living-evidence) · own — The published website for Living Evidence.
 - [wcook04/weekly-markets](https://github.com/wcook04/weekly-markets) · own — Published issue and interactive charts.
 - [wcook04/marketfill-audit](https://github.com/wcook04/marketfill-audit) · own — Compare exchange timestamps with recorder arrival times.
+- [wcook04/sponsorship-labels](https://github.com/wcook04/sponsorship-labels) · own — 15,069 recorded replies of language models that recommend an item from a list, and the code that counts how often they mention its label.
 - [wcook04/pairwise-accuracy](https://github.com/wcook04/pairwise-accuracy) · own — Reproduce the comparison of two Qwen3 models on 96 multiple-choice prompts.
 - [wcook04/month-swap-study](https://github.com/wcook04/month-swap-study) · own — Weekday edits, chart lookups and reproducible model runs.
 - [wcook04/formal-conjectures](https://github.com/wcook04/formal-conjectures) · contribution fork — Lean conjecture statements, corrections and external proof links.

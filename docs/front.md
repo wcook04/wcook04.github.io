@@ -26,8 +26,10 @@ The **New** row sits immediately below the shelf links. In `front.json`, each
 `intro.newest` item names a `work` or `library` row and its picture. The card opens
 the primary resource directly. A featured paper uses the PDF label from its
 project and can list other step IDs in `links` for the supplement and code.
-For the pairwise accuracy study the card uses Figure 1b from the published
-paper, cropped by `tools_and_studies.json`. The Library shows its first page.
+The sponsorship labels study is first (Will, 25 December 2026: "Put it first"). Its card
+opens the study's website and shows one recorded case from it: the summary of the
+model's reasoning and the reply, framed by `tools_and_studies.json`. The pairwise
+accuracy study is no longer in this row. It stays on the Library shelf and in `all.html`.
 A reader named in `intro.library_open` stays beside the Library’s lead papers.
 
 Rules the shelves follow:

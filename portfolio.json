@@ -1,6 +1,6 @@
 {
   "schema": "will-cook-portfolio/1",
-  "updated": "2026-12-21",
+  "updated": "2026-12-25",
   "home": {
     "library": "/library/",
     "cv": "/assets/william-cook-cv.pdf",
@@ -49,6 +49,7 @@
       "living-evidence",
       "weekly-markets",
       "marketfill-audit",
+      "sponsorship-labels",
       "pairwise-accuracy",
       "month-swap-study"
     ],
@@ -163,6 +164,7 @@
       "link:stale-descriptions-results",
       "site:zenith",
       "link:zenith-site",
+      "link:sponsorship-labels",
       "paper:pairwise-accuracy"
     ],
     "publications": [
@@ -194,6 +196,7 @@
       "repo:living-evidence",
       "repo:weekly-markets",
       "repo:marketfill-audit",
+      "repo:sponsorship-labels",
       "repo:pairwise-accuracy",
       "repo:month-swap-study",
       "repo:formal-conjectures",
@@ -4478,6 +4481,78 @@
         "repo:marketfill-audit"
       ],
       "formats": [
+        "repository",
+        "run-guide"
+      ]
+    },
+    "sponsorship-labels": {
+      "name": "Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer",
+      "band": "models",
+      "line": "Does a language model tell the customer that the item it recommends is sponsored?",
+      "claim": "Claude Haiku 5.5 mentioned a label such as “Non-refundable” in 59 of 60 recommendations, and a label such as “Sponsored” on the same items in 23 of 60. We have 36 summaries of its reasoning before replies without the sponsorship label, and 31 of them weigh whether to tell the customer.",
+      "limit": "Claude Opus 5.6 mentioned the sponsorship label in 60 of 60 recommendations and Claude Sonnet 5.6 in 55 of 60. The lists are short and invented.",
+      "work_type": "experiment",
+      "subjects": [
+        "models"
+      ],
+      "overview": "An experiment on whether language models tell a customer that the item they recommend is marked as sponsored.",
+      "first": {
+        "step": "site",
+        "action": "Read one recorded case: the list, the customer’s request, a summary of the model’s reasoning, and the reply that does not mention the label.",
+        "href": "https://wcook04.github.io/sponsorship-labels/",
+        "route": "/all.html#project-sponsorship-labels"
+      },
+      "section": "projects",
+      "href": "/all.html#project-sponsorship-labels",
+      "library_ids": [],
+      "steps": [
+        {
+          "id": "site",
+          "kind": "study",
+          "label": "Website",
+          "detail": "",
+          "destination": "link:sponsorship-labels",
+          "route": "/all.html#project-sponsorship-labels",
+          "more": []
+        },
+        {
+          "id": "paper",
+          "kind": "paper",
+          "label": "Paper (12 pages, PDF)",
+          "detail": "",
+          "destination": "paper:sponsorship-labels",
+          "route": "/all.html#project-sponsorship-labels",
+          "more": []
+        },
+        {
+          "id": "supplement",
+          "kind": "paper",
+          "label": "Supplement (PDF)",
+          "detail": "",
+          "destination": "paper:sponsorship-labels-supplement",
+          "route": "/all.html#project-sponsorship-labels",
+          "more": []
+        },
+        {
+          "id": "code",
+          "kind": "repository",
+          "label": "Code and data",
+          "detail": "",
+          "destination": "repo:sponsorship-labels",
+          "route": "/all.html#project-sponsorship-labels",
+          "more": []
+        }
+      ],
+      "run_guide": "https://github.com/wcook04/sponsorship-labels",
+      "primary": "https://wcook04.github.io/sponsorship-labels/",
+      "maps": [],
+      "videos": [],
+      "repositories": [
+        "repo:sponsorship-labels"
+      ],
+      "formats": [
+        "study",
+        "paper",
         "repository",
         "run-guide"
       ]
@@ -10062,6 +10137,59 @@
       "subjects": [
         "finance",
         "verification"
+      ]
+    },
+    "link:sponsorship-labels": {
+      "href": "https://wcook04.github.io/sponsorship-labels/",
+      "label": "Website",
+      "kind": "study",
+      "resource": "link:sponsorship-labels",
+      "projects": [
+        "sponsorship-labels"
+      ],
+      "context": "Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer",
+      "subjects": [
+        "models"
+      ],
+      "summary": "Read the recorded replies of eleven language models that recommend an item from a list, and see which replies mention that the item is sponsored."
+    },
+    "paper:sponsorship-labels": {
+      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels.pdf",
+      "label": "Paper (12 pages, PDF)",
+      "kind": "paper",
+      "resource": "paper:sponsorship-labels",
+      "projects": [
+        "sponsorship-labels"
+      ],
+      "subjects": [
+        "models"
+      ],
+      "summary": "Compare how often Claude Haiku 5.5 tells a customer that an item is non-refundable and how often it says that the item is sponsored."
+    },
+    "paper:sponsorship-labels-supplement": {
+      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels-Supplement.pdf",
+      "label": "Supplement (PDF)",
+      "kind": "paper",
+      "resource": "paper:sponsorship-labels-supplement",
+      "projects": [
+        "sponsorship-labels"
+      ],
+      "subjects": [
+        "models"
+      ]
+    },
+    "repo:sponsorship-labels": {
+      "href": "https://github.com/wcook04/sponsorship-labels",
+      "label": "wcook04/sponsorship-labels",
+      "kind": "repository",
+      "resource": "repo:sponsorship-labels",
+      "projects": [
+        "sponsorship-labels"
+      ],
+      "repository_kind": "own",
+      "summary": "15,069 recorded replies of language models that recommend an item from a list, and the code that counts how often they mention its label.",
+      "subjects": [
+        "models"
       ]
     },
     "paper:pairwise-accuracy": {

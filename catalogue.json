@@ -1,7 +1,7 @@
 {
   "schema": "will_cook_catalogue_graph_v2",
   "source_schema": "will_cook_site_family_v3",
-  "updated": "2026-12-21",
+  "updated": "2026-12-25",
   "about": "Generated from sites.json and glossary.json; not an authoring source.",
   "node_types": [
     "area",
@@ -5014,6 +5014,101 @@
       "publicly_available": true
     },
     {
+      "id": "link:sponsorship-labels",
+      "slug": "sponsorship-labels",
+      "type": "link",
+      "title": "Sponsorship Labels",
+      "publications": [
+        {
+          "id": "web",
+          "platform": "web",
+          "state": "published",
+          "url": "https://wcook04.github.io/sponsorship-labels/",
+          "published_on": "2026-12-25"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "url": "https://wcook04.github.io/sponsorship-labels/",
+      "publicly_available": true
+    },
+    {
+      "id": "paper:sponsorship-labels",
+      "slug": "sponsorship-labels",
+      "type": "paper",
+      "title": "Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": true,
+      "paper_role": "study",
+      "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels.pdf",
+      "publicly_available": true
+    },
+    {
+      "id": "paper:sponsorship-labels-supplement",
+      "slug": "sponsorship-labels-supplement",
+      "type": "paper",
+      "title": "Sponsorship Labels in Recommendations (Supplement)",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels-Supplement.pdf"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "title_is_descriptive": false,
+      "paper_role": "study",
+      "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels-Supplement.pdf",
+      "publicly_available": true
+    },
+    {
+      "id": "repo:sponsorship-labels",
+      "slug": "sponsorship-labels",
+      "type": "repository",
+      "title": "sponsorship-labels",
+      "publications": [
+        {
+          "id": "github",
+          "platform": "github",
+          "state": "published",
+          "url": "https://github.com/wcook04/sponsorship-labels"
+        }
+      ],
+      "source": {
+        "collection": "portfolio",
+        "file": "front.json"
+      },
+      "aliases": [],
+      "term_refs": [],
+      "description": "15,069 recorded replies of language models that recommend an item from a list, and the code that counts how often they mention its label.",
+      "repository_kind": "own",
+      "url": "https://github.com/wcook04/sponsorship-labels",
+      "publicly_available": true
+    },
+    {
       "id": "term:agent-skill",
       "term": "agent skill",
       "aliases": [
@@ -8537,6 +8632,30 @@
     {
       "id": "rel:16c7dba5007c6752",
       "from": "repo:pairwise-accuracy",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:b4ed7aad6244f645",
+      "from": "link:sponsorship-labels",
+      "to": "home",
+      "type": "listed_in"
+    },
+    {
+      "id": "rel:4195a70da4115ee1",
+      "from": "paper:sponsorship-labels",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:7251942a5347d772",
+      "from": "paper:sponsorship-labels-supplement",
+      "to": "home",
+      "type": "available_through"
+    },
+    {
+      "id": "rel:1b63a7e6f73f40be",
+      "from": "repo:sponsorship-labels",
       "to": "home",
       "type": "listed_in"
     },

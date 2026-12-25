@@ -184,7 +184,7 @@ class HubTests(unittest.TestCase):
         self.assertEqual({r["id"] for r in browse.select(data, subject="finance") if r["format"] == "project"},
                          {"weekly-markets", "marketfill-audit"})
         experiments = browse.select(data, subject="models", work_type="experiment", has="run-guide")
-        self.assertEqual({r["id"] for r in experiments}, {"month-swap-study", "zenith", "pairwise-accuracy"})
+        self.assertEqual({r["id"] for r in experiments}, {"month-swap-study", "zenith", "pairwise-accuracy", "sponsorship-labels"})
         self.assertTrue(all(r["run_guide"].startswith("https://github.com/") for r in experiments))
         self.assertNotIn("map", graph["work"]["codemap"]["formats"])
         self.assertIn("map", graph["work"]["vp-vnp"]["formats"])

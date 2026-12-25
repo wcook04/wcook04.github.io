@@ -439,6 +439,26 @@
    "description": "Reproduce the comparison of two Qwen3 models on 96 multiple-choice prompts."
   },
   {
+   "@type": "ScholarlyArticle",
+   "@id": "https://wcook04.github.io/#resource-paper%3Asponsorship-labels",
+   "name": "Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer",
+   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels.pdf"
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://wcook04.github.io/#resource-paper%3Asponsorship-labels-supplement",
+   "name": "Sponsorship Labels in Recommendations (Supplement)",
+   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels-Supplement.pdf"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://wcook04.github.io/#resource-repo%3Asponsorship-labels",
+   "name": "sponsorship-labels",
+   "url": "https://github.com/wcook04/sponsorship-labels",
+   "codeRepository": "https://github.com/wcook04/sponsorship-labels",
+   "description": "15,069 recorded replies of language models that recommend an item from a list, and the code that counts how often they mention its label."
+  },
+  {
    "@type": "ItemList",
    "@id": "https://wcook04.github.io/#resources",
    "name": "Projects, papers and source code",
@@ -861,6 +881,27 @@
      "position": 60,
      "item": {
       "@id": "https://wcook04.github.io/#resource-repo%3Apairwise-accuracy"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 61,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Asponsorship-labels"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 62,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-paper%3Asponsorship-labels-supplement"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 63,
+     "item": {
+      "@id": "https://wcook04.github.io/#resource-repo%3Asponsorship-labels"
      }
     }
    ]
