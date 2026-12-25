@@ -221,7 +221,7 @@
       "limit": "Claude Opus 5.6 mentioned the sponsorship label in 60 of 60 recommendations and Claude Sonnet 5.6 in 55 of 60. The lists are short and invented.",
       "stops": [
         {"kind": "site", "res": "link:sponsorship-labels", "label": "Website", "surface": "study", "id": "site"},
-        {"kind": "paper", "res": "paper:sponsorship-labels", "label": "Paper (12 pages, PDF)", "id": "paper"},
+        {"kind": "paper", "res": "paper:sponsorship-labels", "label": "Paper (8 pages, PDF)", "id": "paper"},
         {"kind": "paper", "res": "paper:sponsorship-labels-supplement", "label": "Supplement (PDF)", "id": "supplement"},
         {"kind": "code", "res": "repo:sponsorship-labels", "label": "Code and data", "id": "code"}
       ]

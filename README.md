@@ -28,7 +28,7 @@ and proofs that a computer can check.
   Claude Haiku 5.5 recommends an item from a list to a customer. It mentioned a label
   such as "Non-refundable" in 59 of 60 recommendations and a label such as "Sponsored"
   on the same items in 23 of 60. The website shows the recorded replies.
-  [Paper](https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels.pdf).
+  [Paper](https://github.com/wcook04/sponsorship-labels/releases/download/v1.1.0/Sponsorship-Labels.pdf).
   [Code and data](https://github.com/wcook04/sponsorship-labels).
 
 - **[What Pairwise Accuracy Misses in a Language Model Intervention](https://wcook04.github.io/all.html#project-pairwise-accuracy)**.

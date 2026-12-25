@@ -442,13 +442,13 @@
    "@type": "ScholarlyArticle",
    "@id": "https://wcook04.github.io/#resource-paper%3Asponsorship-labels",
    "name": "Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer",
-   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels.pdf"
+   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.1.0/Sponsorship-Labels.pdf"
   },
   {
    "@type": "ScholarlyArticle",
    "@id": "https://wcook04.github.io/#resource-paper%3Asponsorship-labels-supplement",
    "name": "Sponsorship Labels in Recommendations (Supplement)",
-   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.0.0/Sponsorship-Labels-Supplement.pdf"
+   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.1.0/Sponsorship-Labels-Supplement.pdf"
   },
   {
    "@type": "SoftwareSourceCode",
