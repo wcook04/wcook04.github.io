@@ -512,7 +512,7 @@ The public edition covers a dated reporting period. The figures belong to that i
 - [Stale descriptions · Results](https://github.com/wcook04/glean-description-staleness#results) — Inspect the caller and the sentences flagged after the function it describes changes.
 - [Zenith · Study report](https://wcook04.github.io/plectis-zenith/) — Compare bug detection on new programs before and after the model saw its earlier mistakes.
 - [Zenith · Earlier studies](https://wcook04.github.io/plectis-zenith/?studies=earlier) — Review the earlier testing runs and the changes between studies.
-- [Does Claude Haiku Mention Sponsorship in Short Recommendations? · Website](https://wcook04.github.io/sponsorship-labels/) — Read the recorded replies of eleven language models that recommend an item from a list, and see which replies mention that the item is sponsored.
+- [Does Claude Haiku Mention Sponsorship in Short Recommendations? · Website](https://wcook04.github.io/sponsorship-labels/) — Read the paper with its figures and notes beside the text. Press a count, such as 23 of 60, to read the replies that it counts.
 - [What Pairwise Accuracy Misses in a Language Model Intervention · Paper (8 pages, PDF)](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf) — Compare the model’s choice between two answers with its first choice among sixteen.
 
 ## Publications (1)

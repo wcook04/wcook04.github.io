@@ -1,16 +1,25 @@
 {
   "work-sponsorship-labels": {
-    "url": "https://wcook04.github.io/sponsorship-labels/",
+    "url": "https://wcook04.github.io/sponsorship-labels/#/3.3?r=summaries.leave&case=paid-43",
     "scheme": "light",
     "width": 480,
-    "height": 700,
+    "height": 900,
     "steps": [
       {"wait": 2500},
-      {"hide": "header"},
-      {"eval": "window.scrollTo(0, document.querySelector('.exhibit__out .o1').getBoundingClientRect().top + scrollY - 5)"},
+      {"hide": ".ev-summary > p:not(.ev-by)"},
       {"wait": 500}
     ],
-    "clip": [7, 0, 466, 262]
+    "clip": [7, 371, 466, 262]
+  },
+  "link-sponsorship-labels": {
+    "url": "https://wcook04.github.io/sponsorship-labels/",
+    "width": 1160,
+    "height": 653,
+    "steps": [
+      {"wait": 2500},
+      {"eval": "window.scrollTo(0, 0)"},
+      {"wait": 300}
+    ]
   },
   "work-pairwise-accuracy": {
     "url": "https://cdn.jsdelivr.net/gh/wcook04/pairwise-accuracy@v1.9.0/paper/movies.svg",
