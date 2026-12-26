@@ -29,8 +29,8 @@ and proofs that a computer can check.
   label on the best match. In 37 pairs it mentioned only the return or refund
   restriction. In one pair it mentioned only sponsorship. On 60 new pairs the counts
   were 36 and zero. The website shows the recorded replies.
-  [Paper (9 pages, PDF)](https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels.pdf).
-  [Supplement (PDF)](https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels-Supplement.pdf).
+  [Paper (11 pages, PDF)](https://github.com/wcook04/sponsorship-labels/releases/download/v1.4.0/Sponsorship-Labels.pdf).
+  [Supplement (PDF)](https://github.com/wcook04/sponsorship-labels/releases/download/v1.4.0/Sponsorship-Labels-Supplement.pdf).
   [Code and data](https://github.com/wcook04/sponsorship-labels).
 
 - **[What Pairwise Accuracy Misses in a Language Model Intervention](https://wcook04.github.io/all.html#project-pairwise-accuracy)**.

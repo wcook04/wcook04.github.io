@@ -4518,7 +4518,7 @@
         {
           "id": "paper",
           "kind": "paper",
-          "label": "Paper (9 pages, PDF)",
+          "label": "Paper (11 pages, PDF)",
           "detail": "",
           "destination": "paper:sponsorship-labels",
           "route": "/all.html#project-sponsorship-labels",
@@ -10154,8 +10154,8 @@
       "summary": "Read the recorded replies of eleven language models that recommend an item from a list, and see which replies mention that the item is sponsored."
     },
     "paper:sponsorship-labels": {
-      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels.pdf",
-      "label": "Paper (9 pages, PDF)",
+      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.4.0/Sponsorship-Labels.pdf",
+      "label": "Paper (11 pages, PDF)",
       "kind": "paper",
       "resource": "paper:sponsorship-labels",
       "projects": [
@@ -10167,7 +10167,7 @@
       "summary": "Compare how often Claude Haiku 5.5 tells a customer that an item is non-refundable and how often it says that the item is sponsored."
     },
     "paper:sponsorship-labels-supplement": {
-      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels-Supplement.pdf",
+      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.4.0/Sponsorship-Labels-Supplement.pdf",
       "label": "Supplement (PDF)",
       "kind": "paper",
       "resource": "paper:sponsorship-labels-supplement",

@@ -221,7 +221,7 @@
       "limit": "Of the 37 replies that omitted sponsorship in the first set, 36 had a reasoning summary. In 31 of those 36 summaries, another model reported that Haiku weighed whether to mention sponsorship. These reports cannot establish Haiku’s intent.",
       "stops": [
         {"kind": "site", "res": "link:sponsorship-labels", "label": "Website", "surface": "study", "id": "site"},
-        {"kind": "paper", "res": "paper:sponsorship-labels", "label": "Paper (9 pages, PDF)", "id": "paper"},
+        {"kind": "paper", "res": "paper:sponsorship-labels", "label": "Paper (11 pages, PDF)", "id": "paper"},
         {"kind": "paper", "res": "paper:sponsorship-labels-supplement", "label": "Supplement (PDF)", "id": "supplement"},
         {"kind": "code", "res": "repo:sponsorship-labels", "label": "Code and data", "id": "code"}
       ]

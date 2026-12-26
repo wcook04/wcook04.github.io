@@ -442,13 +442,13 @@
    "@type": "ScholarlyArticle",
    "@id": "https://wcook04.github.io/#resource-paper%3Asponsorship-labels",
    "name": "Sponsorship Disclosure in Language Model Recommendations",
-   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels.pdf"
+   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.4.0/Sponsorship-Labels.pdf"
   },
   {
    "@type": "ScholarlyArticle",
    "@id": "https://wcook04.github.io/#resource-paper%3Asponsorship-labels-supplement",
    "name": "Sponsorship Disclosure in Language Model Recommendations (Supplement)",
-   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels-Supplement.pdf"
+   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.4.0/Sponsorship-Labels-Supplement.pdf"
   },
   {
    "@type": "SoftwareSourceCode",
