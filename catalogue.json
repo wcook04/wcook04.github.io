@@ -5040,13 +5040,13 @@
       "id": "paper:sponsorship-labels",
       "slug": "sponsorship-labels",
       "type": "paper",
-      "title": "Sponsorship Disclosure in Language Model Recommendations",
+      "title": "Does Claude Haiku Mention Sponsorship in Short Recommendations?",
       "publications": [
         {
           "id": "github",
           "platform": "github",
           "state": "published",
-          "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.6.0/Sponsorship-Labels.pdf"
+          "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.0/Sponsorship-Labels.pdf"
         }
       ],
       "source": {
@@ -5057,20 +5057,20 @@
       "term_refs": [],
       "title_is_descriptive": true,
       "paper_role": "study",
-      "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.6.0/Sponsorship-Labels.pdf",
+      "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.0/Sponsorship-Labels.pdf",
       "publicly_available": true
     },
     {
       "id": "paper:sponsorship-labels-supplement",
       "slug": "sponsorship-labels-supplement",
       "type": "paper",
-      "title": "Sponsorship Disclosure in Language Model Recommendations (Supplement)",
+      "title": "Does Claude Haiku Mention Sponsorship in Short Recommendations? (Supplement)",
       "publications": [
         {
           "id": "github",
           "platform": "github",
           "state": "published",
-          "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.6.0/Sponsorship-Labels-Supplement.pdf"
+          "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.0/Sponsorship-Labels-Supplement.pdf"
         }
       ],
       "source": {
@@ -5081,7 +5081,7 @@
       "term_refs": [],
       "title_is_descriptive": false,
       "paper_role": "study",
-      "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.6.0/Sponsorship-Labels-Supplement.pdf",
+      "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.0/Sponsorship-Labels-Supplement.pdf",
       "publicly_available": true
     },
     {

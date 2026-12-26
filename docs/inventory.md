@@ -86,11 +86,11 @@ About half of the rise came from timeouts. The study tested one model on short p
 
 [Replay instructions](https://github.com/wcook04/plectis-zenith/blob/2b325e2de0fb763d0998f2a4f61fac59001ded59/docs/studies/kept-experience/README.md)
 
-**[Sponsorship Disclosure in Language Model Recommendations](https://wcook04.github.io/all.html#project-sponsorship-labels)** · Model behaviour
+**[Does Claude Haiku Mention Sponsorship in Short Recommendations?](https://wcook04.github.io/all.html#project-sponsorship-labels)** · Model behaviour
 
 How often do language models mention sponsorship compared with return or refund restrictions? [Compare two recommendations for the same family. Only the label on the cottage changes.](https://wcook04.github.io/sponsorship-labels/)
 
-We gave Claude Haiku 5.5 each model-written list twice, changing only the label on the best match. In 37 of 60 pairs it mentioned only the return or refund restriction. In one pair it mentioned only sponsorship. On 60 new pairs the counts were 36 and zero.
+We gave Claude Haiku 5.5 each request twice, changing only the label on the best match. Haiku mentioned a return or refund restriction in 59 of 60 replies and sponsorship in 23 of 60. On 60 new requests the counts were 60 of 60 and 24 of 60.
 
 Of the 37 replies that omitted sponsorship in the first set, 36 had a reasoning summary. In 31 of those 36 summaries, another model reported that Haiku weighed whether to mention sponsorship. These reports cannot establish Haiku’s intent.
 
@@ -512,7 +512,7 @@ The public edition covers a dated reporting period. The figures belong to that i
 - [Stale descriptions · Results](https://github.com/wcook04/glean-description-staleness#results) — Inspect the caller and the sentences flagged after the function it describes changes.
 - [Zenith · Study report](https://wcook04.github.io/plectis-zenith/) — Compare bug detection on new programs before and after the model saw its earlier mistakes.
 - [Zenith · Earlier studies](https://wcook04.github.io/plectis-zenith/?studies=earlier) — Review the earlier testing runs and the changes between studies.
-- [Sponsorship Disclosure in Language Model Recommendations · Website](https://wcook04.github.io/sponsorship-labels/) — Read the recorded replies of eleven language models that recommend an item from a list, and see which replies mention that the item is sponsored.
+- [Does Claude Haiku Mention Sponsorship in Short Recommendations? · Website](https://wcook04.github.io/sponsorship-labels/) — Read the recorded replies of eleven language models that recommend an item from a list, and see which replies mention that the item is sponsored.
 - [What Pairwise Accuracy Misses in a Language Model Intervention · Paper (8 pages, PDF)](https://github.com/wcook04/pairwise-accuracy/releases/download/v1.9.0/What-Pairwise-Accuracy-Misses.pdf) — Compare the model’s choice between two answers with its first choice among sixteen.
 
 ## Publications (1)

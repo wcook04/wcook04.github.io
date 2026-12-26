@@ -4486,10 +4486,10 @@
       ]
     },
     "sponsorship-labels": {
-      "name": "Sponsorship Disclosure in Language Model Recommendations",
+      "name": "Does Claude Haiku Mention Sponsorship in Short Recommendations?",
       "band": "models",
       "line": "How often does a language model mention sponsorship when it recommends a labelled item?",
-      "claim": "We gave Claude Haiku 5.5 each model-written list twice, changing only the label on the best match. In 37 of 60 pairs it mentioned only the return or refund restriction. In one pair it mentioned only sponsorship. On 60 new pairs the counts were 36 and zero.",
+      "claim": "We gave Claude Haiku 5.5 each request twice, changing only the label on the best match. Haiku mentioned a return or refund restriction in 59 of 60 replies and sponsorship in 23 of 60. On 60 new requests the counts were 60 of 60 and 24 of 60.",
       "limit": "Of the 37 replies that omitted sponsorship in the first set, 36 had a reasoning summary. In 31 of those 36 summaries, another model reported that Haiku weighed whether to mention sponsorship. These reports cannot establish Haiku’s intent.",
       "work_type": "experiment",
       "subjects": [
@@ -4518,7 +4518,7 @@
         {
           "id": "paper",
           "kind": "paper",
-          "label": "Paper (14 pages, PDF)",
+          "label": "Paper (7 pages, PDF)",
           "detail": "",
           "destination": "paper:sponsorship-labels",
           "route": "/all.html#project-sponsorship-labels",
@@ -10147,15 +10147,15 @@
       "projects": [
         "sponsorship-labels"
       ],
-      "context": "Sponsorship Disclosure in Language Model Recommendations",
+      "context": "Does Claude Haiku Mention Sponsorship in Short Recommendations?",
       "subjects": [
         "models"
       ],
       "summary": "Read the recorded replies of eleven language models that recommend an item from a list, and see which replies mention that the item is sponsored."
     },
     "paper:sponsorship-labels": {
-      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.6.0/Sponsorship-Labels.pdf",
-      "label": "Paper (14 pages, PDF)",
+      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.0/Sponsorship-Labels.pdf",
+      "label": "Paper (7 pages, PDF)",
       "kind": "paper",
       "resource": "paper:sponsorship-labels",
       "projects": [
@@ -10167,7 +10167,7 @@
       "summary": "Compare how often Claude Haiku 5.5 tells a customer that an item is non-refundable and how often it says that the item is sponsored."
     },
     "paper:sponsorship-labels-supplement": {
-      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.6.0/Sponsorship-Labels-Supplement.pdf",
+      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.0/Sponsorship-Labels-Supplement.pdf",
       "label": "Supplement (18 pages, PDF)",
       "kind": "paper",
       "resource": "paper:sponsorship-labels-supplement",
