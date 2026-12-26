@@ -29,8 +29,8 @@ and proofs that a computer can check.
   best match. Haiku mentioned a return or refund restriction in 59 of 60 replies
   and sponsorship in 23 of 60. On 60 new requests the counts were 60 of 60 and
   24 of 60. The website shows the recorded replies.
-  [Paper (7 pages, PDF)](https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.4/Sponsorship-Labels.pdf).
-  [Supplement (18 pages, PDF)](https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.4/Sponsorship-Labels-Supplement.pdf).
+  [Paper (7 pages, PDF)](https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.5/Sponsorship-Labels.pdf).
+  [Supplement (18 pages, PDF)](https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.5/Sponsorship-Labels-Supplement.pdf).
   [Code and data](https://github.com/wcook04/sponsorship-labels).
 
 - **[What Pairwise Accuracy Misses in a Language Model Intervention](https://wcook04.github.io/all.html#project-pairwise-accuracy)**.
