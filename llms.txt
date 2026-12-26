@@ -46,7 +46,7 @@ Open the [Reading library](https://wcook04.github.io/library/) for readers and p
 - [Living Evidence](https://wcook04.github.io/all.html#project-living-evidence): What clinical trials have found, condition by condition, in plain words.
 - [Weekly Markets](https://wcook04.github.io/all.html#project-weekly-markets): Read the week ahead and inspect the figures behind each comparison.
 - [MarketFill Audit](https://wcook04.github.io/all.html#project-marketfill-audit): Could the recorder have seen the price a backtest used?
-- [Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer](https://wcook04.github.io/all.html#project-sponsorship-labels): Does a language model tell the customer that the item it recommends is sponsored?
+- [Sponsorship Disclosure in Language Model Recommendations](https://wcook04.github.io/all.html#project-sponsorship-labels): How often does a language model mention sponsorship when it recommends a labelled item?
 - [What Pairwise Accuracy Misses in a Language Model Intervention](https://wcook04.github.io/all.html#project-pairwise-accuracy): What changes when we score all sixteen answers instead of just two?
 - [Naming Monday, Looking Up Thursday](https://wcook04.github.io/all.html#project-month-swap-study): Can a model use the weekday it just named?
 

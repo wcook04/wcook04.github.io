@@ -24,11 +24,13 @@ proof and the code on the right, so a visitor chooses how deep to go.
 Several projects use **Lean**, a language for writing mathematical statements
 and proofs that a computer can check.
 
-- **[Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer](https://wcook04.github.io/sponsorship-labels/)**.
-  Claude Haiku 5.5 recommends an item from a list to a customer. It mentioned a label
-  such as "Non-refundable" in 59 of 60 recommendations and a label such as "Sponsored"
-  on the same items in 23 of 60. The website shows the recorded replies.
-  [Paper](https://github.com/wcook04/sponsorship-labels/releases/download/v1.2.0/Sponsorship-Labels.pdf).
+- **[Sponsorship Disclosure in Language Model Recommendations](https://wcook04.github.io/sponsorship-labels/)**.
+  We gave Claude Haiku 5.5 each of 60 model-written lists twice, changing only the
+  label on the best match. In 37 pairs it mentioned only the return or refund
+  restriction. In one pair it mentioned only sponsorship. On 60 new pairs the counts
+  were 36 and zero. The website shows the recorded replies.
+  [Paper (9 pages, PDF)](https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels.pdf).
+  [Supplement (PDF)](https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels-Supplement.pdf).
   [Code and data](https://github.com/wcook04/sponsorship-labels).
 
 - **[What Pairwise Accuracy Misses in a Language Model Intervention](https://wcook04.github.io/all.html#project-pairwise-accuracy)**.

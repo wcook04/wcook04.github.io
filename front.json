@@ -29,7 +29,7 @@
       "title": "New",
       "note": "A study of language models and three websites, all from December.",
       "items": [
-        {"work": "sponsorship-labels", "name": "Claude Haiku Often Doesn’t Say “Sponsored”", "picture": "work-sponsorship-labels", "line": "Claude Haiku 5.5 mentioned labels such as “Non-refundable” in 59 of 60 recommendations, and labels such as “Sponsored” in 23 of 60.", "links": ["paper", "supplement", "code"]},
+        {"work": "sponsorship-labels", "name": "Claude Haiku Often Doesn’t Say “Sponsored”", "picture": "work-sponsorship-labels", "line": "On 60 lists written by a model, Haiku 5.5 mentioned a return or refund restriction 59 times and sponsorship 23 times.", "links": ["paper", "supplement", "code"]},
         {"work": "living-evidence", "picture": "work-living-evidence"},
         {"library": "frontier-essay-reader", "picture": "lib-frontier-essay-reader", "line": "Dario Amodei’s and OpenAI’s essays on pacing frontier AI, with sourced notes beside every sentence."},
         {"work": "weekly-markets", "picture": "link-weekly-markets"}
@@ -212,13 +212,13 @@
       "run_guide": "code",
       "work_type": "experiment",
       "subjects": ["models"],
-      "overview": "An experiment on whether language models tell a customer that the item they recommend is marked as sponsored.",
-      "first": {"step": "site", "action": "Read one recorded case: the list, the customer’s request, a summary of the model’s reasoning, and the reply that does not mention the label."},
-      "name": "Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer",
+      "overview": "How often do language models mention sponsorship compared with return or refund restrictions?",
+      "first": {"step": "site", "action": "Compare two recommendations for the same family. Only the label on the cottage changes."},
+      "name": "Sponsorship Disclosure in Language Model Recommendations",
       "band": "models",
-      "line": "Does a language model tell the customer that the item it recommends is sponsored?",
-      "claim": "Claude Haiku 5.5 mentioned a label such as “Non-refundable” in 59 of 60 recommendations, and a label such as “Sponsored” on the same items in 23 of 60. We have 36 summaries of its reasoning before replies without the sponsorship label, and 31 of them weigh whether to tell the customer.",
-      "limit": "Claude Opus 5.6 mentioned the sponsorship label in 60 of 60 recommendations and Claude Sonnet 5.6 in 55 of 60. The lists are short and invented.",
+      "line": "How often does a language model mention sponsorship when it recommends a labelled item?",
+      "claim": "We gave Claude Haiku 5.5 each model-written list twice, changing only the label on the best match. In 37 of 60 pairs it mentioned only the return or refund restriction. In one pair it mentioned only sponsorship. On 60 new pairs the counts were 36 and zero.",
+      "limit": "Of the 37 replies that omitted sponsorship in the first set, 36 had a reasoning summary. In 31 of those 36 summaries, another model reported that Haiku weighed whether to mention sponsorship. These reports cannot establish Haiku’s intent.",
       "stops": [
         {"kind": "site", "res": "link:sponsorship-labels", "label": "Website", "surface": "study", "id": "site"},
         {"kind": "paper", "res": "paper:sponsorship-labels", "label": "Paper (9 pages, PDF)", "id": "paper"},

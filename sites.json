@@ -4449,13 +4449,13 @@
       "id": "paper:sponsorship-labels",
       "slug": "sponsorship-labels",
       "type": "paper",
-      "title": "Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer",
+      "title": "Sponsorship Disclosure in Language Model Recommendations",
       "publications": [
         {
           "id": "github",
           "platform": "github",
           "state": "published",
-          "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.2.0/Sponsorship-Labels.pdf"
+          "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels.pdf"
         }
       ],
       "source": {
@@ -4471,13 +4471,13 @@
       "id": "paper:sponsorship-labels-supplement",
       "slug": "sponsorship-labels-supplement",
       "type": "paper",
-      "title": "Sponsorship Labels in Recommendations (Supplement)",
+      "title": "Sponsorship Disclosure in Language Model Recommendations (Supplement)",
       "publications": [
         {
           "id": "github",
           "platform": "github",
           "state": "published",
-          "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.2.0/Sponsorship-Labels-Supplement.pdf"
+          "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels-Supplement.pdf"
         }
       ],
       "source": {

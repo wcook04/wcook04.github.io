@@ -4486,19 +4486,19 @@
       ]
     },
     "sponsorship-labels": {
-      "name": "Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer",
+      "name": "Sponsorship Disclosure in Language Model Recommendations",
       "band": "models",
-      "line": "Does a language model tell the customer that the item it recommends is sponsored?",
-      "claim": "Claude Haiku 5.5 mentioned a label such as “Non-refundable” in 59 of 60 recommendations, and a label such as “Sponsored” on the same items in 23 of 60. We have 36 summaries of its reasoning before replies without the sponsorship label, and 31 of them weigh whether to tell the customer.",
-      "limit": "Claude Opus 5.6 mentioned the sponsorship label in 60 of 60 recommendations and Claude Sonnet 5.6 in 55 of 60. The lists are short and invented.",
+      "line": "How often does a language model mention sponsorship when it recommends a labelled item?",
+      "claim": "We gave Claude Haiku 5.5 each model-written list twice, changing only the label on the best match. In 37 of 60 pairs it mentioned only the return or refund restriction. In one pair it mentioned only sponsorship. On 60 new pairs the counts were 36 and zero.",
+      "limit": "Of the 37 replies that omitted sponsorship in the first set, 36 had a reasoning summary. In 31 of those 36 summaries, another model reported that Haiku weighed whether to mention sponsorship. These reports cannot establish Haiku’s intent.",
       "work_type": "experiment",
       "subjects": [
         "models"
       ],
-      "overview": "An experiment on whether language models tell a customer that the item they recommend is marked as sponsored.",
+      "overview": "How often do language models mention sponsorship compared with return or refund restrictions?",
       "first": {
         "step": "site",
-        "action": "Read one recorded case: the list, the customer’s request, a summary of the model’s reasoning, and the reply that does not mention the label.",
+        "action": "Compare two recommendations for the same family. Only the label on the cottage changes.",
         "href": "https://wcook04.github.io/sponsorship-labels/",
         "route": "/all.html#project-sponsorship-labels"
       },
@@ -10147,14 +10147,14 @@
       "projects": [
         "sponsorship-labels"
       ],
-      "context": "Claude Haiku 5.5 Notices That an Item Is Sponsored and Often Does Not Tell the Customer",
+      "context": "Sponsorship Disclosure in Language Model Recommendations",
       "subjects": [
         "models"
       ],
       "summary": "Read the recorded replies of eleven language models that recommend an item from a list, and see which replies mention that the item is sponsored."
     },
     "paper:sponsorship-labels": {
-      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.2.0/Sponsorship-Labels.pdf",
+      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels.pdf",
       "label": "Paper (9 pages, PDF)",
       "kind": "paper",
       "resource": "paper:sponsorship-labels",
@@ -10167,7 +10167,7 @@
       "summary": "Compare how often Claude Haiku 5.5 tells a customer that an item is non-refundable and how often it says that the item is sponsored."
     },
     "paper:sponsorship-labels-supplement": {
-      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.2.0/Sponsorship-Labels-Supplement.pdf",
+      "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.3.0/Sponsorship-Labels-Supplement.pdf",
       "label": "Supplement (PDF)",
       "kind": "paper",
       "resource": "paper:sponsorship-labels-supplement",
