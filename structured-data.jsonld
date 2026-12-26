@@ -442,13 +442,13 @@
    "@type": "ScholarlyArticle",
    "@id": "https://wcook04.github.io/#resource-paper%3Asponsorship-labels",
    "name": "Does Claude Haiku Mention Sponsorship in Short Recommendations?",
-   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.3/Sponsorship-Labels.pdf"
+   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.4/Sponsorship-Labels.pdf"
   },
   {
    "@type": "ScholarlyArticle",
    "@id": "https://wcook04.github.io/#resource-paper%3Asponsorship-labels-supplement",
    "name": "Does Claude Haiku Mention Sponsorship in Short Recommendations? (Supplement)",
-   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.3/Sponsorship-Labels-Supplement.pdf"
+   "url": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.7.4/Sponsorship-Labels-Supplement.pdf"
   },
   {
    "@type": "SoftwareSourceCode",
