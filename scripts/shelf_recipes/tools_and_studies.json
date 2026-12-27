@@ -7,18 +7,17 @@
     "steps": [
       {"wait": 2500},
       {"hide": ".ev-summary > p:not(.ev-by)"},
+      {"eval": "document.querySelectorAll('.ev-case > .ev-said').forEach((e) => { e.style.display = 'none'; })"},
       {"wait": 500}
     ],
     "clip": [7, 371, 466, 262]
   },
   "link-sponsorship-labels": {
-    "url": "https://wcook04.github.io/sponsorship-labels/",
+    "url": "https://wcook04.github.io/sponsorship-labels/#/1.2?r=paid&case=paid-43",
     "width": 1160,
     "height": 653,
     "steps": [
-      {"wait": 2500},
-      {"eval": "window.scrollTo(0, 0)"},
-      {"wait": 300}
+      {"wait": 2500}
     ]
   },
   "work-pairwise-accuracy": {

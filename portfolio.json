@@ -10151,7 +10151,7 @@
       "subjects": [
         "models"
       ],
-      "summary": "Read the paper with its figures and notes beside the text. Press a count, such as 23 of 60, to read the replies that it counts."
+      "summary": "Read the paper, and select a paragraph for its notes, the recorded replies behind its counts and its sources."
     },
     "paper:sponsorship-labels": {
       "href": "https://github.com/wcook04/sponsorship-labels/releases/download/v1.8.0/Sponsorship-Labels.pdf",
